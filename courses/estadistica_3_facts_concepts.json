@@ -29,7 +29,15 @@
           "id": "A-C01-01",
           "statement_latex": "Todas las $X_t$ comparten el mismo espacio $(\\Omega,\\mathcal{F},P)$",
           "violation_consequence": "Sin espacio común no están definidas las distribuciones conjuntas del proceso."
+        },
+        {
+          "id": "A-C01-01",
+          "statement_latex": "Existencia de un espacio de probabilidad común $(\\Omega,\\mathcal{F},P)$ para toda $t\\in T$",
+          "violation_consequence": "Sin un espacio común no pueden definirse distribuciones conjuntas ni trayectorias consistentes."
         }
+      ],
+      "merged_from": [
+        "C-13"
       ]
     },
     {
@@ -66,7 +74,9 @@
       "description": "Definición de cadena de Markov a tiempo discreto $\\{X_n\\}_{n\\ge 0}$ en espacio $E$ numerable, distribución inicial $\\pi$, homogeneidad $p_{ij}=P(X_{n+1}=j\\mid X_n=i)$ y matriz estocástica $P$",
       "mastery_target": 100,
       "prerequisites": [
-        "C-02"
+        "C-02",
+        "C-01",
+        "H-02"
       ],
       "session": "Unidad 11: Cadenas de Markov Homogéneas y Matriz Estocástica",
       "unit_index": 11,
@@ -81,7 +91,15 @@
           "id": "A-C03-01",
           "statement_latex": "Espacio de estados $E$ a lo más numerable y tiempo discreto $n\\in\\mathbb{N}_0$",
           "violation_consequence": "En espacios no numerables o tiempo continuo la matriz $P$ no basta para describir transiciones."
+        },
+        {
+          "id": "A-C03-01",
+          "statement_latex": "Espacio de estados $E$ finito o infinito numerable y entradas $p_{ij}\\ge 0$",
+          "violation_consequence": "Si alguna entrada es negativa o una fila no suma uno, $P$ no define probabilidades de transición."
         }
+      ],
+      "merged_from": [
+        "C-15"
       ]
     },
     {
@@ -107,7 +125,15 @@
           "id": "A-C04-01",
           "statement_latex": "La reflexividad $i\\leftrightarrow i$ se garantiza tomando $n=0$ con $p_{ii}^{(0)}=1$",
           "violation_consequence": "Sin $n=0$ un estado sin retorno no se comunicaría consigo mismo."
+        },
+        {
+          "id": "A-C04-01",
+          "statement_latex": "Reflexividad de la comunicación $i\\leftrightarrow i$ mediante $p_{ii}^{(0)}=1>0$",
+          "violation_consequence": "Sin reflexividad la relación $i\\leftrightarrow j$ no sería de equivalencia ni particionaría $E$."
         }
+      ],
+      "merged_from": [
+        "C-16"
       ]
     },
     {
@@ -133,7 +159,15 @@
           "id": "A-C05-01",
           "statement_latex": "La recurrencia y la transitoriedad son propiedades de clase de comunicación",
           "violation_consequence": "Si no fueran propiedades de clase, fallaría la partición en clases recurrentes y transitorias."
+        },
+        {
+          "id": "A-C05-01",
+          "statement_latex": "La recurrencia y transitividad son propiedades de clase de comunicación",
+          "violation_consequence": "Si no fueran propiedades de clase, no existiría la descomposición única en clases cerradas recurrentes."
         }
+      ],
+      "merged_from": [
+        "C-17"
       ]
     },
     {
@@ -178,7 +212,15 @@
           "id": "A-C06-01",
           "statement_latex": "Cadena regular: espacio de estados finito, irreducible y aperiódica ($d(i)=1$)",
           "violation_consequence": "Sin aperiodicidad o irreducibilidad, el límite de $P^n$ puede no existir o no ser único."
+        },
+        {
+          "id": "A-C06-01",
+          "statement_latex": "Espacio de estados $E$ finito con cadena irreducible y $d(i)=1$",
+          "violation_consequence": "Sin aperiodicidad o irreducibilidad, las potencias $P^n$ oscilan o dependen del estado inicial."
         }
+      ],
+      "merged_from": [
+        "C-18"
       ]
     },
     {
@@ -204,7 +246,15 @@
           "id": "A-C07-01",
           "statement_latex": "Intensidad constante $\\lambda>0$, $N_0=0$ e incrementos independientes y estacionarios",
           "violation_consequence": "Si $\\lambda$ varía con el tiempo o hay arribos múltiples simultáneos, no es un proceso de Poisson homogéneo."
+        },
+        {
+          "id": "A-C07-01",
+          "statement_latex": "$N_0=0$ con incrementos independientes, estacionarios e intensidad constante $\\lambda>0$",
+          "violation_consequence": "Si la intensidad varía en el tiempo o hay saltos múltiples simultáneos, no es un proceso de Poisson homogéneo."
         }
+      ],
+      "merged_from": [
+        "C-19"
       ]
     },
     {
@@ -230,7 +280,20 @@
           "id": "A-C08-01",
           "statement_latex": "Clasificación independiente de cada evento con $\\sum_{i=1}^k p_i = 1$",
           "violation_consequence": "Si la clasificación depende del historial o $\\sum p_i\\neq 1$, los subprocesos dejan de ser Poisson independientes."
+        },
+        {
+          "id": "A-C08-01",
+          "statement_latex": "Clasificación independiente con $\\sum_{i=1}^k p_i = 1$ y $p_i \\in (0,1)$",
+          "violation_consequence": "Si las probabilidades cambian según conteos previos, se pierde la independencia de los subprocesos."
+        },
+        {
+          "id": "A-C08-02",
+          "statement_latex": "Condicionamiento exacto al evento $N_t = n$ en $[0,t]$",
+          "violation_consequence": "Sin fijar $N_t=n$, los tiempos de llegada conservan distribución Gamma y no son estadísticas de orden uniformes."
         }
+      ],
+      "merged_from": [
+        "C-20"
       ]
     },
     {
@@ -256,7 +319,15 @@
           "id": "A-C09-01",
           "statement_latex": "Función $\\lambda(t)\\ge 0$ localmente integrable en $[0,\\infty)$",
           "violation_consequence": "Si $\\lambda(t)$ no es localmente integrable o toma valores negativos, $\\Lambda(t)$ deja de ser una medida de tasa válida."
+        },
+        {
+          "id": "A-C09-01",
+          "statement_latex": "Función $\\lambda(t) \\ge 0$ localmente integrable en $[0,\\infty)$",
+          "violation_consequence": "Si $\\lambda(t)$ no es localmente integrable, $\\Lambda(t)$ diverge en tiempo finito y el conteo explota."
         }
+      ],
+      "merged_from": [
+        "C-21"
       ]
     },
     {
@@ -282,7 +353,15 @@
           "id": "A-C10-01",
           "statement_latex": "Sucesión creciente de $\\sigma$-álgebras $\\mathcal{F}_n\\subseteq\\mathcal{F}_{n+1}$ e integrabilidad $E[|X_n|]<\\infty$",
           "violation_consequence": "Sin integrabilidad o sin filtración creciente las esperanzas condicionales $E[X_m\\mid\\mathcal{F}_n]$ no están bien definidas."
+        },
+        {
+          "id": "A-C10-01",
+          "statement_latex": "Integrabilidad $E[|X_n|] < \\infty$ para todo $n\\ge 1$ y filtración creciente $\\mathcal{F}_n \\subset \\mathcal{F}_{n+1}$",
+          "violation_consequence": "Sin integrabilidad la esperanza condicional $E[X_m|\\mathcal{F}_n]$ no está bien definida."
         }
+      ],
+      "merged_from": [
+        "C-22"
       ]
     },
     {
@@ -334,33 +413,15 @@
           "id": "A-C12-01",
           "statement_latex": "Incrementos estacionarios e independientes gaussianos y continuidad de trayectorias c.s.",
           "violation_consequence": "Sin trayectorias continuas o con variación finita el proceso no corresponde a un Movimiento Browniano estándar."
-        }
-      ]
-    },
-    {
-      "id": "C-13",
-      "code": "C-13",
-      "name": "Definición de Proceso Estocástico y Trayectorias",
-      "category": "Concept",
-      "description": "Proceso estocástico $X=\\{X_t\\}_{t\\in T}$ como función $X:T\\times\\Omega\\to E$ que induce variables aleatorias $\\omega\\mapsto X_t(\\omega)$ y trayectorias $t\\mapsto X_t(\\omega)$.",
-      "mastery_target": 100,
-      "prerequisites": [
-        "C-01"
-      ],
-      "session": "Unidad 5: Definición de Proceso Estocástico y Trayectorias",
-      "unit_index": 5,
-      "evidence": [
+        },
         {
-          "doc": "Procesos Estocasticos_Baltazar-Larios.pdf",
-          "page": 5
+          "id": "A-C11-01",
+          "statement_latex": "$\\mathbb{P}[B_0=0]=1$, trayectorias continuas c.s., e incrementos estacionarios e independientes",
+          "violation_consequence": "Sin continuidad o independencia de incrementos el proceso no es Movimiento Browniano estándar."
         }
       ],
-      "assumptions": [
-        {
-          "id": "A-C01-01",
-          "statement_latex": "Existencia de un espacio de probabilidad común $(\\Omega,\\mathcal{F},P)$ para toda $t\\in T$",
-          "violation_consequence": "Sin un espacio común no pueden definirse distribuciones conjuntas ni trayectorias consistentes."
-        }
+      "merged_from": [
+        "C-23"
       ]
     },
     {
@@ -371,7 +432,7 @@
       "description": "Tipología de regularidad: variables independientes, incrementos independientes $X_{t_k}-X_{t_{k-1}}$ para $t_0<\\dots<t_n$, e incrementos estacionarios $X_{t+h}-X_{s+h}\\stackrel{d}{=}X_t-X_s$.",
       "mastery_target": 100,
       "prerequisites": [
-        "C-13"
+        "C-01"
       ],
       "session": "Unidad 6: Incrementos Independientes y Estacionarios",
       "unit_index": 6,
@@ -390,7 +451,7 @@
       "description": "Proceso de superávit $C_t=u+ct-\\sum_{j=1}^{N_t}Y_j$ con capital inicial $u$, primas acumuladas $ct$ ($c>0$), reclamaciones $Y_j$ y conteo Poisson $N_t$, definiendo ruina cuando $C_t<0$.",
       "mastery_target": 100,
       "prerequisites": [
-        "C-13"
+        "C-01"
       ],
       "session": "Unidad 9: Modelo de Riesgo de Cramér-Lundberg",
       "unit_index": 9,
@@ -405,246 +466,6 @@
           "id": "A-C02-01",
           "statement_latex": "Tasa de prima constante $c>0$ y proceso de Poisson $N=\\{N_t\\}_{t\\ge 0}$ de parámetro $\\lambda>0$",
           "violation_consequence": "Sin $c>0$ o sin conteo Poisson no aplica la dinámica clásica de Cramér-Lundberg."
-        }
-      ]
-    },
-    {
-      "id": "C-15",
-      "code": "C-15",
-      "name": "Propiedad de Markov y Homogeneidad Temporal",
-      "category": "Concept",
-      "description": "Cadena de Markov $\\{X_n\\}_{n\\ge 0}$ con espacio de estados $E$ numerable que cumple $P(X_{n+1}=x_{n+1}\\mid X_n=x_n,\\dots,X_0=x_0)=P(X_{n+1}=x_{n+1}\\mid X_n=x_n)$ y matriz estocástica $P=(p_{ij})$.",
-      "mastery_target": 100,
-      "prerequisites": [
-        "C-13",
-        "H-02"
-      ],
-      "session": "Unidad 11: Propiedad de Markov y Homogeneidad Temporal",
-      "unit_index": 11,
-      "evidence": [
-        {
-          "doc": "Procesos Estocasticos_Baltazar-Larios.pdf",
-          "page": 11
-        }
-      ],
-      "assumptions": [
-        {
-          "id": "A-C03-01",
-          "statement_latex": "Espacio de estados $E$ finito o infinito numerable y entradas $p_{ij}\\ge 0$",
-          "violation_consequence": "Si alguna entrada es negativa o una fila no suma uno, $P$ no define probabilidades de transición."
-        }
-      ]
-    },
-    {
-      "id": "C-16",
-      "code": "C-16",
-      "name": "Clases de Comunicación, Irreducibilidad y Conjuntos Cerrados",
-      "category": "Concept",
-      "description": "Accesibilidad $i\\to j$ ($p_{ij}^{(n)}>0$ para algún $n$), relación de equivalencia $i\\leftrightarrow j$ que particiona $E$ en clases $C_i$, irreducibilidad y clases cerradas vs abiertas.",
-      "mastery_target": 100,
-      "prerequisites": [
-        "C-15"
-      ],
-      "session": "Unidad 13: Clases de Comunicación, Irreducibilidad y Conjuntos Cerrados",
-      "unit_index": 13,
-      "evidence": [
-        {
-          "doc": "Procesos Estocasticos_Baltazar-Larios.pdf",
-          "page": 13
-        }
-      ],
-      "assumptions": [
-        {
-          "id": "A-C04-01",
-          "statement_latex": "Reflexividad de la comunicación $i\\leftrightarrow i$ mediante $p_{ii}^{(0)}=1>0$",
-          "violation_consequence": "Sin reflexividad la relación $i\\leftrightarrow j$ no sería de equivalencia ni particionaría $E$."
-        }
-      ]
-    },
-    {
-      "id": "C-17",
-      "code": "C-17",
-      "name": "Recurrencia, Transitividad y Teorema de Descomposición",
-      "category": "Concept",
-      "description": "Clasificación mediante $f_i=\\sum_{n=1}^\\infty f_{ii}^{(n)}$ ($f_i=1$ recurrente, $f_i<1$ transitorio), criterio $\\sum_n p_{ii}^{(n)}=\\infty$, partición $E=T\\cup C_1\\cup C_2\\cup\\dots$ y tiempos de paro.",
-      "mastery_target": 100,
-      "prerequisites": [
-        "C-16"
-      ],
-      "session": "Unidad 14: Recurrencia, Transitividad y Teorema de Descomposición",
-      "unit_index": 14,
-      "evidence": [
-        {
-          "doc": "Procesos Estocasticos_Baltazar-Larios.pdf",
-          "page": 14
-        }
-      ],
-      "assumptions": [
-        {
-          "id": "A-C05-01",
-          "statement_latex": "La recurrencia y transitividad son propiedades de clase de comunicación",
-          "violation_consequence": "Si no fueran propiedades de clase, no existiría la descomposición única en clases cerradas recurrentes."
-        }
-      ]
-    },
-    {
-      "id": "C-18",
-      "code": "C-18",
-      "name": "Regularidad y Distribución Límite",
-      "category": "Concept",
-      "description": "Caracterización de cadenas de Markov regulares (finitas, irreducibles y aperiódicas) y convergencia de $P^n \\to W$ hacia la única distribución invariante $\\nu$",
-      "mastery_target": 100,
-      "prerequisites": [
-        "C-17"
-      ],
-      "session": "Unidad 20: Regularidad y Distribución Límite",
-      "unit_index": 20,
-      "evidence": [
-        {
-          "doc": "Procesos Estocasticos_Baltazar-Larios.pdf",
-          "page": 20
-        }
-      ],
-      "assumptions": [
-        {
-          "id": "A-C06-01",
-          "statement_latex": "Espacio de estados $E$ finito con cadena irreducible y $d(i)=1$",
-          "violation_consequence": "Sin aperiodicidad o irreducibilidad, las potencias $P^n$ oscilan o dependen del estado inicial."
-        }
-      ]
-    },
-    {
-      "id": "C-19",
-      "code": "C-19",
-      "name": "Proceso de Poisson e Interarribos",
-      "category": "Concept",
-      "description": "Definiciones equivalentes del proceso de Poisson $\\{N_t\\}_{t\\ge 0}$ con intensidad $\\lambda>0$, tiempos de interarribo $T_n \\stackrel{\\mathrm{i.i.d.}}{\\sim} \\mathrm{Exp}(\\lambda)$ y ocurrencia $S_n \\sim \\mathrm{Gamma}(n,\\lambda)$",
-      "mastery_target": 100,
-      "prerequisites": [
-        "C-18"
-      ],
-      "session": "Unidad 28: Proceso de Poisson e Interarribos",
-      "unit_index": 28,
-      "evidence": [
-        {
-          "doc": "Procesos Estocasticos_Baltazar-Larios.pdf",
-          "page": 28
-        }
-      ],
-      "assumptions": [
-        {
-          "id": "A-C07-01",
-          "statement_latex": "$N_0=0$ con incrementos independientes, estacionarios e intensidad constante $\\lambda>0$",
-          "violation_consequence": "Si la intensidad varía en el tiempo o hay saltos múltiples simultáneos, no es un proceso de Poisson homogéneo."
-        }
-      ]
-    },
-    {
-      "id": "C-20",
-      "code": "C-20",
-      "name": "Adelgazamiento de Poisson y Estadísticas de Orden",
-      "category": "Concept",
-      "description": "Descomposición de un proceso de Poisson en subprocesos independientes $N_t^i$ con tasa $p_i\\lambda$ y distribución uniforme ordenada de tiempos de ocurrencia dado $N_t=n$.",
-      "mastery_target": 100,
-      "prerequisites": [
-        "C-19"
-      ],
-      "session": "Unidad 29: Adelgazamiento de Poisson y Estadísticas de Orden",
-      "unit_index": 29,
-      "evidence": [
-        {
-          "doc": "Procesos Estocasticos_Baltazar-Larios.pdf",
-          "page": 29
-        }
-      ],
-      "assumptions": [
-        {
-          "id": "A-C08-01",
-          "statement_latex": "Clasificación independiente con $\\sum_{i=1}^k p_i = 1$ y $p_i \\in (0,1)$",
-          "violation_consequence": "Si las probabilidades cambian según conteos previos, se pierde la independencia de los subprocesos."
-        },
-        {
-          "id": "A-C08-02",
-          "statement_latex": "Condicionamiento exacto al evento $N_t = n$ en $[0,t]$",
-          "violation_consequence": "Sin fijar $N_t=n$, los tiempos de llegada conservan distribución Gamma y no son estadísticas de orden uniformes."
-        }
-      ]
-    },
-    {
-      "id": "C-21",
-      "code": "C-21",
-      "name": "Proceso de Poisson No Homogéneo e Intensidad Integrada",
-      "category": "Concept",
-      "description": "Caracterización de procesos de conteo con tasa variable $\\lambda(t)$ mediante la función de intensidad acumulada $\\Lambda(t)=\\int_0^t \\lambda(s)\\,ds$ y distribución de incrementos.",
-      "mastery_target": 100,
-      "prerequisites": [
-        "C-20"
-      ],
-      "session": "Unidad 32: Proceso de Poisson No Homogéneo e Intensidad Integrada",
-      "unit_index": 32,
-      "evidence": [
-        {
-          "doc": "Procesos Estocasticos_Baltazar-Larios.pdf",
-          "page": 32
-        }
-      ],
-      "assumptions": [
-        {
-          "id": "A-C09-01",
-          "statement_latex": "Función $\\lambda(t) \\ge 0$ localmente integrable en $[0,\\infty)$",
-          "violation_consequence": "Si $\\lambda(t)$ no es localmente integrable, $\\Lambda(t)$ diverge en tiempo finito y el conteo explota."
-        }
-      ]
-    },
-    {
-      "id": "C-22",
-      "code": "C-22",
-      "name": "Filtraciones, Tiempos de Paro y Martingalas",
-      "category": "Concept",
-      "description": "Definición de filtración $\\{\\mathcal{F}_n\\}_{n\\ge 1}$, adaptabilidad, tiempos de paro $\\{T=n\\}\\in\\mathcal{F}_n$, y propiedad de martingala $E[X_m|\\mathcal{F}_n]=X_n$ junto con sub/supermartingalas.",
-      "mastery_target": 100,
-      "prerequisites": [
-        "C-20"
-      ],
-      "session": "Unidad 37: Filtraciones, Tiempos de Paro y Martingalas",
-      "unit_index": 37,
-      "evidence": [
-        {
-          "doc": "Procesos Estocasticos_Baltazar-Larios.pdf",
-          "page": 37
-        }
-      ],
-      "assumptions": [
-        {
-          "id": "A-C10-01",
-          "statement_latex": "Integrabilidad $E[|X_n|] < \\infty$ para todo $n\\ge 1$ y filtración creciente $\\mathcal{F}_n \\subset \\mathcal{F}_{n+1}$",
-          "violation_consequence": "Sin integrabilidad la esperanza condicional $E[X_m|\\mathcal{F}_n]$ no está bien definida."
-        }
-      ]
-    },
-    {
-      "id": "C-23",
-      "code": "C-23",
-      "name": "Movimiento Browniano Estándar y Geométrico",
-      "category": "Concept",
-      "description": "Propiedades del Movimiento Browniano Estándar $B_t$ (continuidad casi segura, incrementos normales independientes) y su transformación exponencial $G_t=G_0\\exp\\{(\\mu-\\sigma^2/2)t+\\sigma B_t\\}$.",
-      "mastery_target": 100,
-      "prerequisites": [
-        "C-22"
-      ],
-      "session": "Unidad 39: Movimiento Browniano Estándar y Geométrico",
-      "unit_index": 39,
-      "evidence": [
-        {
-          "doc": "Procesos Estocasticos_Baltazar-Larios.pdf",
-          "page": 39
-        }
-      ],
-      "assumptions": [
-        {
-          "id": "A-C11-01",
-          "statement_latex": "$\\mathbb{P}[B_0=0]=1$, trayectorias continuas c.s., e incrementos estacionarios e independientes",
-          "violation_consequence": "Sin continuidad o independencia de incrementos el proceso no es Movimiento Browniano estándar."
         }
       ]
     }
@@ -33106,7 +32927,7 @@
     },
     {
       "id": "Q-C13-001",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Remember",
       "difficulty": "easy",
       "interaction_type": "concept_matching",
@@ -33205,7 +33026,7 @@
     },
     {
       "id": "Q-C13-002",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Remember",
       "difficulty": "easy",
       "interaction_type": "concept_matching",
@@ -33304,7 +33125,7 @@
     },
     {
       "id": "Q-C13-003",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Remember",
       "difficulty": "easy",
       "interaction_type": "concept_matching",
@@ -33403,7 +33224,7 @@
     },
     {
       "id": "Q-C13-004",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "medium",
       "interaction_type": "concept_matching",
@@ -33502,7 +33323,7 @@
     },
     {
       "id": "Q-C13-005",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "medium",
       "interaction_type": "concept_matching",
@@ -33601,7 +33422,7 @@
     },
     {
       "id": "Q-C13-006",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "medium",
       "interaction_type": "concept_matching",
@@ -33700,7 +33521,7 @@
     },
     {
       "id": "Q-C13-007",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "hard",
       "interaction_type": "concept_matching",
@@ -33799,7 +33620,7 @@
     },
     {
       "id": "Q-C13-008",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "hard",
       "interaction_type": "concept_matching",
@@ -33898,7 +33719,7 @@
     },
     {
       "id": "Q-C13-009",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "hard",
       "interaction_type": "concept_matching",
@@ -33997,7 +33818,7 @@
     },
     {
       "id": "Q-C13-010",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -34084,7 +33905,7 @@
     },
     {
       "id": "Q-C13-011",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -34171,7 +33992,7 @@
     },
     {
       "id": "Q-C13-012",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -34258,7 +34079,7 @@
     },
     {
       "id": "Q-C13-013",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -34344,7 +34165,7 @@
     },
     {
       "id": "Q-C13-014",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -34430,7 +34251,7 @@
     },
     {
       "id": "Q-C13-015",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -34516,7 +34337,7 @@
     },
     {
       "id": "Q-C13-016",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -34602,7 +34423,7 @@
     },
     {
       "id": "Q-C13-017",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -34688,7 +34509,7 @@
     },
     {
       "id": "Q-C13-018",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -34774,7 +34595,7 @@
     },
     {
       "id": "Q-C13-019",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -34858,7 +34679,7 @@
     },
     {
       "id": "Q-C13-020",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -34942,7 +34763,7 @@
     },
     {
       "id": "Q-C13-021",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -35026,7 +34847,7 @@
     },
     {
       "id": "Q-C13-022",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -35111,7 +34932,7 @@
     },
     {
       "id": "Q-C13-023",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -35196,7 +35017,7 @@
     },
     {
       "id": "Q-C13-024",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -35281,7 +35102,7 @@
     },
     {
       "id": "Q-C13-025",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -35365,7 +35186,7 @@
     },
     {
       "id": "Q-C13-026",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -35449,7 +35270,7 @@
     },
     {
       "id": "Q-C13-027",
-      "competency_id": "C-13",
+      "competency_id": "C-01",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -40351,7 +40172,7 @@
     },
     {
       "id": "Q-C15-118",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -40452,7 +40273,7 @@
     },
     {
       "id": "Q-C15-119",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -40553,7 +40374,7 @@
     },
     {
       "id": "Q-C15-120",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -40654,7 +40475,7 @@
     },
     {
       "id": "Q-C15-121",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -40770,7 +40591,7 @@
     },
     {
       "id": "Q-C15-122",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -40886,7 +40707,7 @@
     },
     {
       "id": "Q-C15-123",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -41002,7 +40823,7 @@
     },
     {
       "id": "Q-C15-124",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -41118,7 +40939,7 @@
     },
     {
       "id": "Q-C15-125",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -41234,7 +41055,7 @@
     },
     {
       "id": "Q-C15-126",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -41350,7 +41171,7 @@
     },
     {
       "id": "Q-C15-127",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -41422,7 +41243,7 @@
     },
     {
       "id": "Q-C15-128",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -41494,7 +41315,7 @@
     },
     {
       "id": "Q-C15-129",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -41566,7 +41387,7 @@
     },
     {
       "id": "Q-C15-130",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -41650,7 +41471,7 @@
     },
     {
       "id": "Q-C15-131",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -41734,7 +41555,7 @@
     },
     {
       "id": "Q-C15-132",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -41818,7 +41639,7 @@
     },
     {
       "id": "Q-C15-133",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -41902,7 +41723,7 @@
     },
     {
       "id": "Q-C15-134",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -41986,7 +41807,7 @@
     },
     {
       "id": "Q-C15-135",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -42070,7 +41891,7 @@
     },
     {
       "id": "Q-C15-136",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -42156,7 +41977,7 @@
     },
     {
       "id": "Q-C15-137",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -42242,7 +42063,7 @@
     },
     {
       "id": "Q-C15-138",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -42328,7 +42149,7 @@
     },
     {
       "id": "Q-C15-139",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -42415,7 +42236,7 @@
     },
     {
       "id": "Q-C15-140",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -42502,7 +42323,7 @@
     },
     {
       "id": "Q-C15-141",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -42589,7 +42410,7 @@
     },
     {
       "id": "Q-C15-142",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -42675,7 +42496,7 @@
     },
     {
       "id": "Q-C15-143",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -42761,7 +42582,7 @@
     },
     {
       "id": "Q-C15-144",
-      "competency_id": "C-15",
+      "competency_id": "C-03",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -42847,7 +42668,7 @@
     },
     {
       "id": "Q-C16-181",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -42948,7 +42769,7 @@
     },
     {
       "id": "Q-C16-182",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -43049,7 +42870,7 @@
     },
     {
       "id": "Q-C16-183",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -43150,7 +42971,7 @@
     },
     {
       "id": "Q-C16-184",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -43251,7 +43072,7 @@
     },
     {
       "id": "Q-C16-185",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -43352,7 +43173,7 @@
     },
     {
       "id": "Q-C16-186",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -43453,7 +43274,7 @@
     },
     {
       "id": "Q-C16-187",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -43554,7 +43375,7 @@
     },
     {
       "id": "Q-C16-188",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -43655,7 +43476,7 @@
     },
     {
       "id": "Q-C16-189",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -43756,7 +43577,7 @@
     },
     {
       "id": "Q-C16-190",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -43843,7 +43664,7 @@
     },
     {
       "id": "Q-C16-191",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -43930,7 +43751,7 @@
     },
     {
       "id": "Q-C16-192",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -44017,7 +43838,7 @@
     },
     {
       "id": "Q-C16-193",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -44103,7 +43924,7 @@
     },
     {
       "id": "Q-C16-194",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -44189,7 +44010,7 @@
     },
     {
       "id": "Q-C16-195",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -44275,7 +44096,7 @@
     },
     {
       "id": "Q-C16-196",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -44361,7 +44182,7 @@
     },
     {
       "id": "Q-C16-197",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -44447,7 +44268,7 @@
     },
     {
       "id": "Q-C16-198",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -44533,7 +44354,7 @@
     },
     {
       "id": "Q-C16-199",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -44617,7 +44438,7 @@
     },
     {
       "id": "Q-C16-200",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -44701,7 +44522,7 @@
     },
     {
       "id": "Q-C16-201",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -44785,7 +44606,7 @@
     },
     {
       "id": "Q-C16-202",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -44870,7 +44691,7 @@
     },
     {
       "id": "Q-C16-203",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -44955,7 +44776,7 @@
     },
     {
       "id": "Q-C16-204",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -45040,7 +44861,7 @@
     },
     {
       "id": "Q-C16-205",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -45124,7 +44945,7 @@
     },
     {
       "id": "Q-C16-206",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -45208,7 +45029,7 @@
     },
     {
       "id": "Q-C16-207",
-      "competency_id": "C-16",
+      "competency_id": "C-04",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -45292,7 +45113,7 @@
     },
     {
       "id": "Q-C17-208",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -45393,7 +45214,7 @@
     },
     {
       "id": "Q-C17-209",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -45494,7 +45315,7 @@
     },
     {
       "id": "Q-C17-210",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -45595,7 +45416,7 @@
     },
     {
       "id": "Q-C17-211",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -45696,7 +45517,7 @@
     },
     {
       "id": "Q-C17-212",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -45797,7 +45618,7 @@
     },
     {
       "id": "Q-C17-213",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -45898,7 +45719,7 @@
     },
     {
       "id": "Q-C17-214",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -45999,7 +45820,7 @@
     },
     {
       "id": "Q-C17-215",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -46100,7 +45921,7 @@
     },
     {
       "id": "Q-C17-216",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -46201,7 +46022,7 @@
     },
     {
       "id": "Q-C17-217",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -46279,7 +46100,7 @@
     },
     {
       "id": "Q-C17-218",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -46357,7 +46178,7 @@
     },
     {
       "id": "Q-C17-219",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -46435,7 +46256,7 @@
     },
     {
       "id": "Q-C17-220",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -46525,7 +46346,7 @@
     },
     {
       "id": "Q-C17-221",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -46615,7 +46436,7 @@
     },
     {
       "id": "Q-C17-222",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -46705,7 +46526,7 @@
     },
     {
       "id": "Q-C17-223",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -46782,7 +46603,7 @@
     },
     {
       "id": "Q-C17-224",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -46859,7 +46680,7 @@
     },
     {
       "id": "Q-C17-225",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -46936,7 +46757,7 @@
     },
     {
       "id": "Q-C17-226",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -47022,7 +46843,7 @@
     },
     {
       "id": "Q-C17-227",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -47108,7 +46929,7 @@
     },
     {
       "id": "Q-C17-228",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -47194,7 +47015,7 @@
     },
     {
       "id": "Q-C17-229",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -47281,7 +47102,7 @@
     },
     {
       "id": "Q-C17-230",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -47368,7 +47189,7 @@
     },
     {
       "id": "Q-C17-231",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -47455,7 +47276,7 @@
     },
     {
       "id": "Q-C17-232",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -47541,7 +47362,7 @@
     },
     {
       "id": "Q-C17-233",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -47627,7 +47448,7 @@
     },
     {
       "id": "Q-C17-234",
-      "competency_id": "C-17",
+      "competency_id": "C-05",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -47713,7 +47534,7 @@
     },
     {
       "id": "Q-C18-307",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -47814,7 +47635,7 @@
     },
     {
       "id": "Q-C18-308",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -47915,7 +47736,7 @@
     },
     {
       "id": "Q-C18-309",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -48016,7 +47837,7 @@
     },
     {
       "id": "Q-C18-310",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -48117,7 +47938,7 @@
     },
     {
       "id": "Q-C18-311",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -48218,7 +48039,7 @@
     },
     {
       "id": "Q-C18-312",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -48319,7 +48140,7 @@
     },
     {
       "id": "Q-C18-313",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -48420,7 +48241,7 @@
     },
     {
       "id": "Q-C18-314",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -48521,7 +48342,7 @@
     },
     {
       "id": "Q-C18-315",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -48622,7 +48443,7 @@
     },
     {
       "id": "Q-C18-316",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -48707,7 +48528,7 @@
     },
     {
       "id": "Q-C18-317",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -48792,7 +48613,7 @@
     },
     {
       "id": "Q-C18-318",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -48877,7 +48698,7 @@
     },
     {
       "id": "Q-C18-319",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -48961,7 +48782,7 @@
     },
     {
       "id": "Q-C18-320",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -49045,7 +48866,7 @@
     },
     {
       "id": "Q-C18-321",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -49129,7 +48950,7 @@
     },
     {
       "id": "Q-C18-322",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -49213,7 +49034,7 @@
     },
     {
       "id": "Q-C18-323",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -49297,7 +49118,7 @@
     },
     {
       "id": "Q-C18-324",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -49381,7 +49202,7 @@
     },
     {
       "id": "Q-C18-325",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -49467,7 +49288,7 @@
     },
     {
       "id": "Q-C18-326",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -49553,7 +49374,7 @@
     },
     {
       "id": "Q-C18-327",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -49639,7 +49460,7 @@
     },
     {
       "id": "Q-C18-328",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -49726,7 +49547,7 @@
     },
     {
       "id": "Q-C18-329",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -49813,7 +49634,7 @@
     },
     {
       "id": "Q-C18-330",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -49900,7 +49721,7 @@
     },
     {
       "id": "Q-C18-331",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -49986,7 +49807,7 @@
     },
     {
       "id": "Q-C18-332",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -50072,7 +49893,7 @@
     },
     {
       "id": "Q-C18-333",
-      "competency_id": "C-18",
+      "competency_id": "C-06",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -50158,7 +49979,7 @@
     },
     {
       "id": "Q-C19-442",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -50266,7 +50087,7 @@
     },
     {
       "id": "Q-C19-443",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -50374,7 +50195,7 @@
     },
     {
       "id": "Q-C19-444",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -50482,7 +50303,7 @@
     },
     {
       "id": "Q-C19-445",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -50590,7 +50411,7 @@
     },
     {
       "id": "Q-C19-446",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -50698,7 +50519,7 @@
     },
     {
       "id": "Q-C19-447",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -50806,7 +50627,7 @@
     },
     {
       "id": "Q-C19-448",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -50914,7 +50735,7 @@
     },
     {
       "id": "Q-C19-449",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -51022,7 +50843,7 @@
     },
     {
       "id": "Q-C19-450",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -51130,7 +50951,7 @@
     },
     {
       "id": "Q-C19-451",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -51215,7 +51036,7 @@
     },
     {
       "id": "Q-C19-452",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -51300,7 +51121,7 @@
     },
     {
       "id": "Q-C19-453",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -51385,7 +51206,7 @@
     },
     {
       "id": "Q-C19-454",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -51469,7 +51290,7 @@
     },
     {
       "id": "Q-C19-455",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -51553,7 +51374,7 @@
     },
     {
       "id": "Q-C19-456",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -51637,7 +51458,7 @@
     },
     {
       "id": "Q-C19-457",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -51721,7 +51542,7 @@
     },
     {
       "id": "Q-C19-458",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -51805,7 +51626,7 @@
     },
     {
       "id": "Q-C19-459",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -51889,7 +51710,7 @@
     },
     {
       "id": "Q-C19-460",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -51975,7 +51796,7 @@
     },
     {
       "id": "Q-C19-461",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -52061,7 +51882,7 @@
     },
     {
       "id": "Q-C19-462",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -52147,7 +51968,7 @@
     },
     {
       "id": "Q-C19-463",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -52234,7 +52055,7 @@
     },
     {
       "id": "Q-C19-464",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -52321,7 +52142,7 @@
     },
     {
       "id": "Q-C19-465",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -52408,7 +52229,7 @@
     },
     {
       "id": "Q-C19-466",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -52494,7 +52315,7 @@
     },
     {
       "id": "Q-C19-467",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -52580,7 +52401,7 @@
     },
     {
       "id": "Q-C19-468",
-      "competency_id": "C-19",
+      "competency_id": "C-07",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -52666,7 +52487,7 @@
     },
     {
       "id": "Q-C20-505",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -52752,7 +52573,7 @@
     },
     {
       "id": "Q-C20-506",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -52838,7 +52659,7 @@
     },
     {
       "id": "Q-C20-507",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -52924,7 +52745,7 @@
     },
     {
       "id": "Q-C20-508",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -53010,7 +52831,7 @@
     },
     {
       "id": "Q-C20-509",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -53096,7 +52917,7 @@
     },
     {
       "id": "Q-C20-510",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -53182,7 +53003,7 @@
     },
     {
       "id": "Q-C20-511",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -53268,7 +53089,7 @@
     },
     {
       "id": "Q-C20-512",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -53354,7 +53175,7 @@
     },
     {
       "id": "Q-C20-513",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -53440,7 +53261,7 @@
     },
     {
       "id": "Q-C20-514",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -53525,7 +53346,7 @@
     },
     {
       "id": "Q-C20-515",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -53610,7 +53431,7 @@
     },
     {
       "id": "Q-C20-516",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -53695,7 +53516,7 @@
     },
     {
       "id": "Q-C20-517",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -53779,7 +53600,7 @@
     },
     {
       "id": "Q-C20-518",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -53863,7 +53684,7 @@
     },
     {
       "id": "Q-C20-519",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -53947,7 +53768,7 @@
     },
     {
       "id": "Q-C20-520",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -54017,7 +53838,7 @@
     },
     {
       "id": "Q-C20-521",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -54087,7 +53908,7 @@
     },
     {
       "id": "Q-C20-522",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -54157,7 +53978,7 @@
     },
     {
       "id": "Q-C20-523",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "unstructured_model",
@@ -54273,7 +54094,7 @@
     },
     {
       "id": "Q-C20-524",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "unstructured_model",
@@ -54389,7 +54210,7 @@
     },
     {
       "id": "Q-C20-525",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "unstructured_model",
@@ -54505,7 +54326,7 @@
     },
     {
       "id": "Q-C20-526",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "unstructured_model",
@@ -54626,7 +54447,7 @@
     },
     {
       "id": "Q-C20-527",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "unstructured_model",
@@ -54747,7 +54568,7 @@
     },
     {
       "id": "Q-C20-528",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "medium",
       "interaction_type": "unstructured_model",
@@ -54868,7 +54689,7 @@
     },
     {
       "id": "Q-C20-529",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Create",
       "difficulty": "hard",
       "interaction_type": "unstructured_model",
@@ -54984,7 +54805,7 @@
     },
     {
       "id": "Q-C20-530",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Create",
       "difficulty": "hard",
       "interaction_type": "unstructured_model",
@@ -55100,7 +54921,7 @@
     },
     {
       "id": "Q-C20-531",
-      "competency_id": "C-20",
+      "competency_id": "C-08",
       "bloom_taxonomy_level": "Create",
       "difficulty": "hard",
       "interaction_type": "unstructured_model",
@@ -55216,7 +55037,7 @@
     },
     {
       "id": "Q-C21-568",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -55302,7 +55123,7 @@
     },
     {
       "id": "Q-C21-569",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -55388,7 +55209,7 @@
     },
     {
       "id": "Q-C21-570",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -55474,7 +55295,7 @@
     },
     {
       "id": "Q-C21-571",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -55560,7 +55381,7 @@
     },
     {
       "id": "Q-C21-572",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -55646,7 +55467,7 @@
     },
     {
       "id": "Q-C21-573",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -55732,7 +55553,7 @@
     },
     {
       "id": "Q-C21-574",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -55818,7 +55639,7 @@
     },
     {
       "id": "Q-C21-575",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -55904,7 +55725,7 @@
     },
     {
       "id": "Q-C21-576",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -55990,7 +55811,7 @@
     },
     {
       "id": "Q-C21-577",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -56076,7 +55897,7 @@
     },
     {
       "id": "Q-C21-578",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -56162,7 +55983,7 @@
     },
     {
       "id": "Q-C21-579",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -56248,7 +56069,7 @@
     },
     {
       "id": "Q-C21-580",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -56333,7 +56154,7 @@
     },
     {
       "id": "Q-C21-581",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -56418,7 +56239,7 @@
     },
     {
       "id": "Q-C21-582",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -56503,7 +56324,7 @@
     },
     {
       "id": "Q-C21-583",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -56586,7 +56407,7 @@
     },
     {
       "id": "Q-C21-584",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -56669,7 +56490,7 @@
     },
     {
       "id": "Q-C21-585",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -56752,7 +56573,7 @@
     },
     {
       "id": "Q-C21-586",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -56853,7 +56674,7 @@
     },
     {
       "id": "Q-C21-587",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -56954,7 +56775,7 @@
     },
     {
       "id": "Q-C21-588",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -57055,7 +56876,7 @@
     },
     {
       "id": "Q-C21-589",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -57157,7 +56978,7 @@
     },
     {
       "id": "Q-C21-590",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -57259,7 +57080,7 @@
     },
     {
       "id": "Q-C21-591",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -57361,7 +57182,7 @@
     },
     {
       "id": "Q-C21-592",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -57462,7 +57283,7 @@
     },
     {
       "id": "Q-C21-593",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -57563,7 +57384,7 @@
     },
     {
       "id": "Q-C21-594",
-      "competency_id": "C-21",
+      "competency_id": "C-09",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -57664,7 +57485,7 @@
     },
     {
       "id": "Q-C22-631",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -57750,7 +57571,7 @@
     },
     {
       "id": "Q-C22-632",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -57836,7 +57657,7 @@
     },
     {
       "id": "Q-C22-633",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -57922,7 +57743,7 @@
     },
     {
       "id": "Q-C22-634",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -58008,7 +57829,7 @@
     },
     {
       "id": "Q-C22-635",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -58094,7 +57915,7 @@
     },
     {
       "id": "Q-C22-636",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -58180,7 +58001,7 @@
     },
     {
       "id": "Q-C22-637",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -58266,7 +58087,7 @@
     },
     {
       "id": "Q-C22-638",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -58352,7 +58173,7 @@
     },
     {
       "id": "Q-C22-639",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -58438,7 +58259,7 @@
     },
     {
       "id": "Q-C22-640",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -58540,7 +58361,7 @@
     },
     {
       "id": "Q-C22-641",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -58642,7 +58463,7 @@
     },
     {
       "id": "Q-C22-642",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "easy",
       "interaction_type": "proof_dag",
@@ -58744,7 +58565,7 @@
     },
     {
       "id": "Q-C22-643",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -58867,7 +58688,7 @@
     },
     {
       "id": "Q-C22-644",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -58990,7 +58811,7 @@
     },
     {
       "id": "Q-C22-645",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "proof_dag",
@@ -59113,7 +58934,7 @@
     },
     {
       "id": "Q-C22-646",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -59236,7 +59057,7 @@
     },
     {
       "id": "Q-C22-647",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -59359,7 +59180,7 @@
     },
     {
       "id": "Q-C22-648",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "proof_dag",
@@ -59482,7 +59303,7 @@
     },
     {
       "id": "Q-C22-649",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -59566,7 +59387,7 @@
     },
     {
       "id": "Q-C22-650",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -59650,7 +59471,7 @@
     },
     {
       "id": "Q-C22-651",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -59734,7 +59555,7 @@
     },
     {
       "id": "Q-C22-652",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -59805,7 +59626,7 @@
     },
     {
       "id": "Q-C22-653",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -59876,7 +59697,7 @@
     },
     {
       "id": "Q-C22-654",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -59947,7 +59768,7 @@
     },
     {
       "id": "Q-C22-655",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -60031,7 +59852,7 @@
     },
     {
       "id": "Q-C22-656",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -60115,7 +59936,7 @@
     },
     {
       "id": "Q-C22-657",
-      "competency_id": "C-22",
+      "competency_id": "C-10",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -60199,7 +60020,7 @@
     },
     {
       "id": "Q-C23-694",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -60285,7 +60106,7 @@
     },
     {
       "id": "Q-C23-695",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -60371,7 +60192,7 @@
     },
     {
       "id": "Q-C23-696",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "multiple_select",
@@ -60457,7 +60278,7 @@
     },
     {
       "id": "Q-C23-697",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -60543,7 +60364,7 @@
     },
     {
       "id": "Q-C23-698",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -60629,7 +60450,7 @@
     },
     {
       "id": "Q-C23-699",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Apply",
       "difficulty": "medium",
       "interaction_type": "multiple_select",
@@ -60715,7 +60536,7 @@
     },
     {
       "id": "Q-C23-700",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -60801,7 +60622,7 @@
     },
     {
       "id": "Q-C23-701",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -60887,7 +60708,7 @@
     },
     {
       "id": "Q-C23-702",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "multiple_select",
@@ -60973,7 +60794,7 @@
     },
     {
       "id": "Q-C23-703",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -61058,7 +60879,7 @@
     },
     {
       "id": "Q-C23-704",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -61143,7 +60964,7 @@
     },
     {
       "id": "Q-C23-705",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "easy",
       "interaction_type": "adversarial_break",
@@ -61228,7 +61049,7 @@
     },
     {
       "id": "Q-C23-706",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -61312,7 +61133,7 @@
     },
     {
       "id": "Q-C23-707",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -61396,7 +61217,7 @@
     },
     {
       "id": "Q-C23-708",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "adversarial_break",
@@ -61480,7 +61301,7 @@
     },
     {
       "id": "Q-C23-709",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -61564,7 +61385,7 @@
     },
     {
       "id": "Q-C23-710",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -61648,7 +61469,7 @@
     },
     {
       "id": "Q-C23-711",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "adversarial_break",
@@ -61732,7 +61553,7 @@
     },
     {
       "id": "Q-C23-712",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "open_symbolic",
@@ -61789,7 +61610,7 @@
     },
     {
       "id": "Q-C23-713",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "open_symbolic",
@@ -61846,7 +61667,7 @@
     },
     {
       "id": "Q-C23-714",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Understand",
       "difficulty": "easy",
       "interaction_type": "open_symbolic",
@@ -61903,7 +61724,7 @@
     },
     {
       "id": "Q-C23-715",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "open_symbolic",
@@ -61962,7 +61783,7 @@
     },
     {
       "id": "Q-C23-716",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "open_symbolic",
@@ -62021,7 +61842,7 @@
     },
     {
       "id": "Q-C23-717",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Analyze",
       "difficulty": "medium",
       "interaction_type": "open_symbolic",
@@ -62080,7 +61901,7 @@
     },
     {
       "id": "Q-C23-718",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "open_symbolic",
@@ -62137,7 +61958,7 @@
     },
     {
       "id": "Q-C23-719",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "open_symbolic",
@@ -62194,7 +62015,7 @@
     },
     {
       "id": "Q-C23-720",
-      "competency_id": "C-23",
+      "competency_id": "C-12",
       "bloom_taxonomy_level": "Evaluate",
       "difficulty": "hard",
       "interaction_type": "open_symbolic",
