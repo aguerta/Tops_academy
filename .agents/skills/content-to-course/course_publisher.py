@@ -871,6 +871,18 @@ class CoursePublisher:
         course_title = parsed.get("course_title") or parsed.get("title") or "Curso Top's Academy"
         json_path = out_dir / f"{course_id}.json"
 
+        # Safety belt: auto-enable append mode if publishing from an incremental delta work_dir
+        if not append and work_dir:
+            _wd = Path(work_dir)
+            if _wd.name == "work_append" or (_wd / "delta_manifest.json").is_file():
+                append = True
+                logger.warning(
+                    "CoursePublisher safety belt: auto-enabled append=True from delta work_dir '%s' "
+                    "to prevent overwriting existing course '%s'.",
+                    _wd,
+                    json_path.name,
+                )
+
         # Handle corrupted Unicode in course_title (\ufffd)
         if is_corrupted_unicode(course_title):
             logger.warning("Course title contains corrupted Unicode character ('\\ufffd'): %r.", course_title)
