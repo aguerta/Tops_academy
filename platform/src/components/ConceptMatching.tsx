@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ConceptMatchingSpec } from '../types';
-import { toPlainOptionLabel } from '../utils/latexOptionLabel';
+import { MathSelect } from './MathSelect';
 import { MathText } from './MathText';
 
 interface ConceptMatchingProps {
@@ -76,26 +76,20 @@ export const ConceptMatching: React.FC<ConceptMatchingProps> = ({
               </div>
 
               <div className="flex items-center gap-2">
-                <select
-                  data-testid={`matching-select-${pr.id}`}
-                  aria-label={`Emparejar premisa ${idx + 1}`}
+                <MathSelect
+                  testId={`matching-select-${pr.id}`}
+                  ariaLabel={`Emparejar premisa ${idx + 1}`}
                   disabled={disabled}
                   value={assignedTid}
-                  onClick={(e) => e.stopPropagation()}
-                  onChange={(e) => handleAssign(pr.id, e.target.value)}
-                  className="w-full text-xs px-2 py-1.5 rounded border border-slate-300 bg-white text-slate-800 outline-none focus:border-ka-blue"
-                >
-                  <option value="">-- Selecciona correspondencia --</option>
-                  {spec.targets.map((tg, tIdx) => {
-                    const letter = String.fromCharCode(65 + tIdx);
-                    const cleanTarget = toPlainOptionLabel(tg.content, `Opción ${letter}`);
-                    return (
-                      <option key={tg.id} value={tg.id}>
-                        {letter}. {cleanTarget}
-                      </option>
-                    );
-                  })}
-                </select>
+                  placeholder="-- Selecciona correspondencia --"
+                  className="w-full"
+                  options={spec.targets.map((tg, tIdx) => ({
+                    value: tg.id,
+                    prefix: `${String.fromCharCode(65 + tIdx)}.`,
+                    label: tg.content,
+                  }))}
+                  onChange={(nextVal) => handleAssign(pr.id, nextVal)}
+                />
               </div>
               {assignedTarget && (
                 <div

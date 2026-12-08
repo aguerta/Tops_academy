@@ -1,6 +1,7 @@
 import React from 'react';
 import { ProofStep } from '../types';
-import { hasRawLatex, toPlainOptionLabel } from '../utils/latexOptionLabel';
+import { hasRawLatex } from '../utils/latexOptionLabel';
+import { MathSelect } from './MathSelect';
 import { MathText } from './MathText';
 
 interface StepTileProps {
@@ -111,21 +112,20 @@ export const StepTile: React.FC<StepTileProps> = ({
           >
             Justificación:
           </label>
-          <select
+          <MathSelect
             id={`proof-just-${step.id}`}
-            data-testid={`proof-just-${step.id}`}
+            testId={`proof-just-${step.id}`}
+            ariaLabel="Justificación"
             disabled={disabled}
             value={selectedJustification}
-            onChange={(e) => onChangeJustification?.(e.target.value)}
-            className="text-xs px-2.5 py-1.5 rounded border border-slate-300 bg-white text-slate-800 outline-none focus:border-ka-blue"
-          >
-            <option value="">-- Selecciona regla --</option>
-            {justificationBank.map((rule, rIdx) => (
-              <option key={rule} value={rule}>
-                {toPlainOptionLabel(rule, `Regla ${rIdx + 1}`)}
-              </option>
-            ))}
-          </select>
+            placeholder="-- Selecciona regla --"
+            className="min-w-[220px] flex-1 sm:flex-initial"
+            options={justificationBank.map((rule) => ({
+              value: rule,
+              label: rule,
+            }))}
+            onChange={(nextVal) => onChangeJustification?.(nextVal)}
+          />
           {selectedJustification && hasRawLatex(selectedJustification) && (
             <span
               data-testid={`proof-just-preview-${step.id}`}
