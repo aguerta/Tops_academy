@@ -498,6 +498,23 @@ class PipelineRunner:
 
         self.work_dir.mkdir(parents=True, exist_ok=True)
 
+        # Auto-detect incremental append mode when resuming against an existing work_append/ or delta_manifest.json
+        if not self.append:
+            _delta_manifest = self.work_dir / "delta_manifest.json"
+            _pre_manifest = self.work_dir / "pre_cta_manifest.json"
+            _manifest_append = False
+            if _pre_manifest.is_file():
+                try:
+                    _manifest_append = bool(json.loads(_pre_manifest.read_text(encoding="utf-8")).get("append_mode"))
+                except Exception:
+                    _manifest_append = False
+            if self.work_dir.name == "work_append" or _delta_manifest.is_file() or _manifest_append:
+                self.append = True
+                logger.info(
+                    "Auto-detected incremental append mode from work_dir '%s' (protecting base course).",
+                    self.work_dir,
+                )
+
         # Determine course ID
         if clean_course_id:
             self.course_id = sanitize_slug(clean_course_id)
@@ -2257,12 +2274,20 @@ class PipelineRunner:
         if cta_md_file.is_file():
             cta_md = cta_md_file.read_text(encoding="utf-8")
 
+        effective_append = bool(
+            self.append
+            or self.work_dir.name == "work_append"
+            or (self.work_dir / "delta_manifest.json").is_file()
+        )
+        if effective_append and not self.append:
+            logger.info("Stage publish auto-enabled append=True from work_dir '%s'.", self.work_dir)
+
         publisher = CoursePublisher(courses_dir=self.output_dir)
         pub_result = publisher.publish(
             course_data=course_data,
             strict=self.strict,
             cta_markdown=cta_md,
-            append=self.append,
+            append=effective_append,
             work_dir=self.work_dir,
         )
 
