@@ -3,6 +3,91 @@ import { AdversarialBreakSpec } from '../types';
 import { evaluateAdversarialReadouts } from '../services/symbolicValidator';
 import { MathText } from './MathText';
 
+const GREEK_WORDS = new Set([
+  'alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta', 'eta', 'theta',
+  'iota', 'kappa', 'lambda', 'mu', 'nu', 'xi', 'pi', 'rho', 'sigma',
+  'tau', 'upsilon', 'phi', 'chi', 'psi', 'omega',
+  'Gamma', 'Delta', 'Theta', 'Lambda', 'Xi', 'Pi', 'Sigma', 'Phi', 'Psi', 'Omega',
+]);
+
+const MATH_OPERATORS = new Set(['+', '-', '*', '/', '=', '|', '<', '>', '≤', '≥', '≠']);
+
+function convertMathFragmentToLatex(expr: string): string {
+  let out = expr;
+
+  // F_xdot -> F_{\dot{x}} (must wrap in braces for KaTeX subscript)
+  out = out.replace(/_([a-zA-Z])dot\b/g, '_{\\dot{$1}}');
+  // k_dot -> \dot{k}, p_dot -> \dot{p} (must run before general multi-char subscript)
+  out = out.replace(/([a-zA-Z])_dot\b/g, '\\dot{$1}');
+  // F_{xdot,xdot} -> F_{\dot{x},\dot{x}}
+  out = out.replace(/([a-zA-Z])dot\b/g, '\\dot{$1}');
+  // Multi-character subscripts without braces: R_XY -> R_{XY}, x_next -> x_{next}
+  out = out.replace(/_([a-zA-Z0-9]{2,})/g, '_{$1}');
+  // Derivatives & simple differentials: d/dt -> \frac{d}{dt}, dk/dt -> \frac{dk}{dt}, dC/C -> \frac{dC}{C}
+  out = out.replace(/\bd\/d([a-zA-Z])\b/g, '\\frac{d}{d$1}');
+  out = out.replace(/\bd([a-zA-Z])\/d([a-zA-Z])\b/g, '\\frac{d$1}{d$2}');
+  out = out.replace(/\bd([a-zA-Z])\/\1\b/g, '\\frac{d$1}{$1}');
+  // Greek letter names
+  out = out.replace(
+    /\b(alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Phi|Psi|Omega)\b/g,
+    '\\$1'
+  );
+  // Common operators
+  out = out.replace(/\bVar\(/g, '\\operatorname{Var}(');
+  out = out.replace(/\s*\*\s*/g, ' \\cdot ');
+
+  return out;
+}
+
+function isMathToken(token: string): boolean {
+  if (MATH_OPERATORS.has(token)) return true;
+  if (/[_^*/=|<>[\]()]/.test(token)) {
+    // Exclude pure parenthetical prose like "(%)"
+    if (/^\([^a-zA-Z0-9]+\)$/.test(token)) return false;
+    return true;
+  }
+  if (GREEK_WORDS.has(token)) return true;
+  if (/^[a-zA-Z0-9]$/.test(token)) return true;
+  return false;
+}
+
+/**
+ * Formats computed readout labels so that un-delimited math expressions
+ * (e.g. "F_x - d/dt(F_xdot)", "R_X(t,t) = x - a^2", "k_dot") render as KaTeX
+ * equations via MathText, while preserving existing $...$ delimiters and prose.
+ */
+export function formatReadoutLabel(label: string): string {
+  const trimmed = (label || '').trim();
+  if (!trimmed || trimmed.includes('$')) return label;
+
+  const hasMathCue =
+    /[_^*/=|<>[\]()]/.test(trimmed) ||
+    /\b(alpha|beta|gamma|delta|theta|lambda|mu|rho|sigma|tau|phi|psi|omega|Gamma|Delta|Theta|Lambda|Sigma|Phi|Psi|Omega)\b/.test(
+      trimmed
+    );
+  if (!hasMathCue) return label;
+
+  const tokens = trimmed.split(/\s+/);
+  const segments: Array<{ isMath: boolean; tokens: string[] }> = [];
+
+  for (const tok of tokens) {
+    const math = isMathToken(tok);
+    const prev = segments[segments.length - 1];
+    if (prev && prev.isMath === math) {
+      prev.tokens.push(tok);
+    } else {
+      segments.push({ isMath: math, tokens: [tok] });
+    }
+  }
+
+  return segments
+    .map((seg) => {
+      const joined = seg.tokens.join(' ');
+      return seg.isMath ? `$${convertMathFragmentToLatex(joined)}$` : joined;
+    })
+    .join(' ');
+}
+
 export interface AdversarialAnswerState {
   selectedStepId: string | null;
   selectedReasonId: string | null;
@@ -119,7 +204,7 @@ export const AdversarialArena: React.FC<AdversarialArenaProps> = ({
   );
 
   return (
-    <div data-testid="adversarial-arena-root" className="space-y-4 max-w-xl">
+    <div data-testid="adversarial-arena-root" className="space-y-4 max-w-2xl">
       {spec.prompt && (
         <div className="text-xs sm:text-sm font-semibold text-ka-text-secondary">
           <MathText text={spec.prompt} inline />
@@ -139,7 +224,7 @@ export const AdversarialArena: React.FC<AdversarialArenaProps> = ({
                 htmlFor={`adv-input-${iid}`}
                 className="block text-xs font-bold text-slate-700"
               >
-                <MathText text={inp.label || iid} inline />
+                <MathText text={formatReadoutLabel(inp.label || iid)} inline />
                 {(inp.min !== undefined || inp.max !== undefined) && (
                   <span className="ml-1.5 font-normal text-slate-500">
                     [{inp.min ?? '-∞'}, {inp.max ?? '+∞'}]
@@ -176,15 +261,15 @@ export const AdversarialArena: React.FC<AdversarialArenaProps> = ({
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
             Lectura computada en vivo
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {readouts.map((ro, idx) => (
               <div
                 key={ro.id}
                 data-testid={`adv-readout-${idx}`}
-                className="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded bg-white border border-slate-200 text-xs"
+                className="flex items-center justify-between gap-3 px-3 py-2 rounded bg-white border border-slate-200 text-sm"
               >
-                <span className="font-semibold text-slate-700 min-w-0">
-                  <MathText text={ro.label} inline />
+                <span className="font-semibold text-slate-700 min-w-0 leading-normal">
+                  <MathText text={formatReadoutLabel(ro.label)} inline />
                 </span>
                 <span className="font-mono font-bold text-ka-blue shrink-0">
                   {ro.formatted}
