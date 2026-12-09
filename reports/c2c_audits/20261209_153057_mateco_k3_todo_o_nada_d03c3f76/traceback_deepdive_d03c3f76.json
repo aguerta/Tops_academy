@@ -1,0 +1,2811 @@
+{
+  "conversation_id": "d03c3f76-34e7-482e-a58c-9a4baf965a0b",
+  "global_timings": {
+    "wall_clock_seconds": 892.0,
+    "wall_clock_minutes": 14.87,
+    "total_turns": 287,
+    "total_errors": 21,
+    "avg_inference_pct": 90.89,
+    "avg_tool_pct": 9.11
+  },
+  "stage_telemetry_v3": {
+    "work_dir": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\mateco_k3_todo_o_nada\\work",
+    "telemetry_dir": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\mateco_k3_todo_o_nada\\work\\telemetry\\by_conversation\\d03c3f76-34e7-482e-a58c-9a4baf965a0b",
+    "conversation_id_verified": true,
+    "snapshots_count": 9,
+    "stages": [
+      {
+        "stage_key": "00_prepare",
+        "stage_index": "00",
+        "stage_name": "prepare",
+        "timestamp": "2026-12-09T20:16:09.435805+00:00",
+        "duration_seconds": 0.24,
+        "stage_total_tokens": 0,
+        "stage_active_tokens": 0,
+        "subagents_captured_count": 0,
+        "metadata": {
+          "duration_seconds": 0.24054670333862305
+        }
+      },
+      {
+        "stage_key": "00b_bootstrap",
+        "stage_index": "00b",
+        "stage_name": "bootstrap",
+        "timestamp": "2026-12-09T20:16:09.549007+00:00",
+        "duration_seconds": 0.35,
+        "stage_total_tokens": 0,
+        "stage_active_tokens": 0,
+        "subagents_captured_count": 0,
+        "metadata": {
+          "duration_seconds": 0.35374927520751953,
+          "lock_file": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\mateco_k3_todo_o_nada\\work\\.c2c_subagent_lock.json"
+        }
+      },
+      {
+        "stage_key": "01_cta",
+        "stage_index": "01",
+        "stage_name": "cta",
+        "timestamp": "2026-12-09T20:19:08.930182+00:00",
+        "duration_seconds": 2.02,
+        "stage_total_tokens": 0,
+        "stage_active_tokens": 0,
+        "subagents_captured_count": 0,
+        "metadata": {
+          "duration_seconds": 2.0180869102478027,
+          "competencies": 32
+        }
+      },
+      {
+        "stage_key": "02_shard",
+        "stage_index": "02",
+        "stage_name": "shard",
+        "timestamp": "2026-12-09T20:19:10.345258+00:00",
+        "duration_seconds": 0.08,
+        "stage_total_tokens": 0,
+        "stage_active_tokens": 0,
+        "subagents_captured_count": 0,
+        "metadata": {
+          "duration_seconds": 0.08330321311950684,
+          "shards": 32
+        }
+      },
+      {
+        "stage_key": "03_templates",
+        "stage_index": "03",
+        "stage_name": "templates",
+        "timestamp": "2026-12-09T20:30:41.995085+00:00",
+        "duration_seconds": 0.7,
+        "stage_total_tokens": 0,
+        "stage_active_tokens": 0,
+        "subagents_captured_count": 0,
+        "metadata": {
+          "duration_seconds": 0.6979131698608398,
+          "count": 32
+        }
+      },
+      {
+        "stage_key": "04_build",
+        "stage_index": "04",
+        "stage_name": "build",
+        "timestamp": "2026-12-09T20:30:49.811767+00:00",
+        "duration_seconds": 7.75,
+        "stage_total_tokens": 0,
+        "stage_active_tokens": 0,
+        "subagents_captured_count": 0,
+        "metadata": {
+          "duration_seconds": 7.747016668319702,
+          "total_questions": 1047
+        }
+      },
+      {
+        "stage_key": "05_verify",
+        "stage_index": "05",
+        "stage_name": "verify",
+        "timestamp": "2026-12-09T20:30:52.272601+00:00",
+        "duration_seconds": 2.38,
+        "stage_total_tokens": 0,
+        "stage_active_tokens": 0,
+        "subagents_captured_count": 0,
+        "metadata": {
+          "duration_seconds": 2.3757505416870117,
+          "verified_course_path": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\mateco_k3_todo_o_nada\\work\\course_verified.json"
+        }
+      },
+      {
+        "stage_key": "05b_judge_compare",
+        "stage_index": "05b",
+        "stage_name": "judge_compare",
+        "timestamp": "2026-12-09T20:27:39.578061+00:00",
+        "duration_seconds": 0.1,
+        "stage_total_tokens": 0,
+        "stage_active_tokens": 0,
+        "subagents_captured_count": 0,
+        "metadata": {
+          "duration_seconds": 0.09636497497558594,
+          "passed": false
+        }
+      },
+      {
+        "stage_key": "06_publish",
+        "stage_index": "06",
+        "stage_name": "publish",
+        "timestamp": "2026-12-09T20:30:57.414956+00:00",
+        "duration_seconds": 4.95,
+        "stage_total_tokens": 0,
+        "stage_active_tokens": 0,
+        "subagents_captured_count": 0,
+        "metadata": {
+          "duration_seconds": 4.9503419399261475,
+          "published_json": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\mateco_k3_todo_o_nada.json"
+        }
+      }
+    ]
+  },
+  "thinking_traces": {
+    "total_thinking_turns": 91,
+    "total_thinking_chars": 249732,
+    "agents": {
+      "Orchestrator": {
+        "thinking_turns_count": 3,
+        "total_thinking_chars": 1062,
+        "traces": [
+          {
+            "step_index": 4,
+            "created_at": "2026-12-09T20:16:01Z",
+            "thinking_chars": 258,
+            "thinking_snippet": "Request mandates a course generation derived from source material using a map-reduce granular structure. Initial workflow initialization requires a bootstrap stage with a specific course identifier. Setting up parameters to execute the boot"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:16:09Z",
+            "thinking_chars": 531,
+            "thinking_snippet": "Bootstrap execution completes successfully in 0.35 seconds, returning a ready status with the target course identifier and working directory paths. Workflow script paths resolve correctly, subagents preload as expected, and unit metrics awa"
+          },
+          {
+            "step_index": 13,
+            "created_at": "2026-12-09T20:30:34Z",
+            "thinking_chars": 273,
+            "thinking_snippet": "Execution finished successfully in just over fourteen minutes, processing multiple worker threads, author records, and judge modules without throwing errors. Output artifacts generated correctly across all directory paths, confirming the pi"
+          }
+        ]
+      },
+      "CTA Architect (part_01)": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 2596,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:16:18Z",
+            "thinking_chars": 2596,
+            "thinking_snippet": "Reviewing the initial pages of the dynamic optimization text on variational calculus principles. Initial impression suggests standard foundational definitions, but mathematical steps require rigorous first-principles verification to catch p"
+          }
+        ]
+      },
+      "CTA Architect (part_05)": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 2911,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:16:19Z",
+            "thinking_chars": 2911,
+            "thinking_snippet": "Document text lists introductory examples of dynamic optimization and optimal control theory across the initial pages. Verifying whether mathematical formulations require error checks via first principles while parsing the structural index."
+          }
+        ]
+      },
+      "CTA Architect (part_02)": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 2919,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:16:19Z",
+            "thinking_chars": 2919,
+            "thinking_snippet": "Source document naming rule requires mapping slice pages back to the original source PDF nomenclature, using 1-indexed absolute page numbers instead of partial slice identifiers. Verifying absolute index offsets for the current document sli"
+          }
+        ]
+      },
+      "CTA Architect (part_08)": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 2314,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:16:18Z",
+            "thinking_chars": 2314,
+            "thinking_snippet": "Examining the document structure reveals a focus on discrete-time dynamic programming, specifically covering the Hamiltonian, Bellman equation, and Euler equation across thirteen pages. Initial review of the second page confirms a comprehen"
+          }
+        ]
+      },
+      "CTA Architect (part_04)": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 3284,
+        "traces": [
+          {
+            "step_index": 1,
+            "created_at": "2026-12-09T20:16:16Z",
+            "thinking_chars": 375,
+            "thinking_snippet": "Reading the target document across the initial page range yields the source material for the optimal control module. Initial assumption pointed toward a single-file generation scheme, but directory structures require partitioning the extrac"
+          },
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:16:20Z",
+            "thinking_chars": 2909,
+            "thinking_snippet": "Document pages verify as fully readable, requiring a precise mapping against the contract specification. Initial design plans target version 2 compliance, structuring the eleven-element tuple indices meticulously to align with the required"
+          }
+        ]
+      },
+      "CTA Architect (part_06)": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 1947,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:16:19Z",
+            "thinking_chars": 1947,
+            "thinking_snippet": "Extracting the continuous-time optimal control formulation from the text yields the standard Hamiltonian setup. The necessary conditions for optimality require differentiating the Hamiltonian with respect to control and state vectors. Verif"
+          }
+        ]
+      },
+      "CTA Architect (part_03)": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 3101,
+        "traces": [
+          {
+            "step_index": 1,
+            "created_at": "2026-12-09T20:16:17Z",
+            "thinking_chars": 129,
+            "thinking_snippet": "Target document identified for extraction within the specified scope. Initial access requires reading the source file directly."
+          },
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:16:20Z",
+            "thinking_chars": 2972,
+            "thinking_snippet": "Initial scan of the document outlines a seven-step framework for solving economic calculus of variations problems, beginning with economic interpretation and mathematical formulation of the intertemporal optimization functional. Proceeding"
+          }
+        ]
+      },
+      "CTA Architect (part_09)": {
+        "thinking_turns_count": 3,
+        "total_thinking_chars": 3390,
+        "traces": [
+          {
+            "step_index": 1,
+            "created_at": "2026-12-09T20:16:17Z",
+            "thinking_chars": 352,
+            "thinking_snippet": "Reading the specified study guide pages to extract dynamic programming problem frameworks. Initial thought assumes direct transcription of the source material, but structural formatting requires converting raw study notes into a structured"
+          },
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:16:20Z",
+            "thinking_chars": 2846,
+            "thinking_snippet": "Evaluating the study guide across the six-page span requires targeting three to four core competencies to match the desired density contract. Initial inclination favored four competencies, but aligning with the granular component bounds dic"
+          },
+          {
+            "step_index": 9,
+            "created_at": "2026-12-09T20:17:12Z",
+            "thinking_chars": 192,
+            "thinking_snippet": "Schema validation passes successfully alongside coverage verification for pages one through six. Generation completes efficiently with all distractors compiled and written to target storage."
+          }
+        ]
+      },
+      "CTA Architect (part_07)": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 2139,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:16:19Z",
+            "thinking_chars": 2139,
+            "thinking_snippet": "Optimal control theory framework applies to economic problems requiring dynamic optimization via Pontryagin's maximum principle. Economic interpretation of optimal trajectories forms a core requirement alongside formal problem resolution."
+          }
+        ]
+      },
+      "CTA Harmonizer": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 13342,
+        "traces": [
+          {
+            "step_index": 9,
+            "created_at": "2026-12-09T20:17:34Z",
+            "thinking_chars": 13342,
+            "thinking_snippet": "Draft count significantly exceeds recommended thresholds, signaling a clear need for portfolio consolidation. Bloom portfolio preview metrics already satisfy quality and modality criteria, ruling out modality adjustments as a necessary step"
+          }
+        ]
+      },
+      "Author Shard 01": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 7100,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:19:14Z",
+            "thinking_chars": 6748,
+            "thinking_snippet": "Mapping competency requirements against the matrix reveals twelve distinct templates spanning four structural modalities and three cognitive levels. Initial assumption points to a uniform distribution, but complexity tiers dictate specific"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:21:05Z",
+            "thinking_chars": 352,
+            "thinking_snippet": "Initial inspection shows only two template parity errors. The first failure in the target habit item stems from a mismatch where the primary variant defines a functional integral while alternate variants define an explicit differential equa"
+          }
+        ]
+      },
+      "Author Shard 19": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 2454,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:19:14Z",
+            "thinking_chars": 2454,
+            "thinking_snippet": "Target specification provides the complete contract for the data module. Initial approach targets direct file generation, but execution paths require verification against local virtual environment paths to ensure proper compilation.\n\nShard"
+          }
+        ]
+      },
+      "Author Shard 28": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 2419,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:19:14Z",
+            "thinking_chars": 2149,
+            "thinking_snippet": "Initial parse confirms `author_28_data.md` provides complete specifications for competency `C-25` and quota 27. Mathematical framing requires exact implementation of the Benveniste-Scheinkman equation linking value functions and policy deri"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:20:15Z",
+            "thinking_chars": 270,
+            "thinking_snippet": "Single validation error isolated in the target option where variable rendering collapses a partial derivative into a degenerate numeric literal condition. Modifying the formatting template directly corrects the variable assignment to preven"
+          }
+        ]
+      },
+      "Author Shard 10": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 4729,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:19:14Z",
+            "thinking_chars": 4310,
+            "thinking_snippet": "Reviewing source material specifications for the competence domain and target templates. Initial plan assumed a balanced modality distribution, but the template breakdown requires strict alignment with the specified cognitive level and cons"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:20:56Z",
+            "thinking_chars": 419,
+            "thinking_snippet": "Parsing mismatch isolated within the second variant string where the control variable subscript formatting diverges from the surrounding templates. Initial assumption pointed to a systemic parser failure, but the regex structure actually dr"
+          }
+        ]
+      },
+      "Author Shard 02": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 4324,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:19:14Z",
+            "thinking_chars": 3998,
+            "thinking_snippet": "Mapping target competency parameters for `Hab-09` against quota constraints and modality templates. Distractor implementation requires a sign error in the linear costate equation, yielding an exponential growth term rather than decay.\n\nDeri"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:20:47Z",
+            "thinking_chars": 326,
+            "thinking_snippet": "Initial execution yields broad success with only a single isolated failure tied to `2@a@` triggering downstream errors across multiple templates. Epistemic closure warnings on specific tasks indicate the use of standard undetermined coeffic"
+          }
+        ]
+      },
+      "Author Shard 29": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 2554,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:19:14Z",
+            "thinking_chars": 2320,
+            "thinking_snippet": "Target `shard_29` mandates nine templates distributed evenly across multiple select, adversarial break, and concept matching modalities for the Mangasarian sufficient condition. Initial distribution plans aimed for Application-level Bloom t"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:20:16Z",
+            "thinking_chars": 234,
+            "thinking_snippet": "Numeric literal condition errors in options indicate template variable substitution leaking unparsed symbols into constraints. Investigating whether modifying the generation template strips the evaluated constants before validation."
+          }
+        ]
+      },
+      "Author Shard 20": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 2390,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:19:14Z",
+            "thinking_chars": 2390,
+            "thinking_snippet": "Target specification requires extracting content into specific JSON and Python outputs. Initial assumption assumes standard parsing, but path structures and compilation commands demand exact alignment with localized environment scripts. Ver"
+          }
+        ]
+      },
+      "Author Shard 11": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 2584,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:19:14Z",
+            "thinking_chars": 2584,
+            "thinking_snippet": "Target competency requires evaluating four specific structural modalities matching Bloom's taxonomy level. Distractor patterns indicate common analytical slips involving temporal index shifts and gradient substitution signs.\n\nMapping distra"
+          }
+        ]
+      },
+      "Judge 07": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 6508,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:26:25Z",
+            "thinking_chars": 6508,
+            "thinking_snippet": "Parsing the multiple-select optimization problem defined over the interval with specified boundary conditions. Initial impulse points toward standard Euler-Lagrange derivations for the integrand, but constraints on state variables require v"
+          }
+        ]
+      },
+      "Judge 08": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 10219,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:26:25Z",
+            "thinking_chars": 10219,
+            "thinking_snippet": "Counting seventeen total entries within the evaluation set. Categorizing each item by type, noting a mix of unstructured models, multiple-select formats, and adversarial breaks. Initial breakdown suggests evaluating the distinct structural"
+          }
+        ]
+      },
+      "Judge 09": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 5366,
+        "traces": [
+          {
+            "step_index": 5,
+            "created_at": "2026-12-09T20:26:28Z",
+            "thinking_chars": 5366,
+            "thinking_snippet": "Enumerating the items reveals a mix of concept matching, multiple select, and unstructured model tasks alongside adversarial breakpoints. Initial count confirms nine items processed so far out of seventeen, requiring a closer look at the ca"
+          }
+        ]
+      },
+      "Repair Engineer C-03 (bfcd4c)": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 1079,
+        "traces": [
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:28:00Z",
+            "thinking_chars": 1079,
+            "thinking_snippet": "Target step definition contains an unescaped variable pattern where literal text was expected. Expanding scope to inspect sibling templates for identical formatting regressions across the broader validation set.\n\nLegendre condition evaluati"
+          }
+        ]
+      },
+      "Repair Engineer C-22 (80a8ee)": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 2980,
+        "traces": [
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:28:00Z",
+            "thinking_chars": 2980,
+            "thinking_snippet": "Blind judge evaluation on the eighth template flags an epistemic flaw due to omitted cost and state transition functions, rendering the sixth parameter undefined. Exhaustive audit needed across all nine templates to verify if missing mathem"
+          }
+        ]
+      },
+      "Repair Engineer C-25 (53f2f4)": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 1577,
+        "traces": [
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:27:59Z",
+            "thinking_chars": 1577,
+            "thinking_snippet": "Diagnostic trace flags a missing judge response specifically on a concept matching evaluation task. Initial assumption points to a transient timeout, but content rendering faults in the prompt structure could be causing the evaluation model"
+          }
+        ]
+      },
+      "Repair Engineer H-12 (ea90f3)": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 2392,
+        "traces": [
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:28:05Z",
+            "thinking_chars": 2392,
+            "thinking_snippet": "Classification for H-12 indicates a Skill type, requiring specific question types according to structural guidelines. However, inspection of the shard implementation reveals violations with strict constraints, specifically regarding option"
+          }
+        ]
+      },
+      "Repair Engineer Hab-04 (1895d3)": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 2231,
+        "traces": [
+          {
+            "step_index": 8,
+            "created_at": "2026-12-09T20:28:04Z",
+            "thinking_chars": 1991,
+            "thinking_snippet": "Template `T-Hab04-05` failed the evaluation due to an ambiguous functional form for the integrand and an unspecified term multiplying the parameter $\\alpha=4$, preventing unambiguous derivation. Reviewing `S5` to locate the missing function"
+          },
+          {
+            "step_index": 10,
+            "created_at": "2026-12-09T20:28:28Z",
+            "thinking_chars": 240,
+            "thinking_snippet": "Executing the compilation script directly with the target shard paths and working directories to generate the expected JSON output. Validating whether the execution matches the documented repair workflow or requires parameter adjustments."
+          }
+        ]
+      },
+      "Repair Engineer Hab-08 (9ff8f3)": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 4205,
+        "traces": [
+          {
+            "step_index": 9,
+            "created_at": "2026-12-09T20:28:01Z",
+            "thinking_chars": 4205,
+            "thinking_snippet": "Target file `shard_05_data.py` contains the complete `Hab-08` implementation. Performing an epistemic sweep across all twelve associated templates to diagnose the judge failure. Initial inspection of the data files suggests examining the un"
+          }
+        ]
+      },
+      "Judge 01": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 8853,
+        "traces": [
+          {
+            "step_index": 1,
+            "created_at": "2026-12-09T20:29:20Z",
+            "thinking_chars": 239,
+            "thinking_snippet": "Designated as Blind Judge 01 operating in pointer mode with strict access boundaries. Reviewing the designated read-only items path for evaluation criteria while targeting the specific write path for final verification output generation."
+          },
+          {
+            "step_index": 5,
+            "created_at": "2026-12-09T20:29:24Z",
+            "thinking_chars": 8614,
+            "thinking_snippet": "Evaluating the evaluation dataset reveals eight distinct items spanning multiple question formats, including multiple select, unstructured model responses, fill-in-the-blank, and open symbolic tasks. Initial assumption points toward batch p"
+          }
+        ]
+      },
+      "Judge 02": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 7095,
+        "traces": [
+          {
+            "step_index": 5,
+            "created_at": "2026-12-09T20:29:23Z",
+            "thinking_chars": 7095,
+            "thinking_snippet": "Parsed the dataset containing 818 lines to catalog the items. Initial count reveals a mix of multiple select, unstructured model, open symbolic, and concept matching formats. Proceeding to verify total item count and structural consistency"
+          }
+        ]
+      },
+      "Author Shard 31": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 4719,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:19:14Z",
+            "thinking_chars": 4363,
+            "thinking_snippet": "Target `shard_31` (`H-03`) requires twenty-seven items across three modalities, establishing a quota of three templates per modality. Mapping out nine distinct templates split evenly between multiple-select and concept-matching formats to s"
+          },
+          {
+            "step_index": 11,
+            "created_at": "2026-12-09T20:20:50Z",
+            "thinking_chars": 356,
+            "thinking_snippet": "Single validation failure isolated to a degenerate numeric literal condition in option 7 where a parameter was interpolated directly into a symbolic expression. Contract guidelines strictly forbid numeric interpolation in symbolic condition"
+          }
+        ]
+      },
+      "Author Shard 03": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 4478,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:20:23Z",
+            "thinking_chars": 3732,
+            "thinking_snippet": "Mapping competence structures across modalities yields twelve templates for the primary skill alongside ten distractor identifiers. Initial count assumes uniform distribution, but modality breakdowns require verification against contract sp"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:22:01Z",
+            "thinking_chars": 746,
+            "thinking_snippet": "Encountered template digit placeholder concatenation errors in the generation and solution logic. Precomputing the scaling factor resolves the string formatting collision without violating file editing constraints.\n\nTargeting variable defin"
+          }
+        ]
+      },
+      "Author Shard 12": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 4578,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:20:31Z",
+            "thinking_chars": 4578,
+            "thinking_snippet": "Targeting competence C-12 requires generating 12 distinct templates covering unstructured models, adversarial breaks, multiple select, and fill-in-the-blank modalities. Reviewing the designated RATS constraints—specifically the positive sig"
+          }
+        ]
+      },
+      "Author Shard 21": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 2306,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:20:33Z",
+            "thinking_chars": 2008,
+            "thinking_snippet": "Source document contains competence identifier and structural quotas specifying nine templates distributed across modalities with an analytical target bloom level. Extracted parameters define the required generation scope for the target dat"
+          },
+          {
+            "step_index": 5,
+            "created_at": "2026-12-09T20:21:26Z",
+            "thinking_chars": 298,
+            "thinking_snippet": "Initial assumption pointed to a formatting mismatch between variable placeholders across dataset generations. Closer inspection shows raw f-string expansions correctly handle numeric parameters alongside custom delimiter tags. Proceeding wi"
+          }
+        ]
+      },
+      "Author Shard 32": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 2004,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:20:35Z",
+            "thinking_chars": 1782,
+            "thinking_snippet": "Target requires 9 templates across three distinct modalities for competency `H-15`. Reviewing compilation parameters pointing to the builder script to verify template generation constraints.\n\nCommand arguments adhere strictly to generation"
+          },
+          {
+            "step_index": 5,
+            "created_at": "2026-12-09T20:21:23Z",
+            "thinking_chars": 222,
+            "thinking_snippet": "Execution command formulated for the content compilation script targeting shard 32. Parameters set for strict validation, archetype thresholds, and template allocation paths. Proceeding to trigger the generation process."
+          }
+        ]
+      },
+      "Author Shard 13": {
+        "thinking_turns_count": 3,
+        "total_thinking_chars": 2690,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:20:47Z",
+            "thinking_chars": 2109,
+            "thinking_snippet": "Examining the requirements for competency `C-02` targeting the Bloom level `Evaluate`. Initial template distribution indicates a mismatch with the target cognitive tier, requiring adjustments across the specified modalities to ensure alignm"
+          },
+          {
+            "step_index": 5,
+            "created_at": "2026-12-09T20:21:55Z",
+            "thinking_chars": 231,
+            "thinking_snippet": "Executing the compilation script for shard thirteen with strict archetype and template validation parameters. Monitoring output for potential schema violations or insufficient modality constraints specified in the workspace data."
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:22:15Z",
+            "thinking_chars": 350,
+            "thinking_snippet": "Encountering two `[TPL-DEGENERATE-LITERAL-COND]` errors in `T-C02-03` stemming from numeric literal interpolation during conditional checks like `$@a@=0$`. Replacing direct variable interpolation with equivalent symbolic phrasing across the"
+          }
+        ]
+      },
+      "Author Shard 04": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 5808,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:21:08Z",
+            "thinking_chars": 5577,
+            "thinking_snippet": "Target configuration specifies working directory and output paths for the module data. Initial review of the parameters indicates a requirement for three templates per modality. Compilation command points to an external script execution pat"
+          },
+          {
+            "step_index": 5,
+            "created_at": "2026-12-09T20:22:40Z",
+            "thinking_chars": 231,
+            "thinking_snippet": "Target compilation script requires specific module paths and strict validation parameters for shard processing. Initial execution setup targets designated input and output paths while enforcing archetype and template constraints."
+          }
+        ]
+      },
+      "Author Shard 22": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 1598,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:21:10Z",
+            "thinking_chars": 1598,
+            "thinking_snippet": "Reviewing structural constraints and output targets for `shard_22`. The compilation parameters require mapping source material into specific json and python formats matching the designated modality templates. Verifying the target paths to e"
+          }
+        ]
+      },
+      "Author Shard 17": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 2354,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:21:20Z",
+            "thinking_chars": 1764,
+            "thinking_snippet": "Examining module requirements for admissibility, objective functions, and Hamiltonians. Target paths point to structured JSON and Python outputs, but modality templates need careful mapping to ensure complete generation parameters.\n\nVerifyi"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:22:29Z",
+            "thinking_chars": 590,
+            "thinking_snippet": "Reported error count exceeds actual defects. Issue `T-H06-09` requires inserting variable references into the rationale string, necessitating an update to incorporate specific variable identifiers. The second target `T-H06-07` contains an u"
+          }
+        ]
+      },
+      "Author Shard 30": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 3892,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:21:27Z",
+            "thinking_chars": 3892,
+            "thinking_snippet": "Targeting competency `H-12` with a total quota of 21 items distributed across seven specific templates. Initial allocation requires mapping individual template parameters like item types, reasoning styles, and difficulty-taxonomy pairs. Rev"
+          }
+        ]
+      },
+      "Author Shard 23": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 2952,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:21:36Z",
+            "thinking_chars": 2364,
+            "thinking_snippet": "Target course data compilation requires strict adherence to archetype and modality template minimums. Initial validation targets the specific shard compilation script to verify output generation parameters.\n\nDetailed inspection of competenc"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:22:50Z",
+            "thinking_chars": 588,
+            "thinking_snippet": "All six errors share a single root cause stemming from degenerate numeric literal conditions injected via parameter interpolation. Contract rules explicitly prohibit interpolating numeric parameters inside symbolic conditions, confirming th"
+          }
+        ]
+      },
+      "Author Shard 05": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 6671,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:21:42Z",
+            "thinking_chars": 6011,
+            "thinking_snippet": "Examining the mathematical model in the target document reveals an optimal consumption and pollution trajectory governed by a specific adjoint equation and transversality condition. Initial assumptions about the competence quota and templat"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:23:33Z",
+            "thinking_chars": 660,
+            "thinking_snippet": "Algebraic expression generation mismatch detected between the verifier and generator functions. Verifier scales the sum of thresholds incorrectly by a factor of two compared to generator parameters, invalidating the evaluation logic. Adjust"
+          }
+        ]
+      },
+      "Author Shard 06": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 5370,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:22:13Z",
+            "thinking_chars": 5061,
+            "thinking_snippet": "Targeting competence `Hab-03` requires generating nine templates distributed evenly across symbolic, DAG, and unstructured modalities. Reviewing the skeleton mapping reveals pre-assigned archetypes and difficulty bands that must be strictly"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:23:37Z",
+            "thinking_chars": 309,
+            "thinking_snippet": "Error footprint remains small across the template set. Addressing placeholder concatenation anomalies by separating adjacent variables, alongside orphan variable declarations in targeted generation modules. Target substitution sequences req"
+          }
+        ]
+      },
+      "Author Shard 14": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 5304,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:22:13Z",
+            "thinking_chars": 4636,
+            "thinking_snippet": "Initial planning indicates competence `H-01` requires thirty items across four specific template types, demanding careful management of template distribution and distinct stem thresholds. Eight distractors are defined in the source data, bu"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:23:24Z",
+            "thinking_chars": 668,
+            "thinking_snippet": "Length mismatch detected between correct answer and distractors in the generation logic. Constraint enforcement requires distractor length bounds to properly overlap with the target answer length. Adjusting generation parameters to match di"
+          }
+        ]
+      },
+      "Author Shard 24": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 2804,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:22:33Z",
+            "thinking_chars": 2804,
+            "thinking_snippet": "Analyzing the course compilation command for the specified shard and pathways. Verifying parameter constraints for archetypes and modality templates to ensure strict compliance before execution.\n\nEvaluating the template AST structures acros"
+          }
+        ]
+      },
+      "Author Shard 15": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 2593,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:22:40Z",
+            "thinking_chars": 2593,
+            "thinking_snippet": "Target file scope verified as self-contained. Proceeding to structure templates around competency C-04 covering global sufficiency via concavity and the Hessian, targeting the required modality count and template distribution. Initial outli"
+          }
+        ]
+      },
+      "Author Shard 07": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 5373,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:22:44Z",
+            "thinking_chars": 5143,
+            "thinking_snippet": "Target parameters in the source notes define the inflation-unemployment reduction model. Substituting adaptive expectations and the Phillips curve equations will yield the correct functional forms for the target script.\n\nVerifying the diffe"
+          },
+          {
+            "step_index": 5,
+            "created_at": "2026-12-09T20:24:01Z",
+            "thinking_chars": 230,
+            "thinking_snippet": "Template variants across items `T-Hab04-07` through `09` inadvertently reuse stems `S1`, `S2`, and `S3`. Re-evaluating whether this constitutes a clone violation under constraints given variable discrepancies between archetypes."
+          }
+        ]
+      },
+      "Author Shard 25": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 2523,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:22:51Z",
+            "thinking_chars": 2318,
+            "thinking_snippet": "Source specifications target competence C-16 with a quota of 27 items across unstructured, adversarial, and multi-step modalities. Initial mapping establishes nine distinct templates requiring specific canonical distractors from the reposit"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:24:01Z",
+            "thinking_chars": 205,
+            "thinking_snippet": "Validator flags variables containing digits adjacent to symbols due to strict formatting constraints. Precomputing decimal string representations directly avoids digit-symbol collision patterns entirely."
+          }
+        ]
+      },
+      "Author Shard 16": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 3965,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:22:55Z",
+            "thinking_chars": 3631,
+            "thinking_snippet": "Target competency demands twenty-seven items mapped across unstructured model, adversarial break, and multiple select modalities. Skeleton definitions dictate nine specific templates spanning up to the evaluate Bloom tier.\n\nDistributing ite"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:24:15Z",
+            "thinking_chars": 334,
+            "thinking_snippet": "Initial inspection shows only a single error caused by an undefined `@d@` variable in the parameter dictionary. Eliminating raw format-string warnings in earlier generators requires swapping `rf` prefixes for standard `r` strings utilizing"
+          }
+        ]
+      },
+      "Author Shard 26": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 2283,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:23:47Z",
+            "thinking_chars": 2283,
+            "thinking_snippet": "Target competency demands specific structural quotas, requiring at least nine templates divided equally across unstructured models, adversarial breaks, and multiple selections. Preliminary stem masking rules mandate fourteen unique variatio"
+          }
+        ]
+      },
+      "Author Shard 08": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 5674,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:23:49Z",
+            "thinking_chars": 4973,
+            "thinking_snippet": "Requirements point to defining the Current-Value Hamiltonian via the discount factor transformation and costate scaling. Initial assumption requires standard costate dynamics, but derivation must explicitly incorporate the time-discounted H"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:25:23Z",
+            "thinking_chars": 701,
+            "thinking_snippet": "Initial validation surfaces multiple equation parity errors alongside several syntax warnings regarding raw string prefixes in regex patterns. Closer inspection of the failing template variant reveals potential pattern mismatch issues with"
+          }
+        ]
+      },
+      "Author Shard 27": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 2812,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:23:50Z",
+            "thinking_chars": 2448,
+            "thinking_snippet": "Initial evaluation of the target specification and contract parameters requires generating specific output paths for data compilation. Verifying path structures to ensure compatibility with the compilation command.\n\nCompiling shard paramete"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:24:51Z",
+            "thinking_chars": 364,
+            "thinking_snippet": "Initial regex failure stems from `stem_variants[2]` using plain text `inversión bruta $@inv_bruta@$` instead of the expected subscript notation `$I_{bruta}=@inv_bruta@$` found in variants zero and one. The validation engine apparently extra"
+          }
+        ]
+      },
+      "Author Shard 09": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 3173,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:23:51Z",
+            "thinking_chars": 3173,
+            "thinking_snippet": "Source material located within the reference file provides the necessary parameters. Planning the structure for all 12 templates under competence `C-13` targeting a quota of 36 items, ensuring adherence to the specified cognitive levels and"
+          }
+        ]
+      },
+      "Author Shard 18": {
+        "thinking_turns_count": 2,
+        "total_thinking_chars": 3147,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:23:57Z",
+            "thinking_chars": 2190,
+            "thinking_snippet": "Target competence `C-11` requires covering three specific modalities with three templates each, summing to nine total items. Initial plan must map these distribution quotas precisely against the `Evaluate` cognitive ceiling specified in the"
+          },
+          {
+            "step_index": 7,
+            "created_at": "2026-12-09T20:25:06Z",
+            "thinking_chars": 957,
+            "thinking_snippet": "Clean output exposes precisely three errors centered around missing raw string prefixes in LaTeX escape sequences. Specifically, lines like the interior equilibrium prompt fail string validation due to unescaped backslashes preceding math s"
+          }
+        ]
+      },
+      "Judge 01 (4e8c81)": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 6719,
+        "traces": [
+          {
+            "step_index": 5,
+            "created_at": "2026-12-09T20:26:26Z",
+            "thinking_chars": 6719,
+            "thinking_snippet": "Evaluating the first multiple-select item regarding the boundary properties of the functional with a factor of 6. Option A appears correct based on standard calculus of variations principles where the terminal term vanishes, reducing the fu"
+          }
+        ]
+      },
+      "Judge 02 (72dcad)": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 6262,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:26:24Z",
+            "thinking_chars": 6262,
+            "thinking_snippet": "Evaluating the enumerated item collection reveals ten distinct target identifiers paired with specific evaluation formats. Initial count implies a linear sequence, though classification types range from multiple-select to adversarial-break"
+          }
+        ]
+      },
+      "Judge 03": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 6650,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:26:25Z",
+            "thinking_chars": 6650,
+            "thinking_snippet": "Analyzing the item components to establish the mathematical mapping. The scaled Hamiltonian structure indicates specific roles for each term, yet the derivative expression requires careful verification against standard optimal control formu"
+          }
+        ]
+      },
+      "Judge 04": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 6830,
+        "traces": [
+          {
+            "step_index": 5,
+            "created_at": "2026-12-09T20:26:27Z",
+            "thinking_chars": 6830,
+            "thinking_snippet": "Cataloging the 17 target items reveals a mixed distribution of evaluation types, including unstructured models, concept matching, and multiple select formats. Enumerating each identifier confirms the complete set before mapping evaluation l"
+          }
+        ]
+      },
+      "Judge 05": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 7289,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:26:25Z",
+            "thinking_chars": 7289,
+            "thinking_snippet": "Parsing the variational problem parameters from the target item. Initial assumption relies on a fixed endpoint, but the boundary condition $\\phi(t)$ indicates a moving terminal curve. Formulating the Euler-Lagrange equations and transversal"
+          }
+        ]
+      },
+      "Judge 06": {
+        "thinking_turns_count": 1,
+        "total_thinking_chars": 6847,
+        "traces": [
+          {
+            "step_index": 3,
+            "created_at": "2026-12-09T20:26:26Z",
+            "thinking_chars": 6847,
+            "thinking_snippet": "Initial inspection targets eighteen items in the data set for quality control, checking for stem ambiguity, epistemic gaps, or structural defects. Evaluating the first multiple-select item involving a terminal optimization step to verify op"
+          }
+        ]
+      }
+    }
+  },
+  "cta_architect": {
+    "CTA Architect (part_01)": {
+      "timings": {
+        "wall_time_seconds": 70.0,
+        "wall_time_minutes": 1.17,
+        "inference_seconds": 66.0,
+        "tool_seconds": 4.0,
+        "inference_pct": 94.3,
+        "tool_pct": 5.7,
+        "turns_count": 4,
+        "input_tokens": 40575,
+        "output_tokens": 11241,
+        "cache_tokens": 77093,
+        "active_tokens": 51816
+      },
+      "cutoff_detected": false,
+      "cutoff_step": null,
+      "pivot_step": null,
+      "pivot_script": ""
+    },
+    "CTA Architect (part_02)": {
+      "timings": {
+        "wall_time_seconds": 58.0,
+        "wall_time_minutes": 0.97,
+        "inference_seconds": 54.0,
+        "tool_seconds": 4.0,
+        "inference_pct": 93.1,
+        "tool_pct": 6.9,
+        "turns_count": 4,
+        "input_tokens": 40897,
+        "output_tokens": 11509,
+        "cache_tokens": 77314,
+        "active_tokens": 52406
+      },
+      "cutoff_detected": false,
+      "cutoff_step": null,
+      "pivot_step": null,
+      "pivot_script": ""
+    },
+    "CTA Architect (part_03)": {
+      "timings": {
+        "wall_time_seconds": 53.0,
+        "wall_time_minutes": 0.88,
+        "inference_seconds": 47.0,
+        "tool_seconds": 6.0,
+        "inference_pct": 88.7,
+        "tool_pct": 11.3,
+        "turns_count": 6,
+        "input_tokens": 35813,
+        "output_tokens": 9747,
+        "cache_tokens": 113394,
+        "active_tokens": 45560
+      },
+      "cutoff_detected": false,
+      "cutoff_step": null,
+      "pivot_step": null,
+      "pivot_script": ""
+    },
+    "CTA Architect (part_04)": {
+      "timings": {
+        "wall_time_seconds": 48.0,
+        "wall_time_minutes": 0.8,
+        "inference_seconds": 45.0,
+        "tool_seconds": 3.0,
+        "inference_pct": 93.8,
+        "tool_pct": 6.2,
+        "turns_count": 4,
+        "input_tokens": 32436,
+        "output_tokens": 8760,
+        "cache_tokens": 63635,
+        "active_tokens": 41196
+      },
+      "cutoff_detected": false,
+      "cutoff_step": null,
+      "pivot_step": null,
+      "pivot_script": ""
+    },
+    "CTA Architect (part_05)": {
+      "timings": {
+        "wall_time_seconds": 70.0,
+        "wall_time_minutes": 1.17,
+        "inference_seconds": 67.0,
+        "tool_seconds": 3.0,
+        "inference_pct": 95.7,
+        "tool_pct": 4.3,
+        "turns_count": 4,
+        "input_tokens": 41455,
+        "output_tokens": 11683,
+        "cache_tokens": 78360,
+        "active_tokens": 53138
+      },
+      "cutoff_detected": false,
+      "cutoff_step": null,
+      "pivot_step": null,
+      "pivot_script": ""
+    },
+    "CTA Architect (part_06)": {
+      "timings": {
+        "wall_time_seconds": 43.0,
+        "wall_time_minutes": 0.72,
+        "inference_seconds": 38.0,
+        "tool_seconds": 4.0,
+        "inference_pct": 88.4,
+        "tool_pct": 9.3,
+        "turns_count": 4,
+        "input_tokens": 32206,
+        "output_tokens": 7829,
+        "cache_tokens": 63650,
+        "active_tokens": 40035
+      },
+      "cutoff_detected": false,
+      "cutoff_step": null,
+      "pivot_step": null,
+      "pivot_script": ""
+    },
+    "CTA Architect (part_07)": {
+      "timings": {
+        "wall_time_seconds": 40.0,
+        "wall_time_minutes": 0.67,
+        "inference_seconds": 37.0,
+        "tool_seconds": 3.0,
+        "inference_pct": 92.5,
+        "tool_pct": 7.5,
+        "turns_count": 4,
+        "input_tokens": 25472,
+        "output_tokens": 7743,
+        "cache_tokens": 50316,
+        "active_tokens": 33215
+      },
+      "cutoff_detected": false,
+      "cutoff_step": null,
+      "pivot_step": null,
+      "pivot_script": ""
+    },
+    "CTA Architect (part_08)": {
+      "timings": {
+        "wall_time_seconds": 63.0,
+        "wall_time_minutes": 1.05,
+        "inference_seconds": 61.0,
+        "tool_seconds": 2.0,
+        "inference_pct": 96.8,
+        "tool_pct": 3.2,
+        "turns_count": 4,
+        "input_tokens": 35411,
+        "output_tokens": 8587,
+        "cache_tokens": 69308,
+        "active_tokens": 43998
+      },
+      "cutoff_detected": false,
+      "cutoff_step": null,
+      "pivot_step": null,
+      "pivot_script": ""
+    },
+    "CTA Architect (part_09)": {
+      "timings": {
+        "wall_time_seconds": 61.0,
+        "wall_time_minutes": 1.02,
+        "inference_seconds": 57.0,
+        "tool_seconds": 4.0,
+        "inference_pct": 93.4,
+        "tool_pct": 6.6,
+        "turns_count": 5,
+        "input_tokens": 36739,
+        "output_tokens": 10619,
+        "cache_tokens": 96179,
+        "active_tokens": 47358
+      },
+      "cutoff_detected": false,
+      "cutoff_step": null,
+      "pivot_step": null,
+      "pivot_script": ""
+    },
+    "CTA Harmonizer": {
+      "timings": {
+        "wall_time_seconds": 97.0,
+        "wall_time_minutes": 1.62,
+        "inference_seconds": 92.0,
+        "tool_seconds": 5.0,
+        "inference_pct": 94.8,
+        "tool_pct": 5.2,
+        "turns_count": 5,
+        "input_tokens": 105283,
+        "output_tokens": 24941,
+        "cache_tokens": 231538,
+        "active_tokens": 130224
+      },
+      "cutoff_detected": false,
+      "cutoff_step": null,
+      "pivot_step": null,
+      "pivot_script": ""
+    }
+  },
+  "shards": {
+    "Author Shard 01": {
+      "shard_name": "Author Shard 01",
+      "timings": {
+        "wall_time_seconds": 133.0,
+        "wall_time_minutes": 2.22,
+        "inference_seconds": 121.0,
+        "tool_seconds": 12.0,
+        "inference_pct": 91.0,
+        "tool_pct": 9.0,
+        "turns_count": 6,
+        "input_tokens": 70536,
+        "output_tokens": 32424,
+        "cache_tokens": 246299,
+        "active_tokens": 102960
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_01_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 02": {
+      "shard_name": "Author Shard 02",
+      "timings": {
+        "wall_time_seconds": 116.0,
+        "wall_time_minutes": 1.93,
+        "inference_seconds": 101.0,
+        "tool_seconds": 14.0,
+        "inference_pct": 87.1,
+        "tool_pct": 12.1,
+        "turns_count": 6,
+        "input_tokens": 65482,
+        "output_tokens": 26420,
+        "cache_tokens": 232548,
+        "active_tokens": 91902
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_02_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 03": {
+      "shard_name": "Author Shard 03",
+      "timings": {
+        "wall_time_seconds": 128.0,
+        "wall_time_minutes": 2.13,
+        "inference_seconds": 116.0,
+        "tool_seconds": 12.0,
+        "inference_pct": 90.6,
+        "tool_pct": 9.4,
+        "turns_count": 6,
+        "input_tokens": 70285,
+        "output_tokens": 31827,
+        "cache_tokens": 239202,
+        "active_tokens": 102112
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_03_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 04": {
+      "shard_name": "Author Shard 04",
+      "timings": {
+        "wall_time_seconds": 107.0,
+        "wall_time_minutes": 1.78,
+        "inference_seconds": 101.0,
+        "tool_seconds": 6.0,
+        "inference_pct": 94.4,
+        "tool_pct": 5.6,
+        "turns_count": 4,
+        "input_tokens": 60897,
+        "output_tokens": 27448,
+        "cache_tokens": 113886,
+        "active_tokens": 88345
+      },
+      "writes_count": 1,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_04_data.py"
+      ],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 05": {
+      "shard_name": "Author Shard 05",
+      "timings": {
+        "wall_time_seconds": 149.0,
+        "wall_time_minutes": 2.48,
+        "inference_seconds": 130.0,
+        "tool_seconds": 19.0,
+        "inference_pct": 87.2,
+        "tool_pct": 12.8,
+        "turns_count": 6,
+        "input_tokens": 73075,
+        "output_tokens": 36793,
+        "cache_tokens": 252220,
+        "active_tokens": 109868
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_05_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 06": {
+      "shard_name": "Author Shard 06",
+      "timings": {
+        "wall_time_seconds": 104.0,
+        "wall_time_minutes": 1.73,
+        "inference_seconds": 91.0,
+        "tool_seconds": 13.0,
+        "inference_pct": 87.5,
+        "tool_pct": 12.5,
+        "turns_count": 6,
+        "input_tokens": 63589,
+        "output_tokens": 25235,
+        "cache_tokens": 217050,
+        "active_tokens": 88824
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_06_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 07": {
+      "shard_name": "Author Shard 07",
+      "timings": {
+        "wall_time_seconds": 100.0,
+        "wall_time_minutes": 1.67,
+        "inference_seconds": 91.0,
+        "tool_seconds": 9.0,
+        "inference_pct": 91.0,
+        "tool_pct": 9.0,
+        "turns_count": 5,
+        "input_tokens": 58609,
+        "output_tokens": 25410,
+        "cache_tokens": 164744,
+        "active_tokens": 84019
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_07_data.py"
+      ],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 08": {
+      "shard_name": "Author Shard 08",
+      "timings": {
+        "wall_time_seconds": 122.0,
+        "wall_time_minutes": 2.03,
+        "inference_seconds": 109.0,
+        "tool_seconds": 13.0,
+        "inference_pct": 89.3,
+        "tool_pct": 10.7,
+        "turns_count": 6,
+        "input_tokens": 65185,
+        "output_tokens": 28596,
+        "cache_tokens": 231244,
+        "active_tokens": 93781
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_08_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 09": {
+      "shard_name": "Author Shard 09",
+      "timings": {
+        "wall_time_seconds": 95.0,
+        "wall_time_minutes": 1.58,
+        "inference_seconds": 88.0,
+        "tool_seconds": 7.0,
+        "inference_pct": 92.6,
+        "tool_pct": 7.4,
+        "turns_count": 4,
+        "input_tokens": 56970,
+        "output_tokens": 22876,
+        "cache_tokens": 110851,
+        "active_tokens": 79846
+      },
+      "writes_count": 1,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_09_data.py"
+      ],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 10": {
+      "shard_name": "Author Shard 10",
+      "timings": {
+        "wall_time_seconds": 126.0,
+        "wall_time_minutes": 2.1,
+        "inference_seconds": 115.0,
+        "tool_seconds": 11.0,
+        "inference_pct": 91.3,
+        "tool_pct": 8.7,
+        "turns_count": 6,
+        "input_tokens": 65109,
+        "output_tokens": 24151,
+        "cache_tokens": 228806,
+        "active_tokens": 89260
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_10_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 11": {
+      "shard_name": "Author Shard 11",
+      "timings": {
+        "wall_time_seconds": 92.0,
+        "wall_time_minutes": 1.53,
+        "inference_seconds": 87.0,
+        "tool_seconds": 5.0,
+        "inference_pct": 94.6,
+        "tool_pct": 5.4,
+        "turns_count": 4,
+        "input_tokens": 57508,
+        "output_tokens": 22722,
+        "cache_tokens": 111376,
+        "active_tokens": 80230
+      },
+      "writes_count": 1,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_11_data.py"
+      ],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 12": {
+      "shard_name": "Author Shard 12",
+      "timings": {
+        "wall_time_seconds": 100.0,
+        "wall_time_minutes": 1.67,
+        "inference_seconds": 93.0,
+        "tool_seconds": 7.0,
+        "inference_pct": 93.0,
+        "tool_pct": 7.0,
+        "turns_count": 4,
+        "input_tokens": 59843,
+        "output_tokens": 25712,
+        "cache_tokens": 113624,
+        "active_tokens": 85555
+      },
+      "writes_count": 1,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_12_data.py"
+      ],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 13": {
+      "shard_name": "Author Shard 13",
+      "timings": {
+        "wall_time_seconds": 117.0,
+        "wall_time_minutes": 1.95,
+        "inference_seconds": 102.0,
+        "tool_seconds": 15.0,
+        "inference_pct": 87.2,
+        "tool_pct": 12.8,
+        "turns_count": 6,
+        "input_tokens": 59641,
+        "output_tokens": 22509,
+        "cache_tokens": 212612,
+        "active_tokens": 82150
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_13_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 14": {
+      "shard_name": "Author Shard 14",
+      "timings": {
+        "wall_time_seconds": 94.0,
+        "wall_time_minutes": 1.57,
+        "inference_seconds": 79.0,
+        "tool_seconds": 15.0,
+        "inference_pct": 84.0,
+        "tool_pct": 16.0,
+        "turns_count": 6,
+        "input_tokens": 58246,
+        "output_tokens": 21287,
+        "cache_tokens": 208168,
+        "active_tokens": 79533
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_14_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 15": {
+      "shard_name": "Author Shard 15",
+      "timings": {
+        "wall_time_seconds": 70.0,
+        "wall_time_minutes": 1.17,
+        "inference_seconds": 64.0,
+        "tool_seconds": 6.0,
+        "inference_pct": 91.4,
+        "tool_pct": 8.6,
+        "turns_count": 4,
+        "input_tokens": 50494,
+        "output_tokens": 17624,
+        "cache_tokens": 103092,
+        "active_tokens": 68118
+      },
+      "writes_count": 1,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_15_data.py"
+      ],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 16": {
+      "shard_name": "Author Shard 16",
+      "timings": {
+        "wall_time_seconds": 100.0,
+        "wall_time_minutes": 1.67,
+        "inference_seconds": 90.0,
+        "tool_seconds": 10.0,
+        "inference_pct": 90.0,
+        "tool_pct": 10.0,
+        "turns_count": 6,
+        "input_tokens": 59680,
+        "output_tokens": 23557,
+        "cache_tokens": 211985,
+        "active_tokens": 83237
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_16_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 17": {
+      "shard_name": "Author Shard 17",
+      "timings": {
+        "wall_time_seconds": 91.0,
+        "wall_time_minutes": 1.52,
+        "inference_seconds": 77.0,
+        "tool_seconds": 13.0,
+        "inference_pct": 84.6,
+        "tool_pct": 14.3,
+        "turns_count": 6,
+        "input_tokens": 58999,
+        "output_tokens": 19589,
+        "cache_tokens": 203588,
+        "active_tokens": 78588
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_17_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 18": {
+      "shard_name": "Author Shard 18",
+      "timings": {
+        "wall_time_seconds": 98.0,
+        "wall_time_minutes": 1.63,
+        "inference_seconds": 87.0,
+        "tool_seconds": 11.0,
+        "inference_pct": 88.8,
+        "tool_pct": 11.2,
+        "turns_count": 6,
+        "input_tokens": 57176,
+        "output_tokens": 20905,
+        "cache_tokens": 208915,
+        "active_tokens": 78081
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_18_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 19": {
+      "shard_name": "Author Shard 19",
+      "timings": {
+        "wall_time_seconds": 80.0,
+        "wall_time_minutes": 1.33,
+        "inference_seconds": 69.0,
+        "tool_seconds": 11.0,
+        "inference_pct": 86.2,
+        "tool_pct": 13.8,
+        "turns_count": 6,
+        "input_tokens": 54185,
+        "output_tokens": 16868,
+        "cache_tokens": 192281,
+        "active_tokens": 71053
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_19_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 20": {
+      "shard_name": "Author Shard 20",
+      "timings": {
+        "wall_time_seconds": 69.0,
+        "wall_time_minutes": 1.15,
+        "inference_seconds": 63.0,
+        "tool_seconds": 6.0,
+        "inference_pct": 91.3,
+        "tool_pct": 8.7,
+        "turns_count": 4,
+        "input_tokens": 48854,
+        "output_tokens": 16301,
+        "cache_tokens": 101215,
+        "active_tokens": 65155
+      },
+      "writes_count": 1,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_20_data.py"
+      ],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 21": {
+      "shard_name": "Author Shard 21",
+      "timings": {
+        "wall_time_seconds": 69.0,
+        "wall_time_minutes": 1.15,
+        "inference_seconds": 63.0,
+        "tool_seconds": 6.0,
+        "inference_pct": 91.3,
+        "tool_pct": 8.7,
+        "turns_count": 4,
+        "input_tokens": 47266,
+        "output_tokens": 14782,
+        "cache_tokens": 98207,
+        "active_tokens": 62048
+      },
+      "writes_count": 1,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_21_data.py"
+      ],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 22": {
+      "shard_name": "Author Shard 22",
+      "timings": {
+        "wall_time_seconds": 62.0,
+        "wall_time_minutes": 1.03,
+        "inference_seconds": 57.0,
+        "tool_seconds": 5.0,
+        "inference_pct": 91.9,
+        "tool_pct": 8.1,
+        "turns_count": 4,
+        "input_tokens": 47287,
+        "output_tokens": 15052,
+        "cache_tokens": 99271,
+        "active_tokens": 62339
+      },
+      "writes_count": 1,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_22_data.py"
+      ],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 23": {
+      "shard_name": "Author Shard 23",
+      "timings": {
+        "wall_time_seconds": 133.0,
+        "wall_time_minutes": 2.22,
+        "inference_seconds": 122.0,
+        "tool_seconds": 11.0,
+        "inference_pct": 91.7,
+        "tool_pct": 8.3,
+        "turns_count": 6,
+        "input_tokens": 68489,
+        "output_tokens": 33263,
+        "cache_tokens": 220609,
+        "active_tokens": 101752
+      },
+      "writes_count": 2,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_23_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 24": {
+      "shard_name": "Author Shard 24",
+      "timings": {
+        "wall_time_seconds": 77.0,
+        "wall_time_minutes": 1.28,
+        "inference_seconds": 69.0,
+        "tool_seconds": 8.0,
+        "inference_pct": 89.6,
+        "tool_pct": 10.4,
+        "turns_count": 4,
+        "input_tokens": 51634,
+        "output_tokens": 19426,
+        "cache_tokens": 103610,
+        "active_tokens": 71060
+      },
+      "writes_count": 1,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_24_data.py"
+      ],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 25": {
+      "shard_name": "Author Shard 25",
+      "timings": {
+        "wall_time_seconds": 131.0,
+        "wall_time_minutes": 2.18,
+        "inference_seconds": 118.0,
+        "tool_seconds": 13.0,
+        "inference_pct": 90.1,
+        "tool_pct": 9.9,
+        "turns_count": 6,
+        "input_tokens": 70165,
+        "output_tokens": 34915,
+        "cache_tokens": 220608,
+        "active_tokens": 105080
+      },
+      "writes_count": 2,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_25_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 26": {
+      "shard_name": "Author Shard 26",
+      "timings": {
+        "wall_time_seconds": 66.0,
+        "wall_time_minutes": 1.1,
+        "inference_seconds": 59.0,
+        "tool_seconds": 7.0,
+        "inference_pct": 89.4,
+        "tool_pct": 10.6,
+        "turns_count": 4,
+        "input_tokens": 47919,
+        "output_tokens": 15405,
+        "cache_tokens": 99632,
+        "active_tokens": 63324
+      },
+      "writes_count": 1,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_26_data.py"
+      ],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 27": {
+      "shard_name": "Author Shard 27",
+      "timings": {
+        "wall_time_seconds": 77.0,
+        "wall_time_minutes": 1.28,
+        "inference_seconds": 66.0,
+        "tool_seconds": 11.0,
+        "inference_pct": 85.7,
+        "tool_pct": 14.3,
+        "turns_count": 6,
+        "input_tokens": 52889,
+        "output_tokens": 15470,
+        "cache_tokens": 186132,
+        "active_tokens": 68359
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_27_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 28": {
+      "shard_name": "Author Shard 28",
+      "timings": {
+        "wall_time_seconds": 78.0,
+        "wall_time_minutes": 1.3,
+        "inference_seconds": 67.0,
+        "tool_seconds": 11.0,
+        "inference_pct": 85.9,
+        "tool_pct": 14.1,
+        "turns_count": 6,
+        "input_tokens": 53698,
+        "output_tokens": 16158,
+        "cache_tokens": 188853,
+        "active_tokens": 69856
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_28_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 29": {
+      "shard_name": "Author Shard 29",
+      "timings": {
+        "wall_time_seconds": 81.0,
+        "wall_time_minutes": 1.35,
+        "inference_seconds": 71.0,
+        "tool_seconds": 9.0,
+        "inference_pct": 87.7,
+        "tool_pct": 11.1,
+        "turns_count": 6,
+        "input_tokens": 54162,
+        "output_tokens": 16533,
+        "cache_tokens": 190454,
+        "active_tokens": 70695
+      },
+      "writes_count": 1,
+      "edits_count": 1,
+      "unique_scripts_written": [
+        "shard_29_data.py"
+      ],
+      "check_runs_total": 2,
+      "check_runs_failed": 1,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 30": {
+      "shard_name": "Author Shard 30",
+      "timings": {
+        "wall_time_seconds": 72.0,
+        "wall_time_minutes": 1.2,
+        "inference_seconds": 68.0,
+        "tool_seconds": 4.0,
+        "inference_pct": 94.4,
+        "tool_pct": 5.6,
+        "turns_count": 4,
+        "input_tokens": 50364,
+        "output_tokens": 17938,
+        "cache_tokens": 102601,
+        "active_tokens": 68302
+      },
+      "writes_count": 1,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_30_data.py"
+      ],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 31": {
+      "shard_name": "Author Shard 31",
+      "timings": {
+        "wall_time_seconds": 114.0,
+        "wall_time_minutes": 1.9,
+        "inference_seconds": 100.0,
+        "tool_seconds": 14.0,
+        "inference_pct": 87.7,
+        "tool_pct": 12.3,
+        "turns_count": 8,
+        "input_tokens": 66273,
+        "output_tokens": 24223,
+        "cache_tokens": 318319,
+        "active_tokens": 90496
+      },
+      "writes_count": 1,
+      "edits_count": 2,
+      "unique_scripts_written": [
+        "shard_31_data.py"
+      ],
+      "check_runs_total": 3,
+      "check_runs_failed": 2,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Author Shard 32": {
+      "shard_name": "Author Shard 32",
+      "timings": {
+        "wall_time_seconds": 60.0,
+        "wall_time_minutes": 1.0,
+        "inference_seconds": 55.0,
+        "tool_seconds": 5.0,
+        "inference_pct": 91.7,
+        "tool_pct": 8.3,
+        "turns_count": 4,
+        "input_tokens": 47796,
+        "output_tokens": 14986,
+        "cache_tokens": 99061,
+        "active_tokens": 62782
+      },
+      "writes_count": 1,
+      "edits_count": 0,
+      "unique_scripts_written": [
+        "shard_32_data.py"
+      ],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Repair Engineer C-03 (bfcd4c)": {
+      "shard_name": "Repair Engineer C-03 (bfcd4c)",
+      "timings": {
+        "wall_time_seconds": 26.0,
+        "wall_time_minutes": 0.43,
+        "inference_seconds": 19.0,
+        "tool_seconds": 7.0,
+        "inference_pct": 73.1,
+        "tool_pct": 26.9,
+        "turns_count": 5,
+        "input_tokens": 40681,
+        "output_tokens": 3805,
+        "cache_tokens": 114077,
+        "active_tokens": 44486
+      },
+      "writes_count": 0,
+      "edits_count": 1,
+      "unique_scripts_written": [],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Repair Engineer C-22 (80a8ee)": {
+      "shard_name": "Repair Engineer C-22 (80a8ee)",
+      "timings": {
+        "wall_time_seconds": 40.0,
+        "wall_time_minutes": 0.67,
+        "inference_seconds": 32.0,
+        "tool_seconds": 8.0,
+        "inference_pct": 80.0,
+        "tool_pct": 20.0,
+        "turns_count": 5,
+        "input_tokens": 45510,
+        "output_tokens": 7948,
+        "cache_tokens": 115507,
+        "active_tokens": 53458
+      },
+      "writes_count": 0,
+      "edits_count": 1,
+      "unique_scripts_written": [],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Repair Engineer C-25 (53f2f4)": {
+      "shard_name": "Repair Engineer C-25 (53f2f4)",
+      "timings": {
+        "wall_time_seconds": 36.0,
+        "wall_time_minutes": 0.6,
+        "inference_seconds": 30.0,
+        "tool_seconds": 5.0,
+        "inference_pct": 83.3,
+        "tool_pct": 13.9,
+        "turns_count": 5,
+        "input_tokens": 39849,
+        "output_tokens": 4155,
+        "cache_tokens": 116351,
+        "active_tokens": 44004
+      },
+      "writes_count": 0,
+      "edits_count": 1,
+      "unique_scripts_written": [],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Repair Engineer H-12 (ea90f3)": {
+      "shard_name": "Repair Engineer H-12 (ea90f3)",
+      "timings": {
+        "wall_time_seconds": 43.0,
+        "wall_time_minutes": 0.72,
+        "inference_seconds": 38.0,
+        "tool_seconds": 4.0,
+        "inference_pct": 88.4,
+        "tool_pct": 9.3,
+        "turns_count": 5,
+        "input_tokens": 42212,
+        "output_tokens": 7034,
+        "cache_tokens": 116150,
+        "active_tokens": 49246
+      },
+      "writes_count": 0,
+      "edits_count": 1,
+      "unique_scripts_written": [],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Repair Engineer Hab-04 (1895d3)": {
+      "shard_name": "Repair Engineer Hab-04 (1895d3)",
+      "timings": {
+        "wall_time_seconds": 42.0,
+        "wall_time_minutes": 0.7,
+        "inference_seconds": 34.0,
+        "tool_seconds": 8.0,
+        "inference_pct": 81.0,
+        "tool_pct": 19.0,
+        "turns_count": 5,
+        "input_tokens": 46897,
+        "output_tokens": 7932,
+        "cache_tokens": 123582,
+        "active_tokens": 54829
+      },
+      "writes_count": 0,
+      "edits_count": 1,
+      "unique_scripts_written": [],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Repair Engineer Hab-08 (9ff8f3)": {
+      "shard_name": "Repair Engineer Hab-08 (9ff8f3)",
+      "timings": {
+        "wall_time_seconds": 62.0,
+        "wall_time_minutes": 1.03,
+        "inference_seconds": 50.0,
+        "tool_seconds": 10.0,
+        "inference_pct": 80.6,
+        "tool_pct": 16.1,
+        "turns_count": 5,
+        "input_tokens": 60740,
+        "output_tokens": 13169,
+        "cache_tokens": 140987,
+        "active_tokens": 73909
+      },
+      "writes_count": 0,
+      "edits_count": 1,
+      "unique_scripts_written": [],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    }
+  },
+  "repairs": {
+    "Repair Engineer C-03 (bfcd4c)": {
+      "shard_name": "Repair Engineer C-03 (bfcd4c)",
+      "timings": {
+        "wall_time_seconds": 26.0,
+        "wall_time_minutes": 0.43,
+        "inference_seconds": 19.0,
+        "tool_seconds": 7.0,
+        "inference_pct": 73.1,
+        "tool_pct": 26.9,
+        "turns_count": 5,
+        "input_tokens": 40681,
+        "output_tokens": 3805,
+        "cache_tokens": 114077,
+        "active_tokens": 44486
+      },
+      "writes_count": 0,
+      "edits_count": 1,
+      "unique_scripts_written": [],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Repair Engineer C-22 (80a8ee)": {
+      "shard_name": "Repair Engineer C-22 (80a8ee)",
+      "timings": {
+        "wall_time_seconds": 40.0,
+        "wall_time_minutes": 0.67,
+        "inference_seconds": 32.0,
+        "tool_seconds": 8.0,
+        "inference_pct": 80.0,
+        "tool_pct": 20.0,
+        "turns_count": 5,
+        "input_tokens": 45510,
+        "output_tokens": 7948,
+        "cache_tokens": 115507,
+        "active_tokens": 53458
+      },
+      "writes_count": 0,
+      "edits_count": 1,
+      "unique_scripts_written": [],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Repair Engineer C-25 (53f2f4)": {
+      "shard_name": "Repair Engineer C-25 (53f2f4)",
+      "timings": {
+        "wall_time_seconds": 36.0,
+        "wall_time_minutes": 0.6,
+        "inference_seconds": 30.0,
+        "tool_seconds": 5.0,
+        "inference_pct": 83.3,
+        "tool_pct": 13.9,
+        "turns_count": 5,
+        "input_tokens": 39849,
+        "output_tokens": 4155,
+        "cache_tokens": 116351,
+        "active_tokens": 44004
+      },
+      "writes_count": 0,
+      "edits_count": 1,
+      "unique_scripts_written": [],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Repair Engineer H-12 (ea90f3)": {
+      "shard_name": "Repair Engineer H-12 (ea90f3)",
+      "timings": {
+        "wall_time_seconds": 43.0,
+        "wall_time_minutes": 0.72,
+        "inference_seconds": 38.0,
+        "tool_seconds": 4.0,
+        "inference_pct": 88.4,
+        "tool_pct": 9.3,
+        "turns_count": 5,
+        "input_tokens": 42212,
+        "output_tokens": 7034,
+        "cache_tokens": 116150,
+        "active_tokens": 49246
+      },
+      "writes_count": 0,
+      "edits_count": 1,
+      "unique_scripts_written": [],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Repair Engineer Hab-04 (1895d3)": {
+      "shard_name": "Repair Engineer Hab-04 (1895d3)",
+      "timings": {
+        "wall_time_seconds": 42.0,
+        "wall_time_minutes": 0.7,
+        "inference_seconds": 34.0,
+        "tool_seconds": 8.0,
+        "inference_pct": 81.0,
+        "tool_pct": 19.0,
+        "turns_count": 5,
+        "input_tokens": 46897,
+        "output_tokens": 7932,
+        "cache_tokens": 123582,
+        "active_tokens": 54829
+      },
+      "writes_count": 0,
+      "edits_count": 1,
+      "unique_scripts_written": [],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    },
+    "Repair Engineer Hab-08 (9ff8f3)": {
+      "shard_name": "Repair Engineer Hab-08 (9ff8f3)",
+      "timings": {
+        "wall_time_seconds": 62.0,
+        "wall_time_minutes": 1.03,
+        "inference_seconds": 50.0,
+        "tool_seconds": 10.0,
+        "inference_pct": 80.6,
+        "tool_pct": 16.1,
+        "turns_count": 5,
+        "input_tokens": 60740,
+        "output_tokens": 13169,
+        "cache_tokens": 140987,
+        "active_tokens": 73909
+      },
+      "writes_count": 0,
+      "edits_count": 1,
+      "unique_scripts_written": [],
+      "check_runs_total": 1,
+      "check_runs_failed": 0,
+      "check_runs_passed": 1,
+      "reverse_eng_reads_count": 0,
+      "has_reverse_eng_loop": false,
+      "has_micro_loop": false,
+      "micro_loop_reason": "NO"
+    }
+  },
+  "judges": {
+    "Judge 07": {
+      "timings": {
+        "wall_time_seconds": 46.0,
+        "wall_time_minutes": 0.77,
+        "inference_seconds": 46.0,
+        "tool_seconds": 0.0,
+        "inference_pct": 100.0,
+        "tool_pct": 0.0,
+        "turns_count": 3,
+        "input_tokens": 38338,
+        "output_tokens": 12763,
+        "cache_tokens": 38296,
+        "active_tokens": 51101
+      },
+      "web_queries_count": 0,
+      "web_queries": [],
+      "url_reads_count": 0,
+      "used_web": false
+    },
+    "Judge 08": {
+      "timings": {
+        "wall_time_seconds": 75.0,
+        "wall_time_minutes": 1.25,
+        "inference_seconds": 74.0,
+        "tool_seconds": 1.0,
+        "inference_pct": 98.7,
+        "tool_pct": 1.3,
+        "turns_count": 3,
+        "input_tokens": 45733,
+        "output_tokens": 20026,
+        "cache_tokens": 38435,
+        "active_tokens": 65759
+      },
+      "web_queries_count": 0,
+      "web_queries": [],
+      "url_reads_count": 0,
+      "used_web": false
+    },
+    "Judge 09": {
+      "timings": {
+        "wall_time_seconds": 47.0,
+        "wall_time_minutes": 0.78,
+        "inference_seconds": 47.0,
+        "tool_seconds": 0.0,
+        "inference_pct": 100.0,
+        "tool_pct": 0.0,
+        "turns_count": 4,
+        "input_tokens": 40988,
+        "output_tokens": 13099,
+        "cache_tokens": 62350,
+        "active_tokens": 54087
+      },
+      "web_queries_count": 0,
+      "web_queries": [],
+      "url_reads_count": 0,
+      "used_web": false
+    },
+    "Judge 01": {
+      "timings": {
+        "wall_time_seconds": 61.0,
+        "wall_time_minutes": 1.02,
+        "inference_seconds": 59.0,
+        "tool_seconds": 1.0,
+        "inference_pct": 96.7,
+        "tool_pct": 1.6,
+        "turns_count": 4,
+        "input_tokens": 46956,
+        "output_tokens": 17873,
+        "cache_tokens": 65193,
+        "active_tokens": 64829
+      },
+      "web_queries_count": 0,
+      "web_queries": [],
+      "url_reads_count": 0,
+      "used_web": false
+    },
+    "Judge 02": {
+      "timings": {
+        "wall_time_seconds": 52.0,
+        "wall_time_minutes": 0.87,
+        "inference_seconds": 49.0,
+        "tool_seconds": 3.0,
+        "inference_pct": 94.2,
+        "tool_pct": 5.8,
+        "turns_count": 4,
+        "input_tokens": 43894,
+        "output_tokens": 15042,
+        "cache_tokens": 64290,
+        "active_tokens": 58936
+      },
+      "web_queries_count": 0,
+      "web_queries": [],
+      "url_reads_count": 0,
+      "used_web": false
+    },
+    "Judge 01 (4e8c81)": {
+      "timings": {
+        "wall_time_seconds": 47.0,
+        "wall_time_minutes": 0.78,
+        "inference_seconds": 46.0,
+        "tool_seconds": 1.0,
+        "inference_pct": 97.9,
+        "tool_pct": 2.1,
+        "turns_count": 4,
+        "input_tokens": 40814,
+        "output_tokens": 12387,
+        "cache_tokens": 63251,
+        "active_tokens": 53201
+      },
+      "web_queries_count": 0,
+      "web_queries": [],
+      "url_reads_count": 0,
+      "used_web": false
+    },
+    "Judge 02 (72dcad)": {
+      "timings": {
+        "wall_time_seconds": 46.0,
+        "wall_time_minutes": 0.77,
+        "inference_seconds": 45.0,
+        "tool_seconds": 1.0,
+        "inference_pct": 97.8,
+        "tool_pct": 2.2,
+        "turns_count": 3,
+        "input_tokens": 62378,
+        "output_tokens": 13009,
+        "cache_tokens": 12504,
+        "active_tokens": 75387
+      },
+      "web_queries_count": 0,
+      "web_queries": [],
+      "url_reads_count": 0,
+      "used_web": false
+    },
+    "Judge 03": {
+      "timings": {
+        "wall_time_seconds": 49.0,
+        "wall_time_minutes": 0.82,
+        "inference_seconds": 47.0,
+        "tool_seconds": 1.0,
+        "inference_pct": 95.9,
+        "tool_pct": 2.0,
+        "turns_count": 3,
+        "input_tokens": 38614,
+        "output_tokens": 13844,
+        "cache_tokens": 37534,
+        "active_tokens": 52458
+      },
+      "web_queries_count": 0,
+      "web_queries": [],
+      "url_reads_count": 0,
+      "used_web": false
+    },
+    "Judge 04": {
+      "timings": {
+        "wall_time_seconds": 56.0,
+        "wall_time_minutes": 0.93,
+        "inference_seconds": 54.0,
+        "tool_seconds": 2.0,
+        "inference_pct": 96.4,
+        "tool_pct": 3.6,
+        "turns_count": 4,
+        "input_tokens": 43584,
+        "output_tokens": 15282,
+        "cache_tokens": 62466,
+        "active_tokens": 58866
+      },
+      "web_queries_count": 0,
+      "web_queries": [],
+      "url_reads_count": 0,
+      "used_web": false
+    },
+    "Judge 05": {
+      "timings": {
+        "wall_time_seconds": 53.0,
+        "wall_time_minutes": 0.88,
+        "inference_seconds": 51.0,
+        "tool_seconds": 2.0,
+        "inference_pct": 96.2,
+        "tool_pct": 3.8,
+        "turns_count": 3,
+        "input_tokens": 41166,
+        "output_tokens": 15726,
+        "cache_tokens": 38162,
+        "active_tokens": 56892
+      },
+      "web_queries_count": 0,
+      "web_queries": [],
+      "url_reads_count": 0,
+      "used_web": false
+    },
+    "Judge 06": {
+      "timings": {
+        "wall_time_seconds": 48.0,
+        "wall_time_minutes": 0.8,
+        "inference_seconds": 46.0,
+        "tool_seconds": 2.0,
+        "inference_pct": 95.8,
+        "tool_pct": 4.2,
+        "turns_count": 3,
+        "input_tokens": 37892,
+        "output_tokens": 12805,
+        "cache_tokens": 37890,
+        "active_tokens": 50697
+      },
+      "web_queries_count": 0,
+      "web_queries": [],
+      "url_reads_count": 0,
+      "used_web": false
+    }
+  },
+  "error_taxonomy": {
+    "CTA Compilation & Schema Errors (CTA-SCHEMA / CTA-EV / DAG Cycle)": [
+      {
+        "agent": "CTA Architect (part_03)",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [CONSOLIDATED ERROR PACK] CTA compilation failed (1 errors) [part_03_data.py]: | Emitting AL",
+        "thinking": ""
+      }
+    ],
+    "Shard Compilation & Template Validator Failure (compile_shard / check_templates)": [
+      {
+        "agent": "Author Shard 01",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_01'... | INFO: [AUTO-FIXED] [TPL-ORPHAN-VARS] En 'T-H",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 19",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_19'... | C-19 (T-C19-07, seed=100): [EPISTEMIC-CLOSUR",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 28",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_28'... | C-25 (T-C25-01, seed=100): [EPISTEMIC-CLOSUR",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 02",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_02'... | Hab-09 (T-Hab09-01, seed=100): [EPISTEMIC-CL",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 29",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_29'... | WARNING: [TPL-STEM-SYMBOL-PARITY] Inconsiste",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 31",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_31'... | FAIL: Error sintáctico en shard_31_data.py: ",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 31",
+        "step_index": 10,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 2/10] Compilando shard 'shard_31'... | WARNING: [BLOOM-SUPERIOR-TARGET] Cuota Analy",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 13",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_13'... | [!] Warning: Se detectó rf\"...\" conteniendo ",
+        "thinking": "Executing the compilation script for shard thirteen with strict archetype and template validation parameters. Monitoring output for potential schema violations or insufficient moda"
+      },
+      {
+        "agent": "Author Shard 23",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_23'... | [-] FAIL: 6 errores detectados (6 errores co",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 06",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_06'... | [!] Warning: [TPL-ORPHAN-VARS] En 'T-Hab03-0",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 25",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_25'... | C-16 (T-C16-01, seed=100): [EPISTEMIC-CLOSUR",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 16",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_16'... | [!] Warning: Se detectó rf\"...\" conteniendo ",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 27",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_27'... | C-18 (T-C18-01, seed=100): [EPISTEMIC-CLOSUR",
+        "thinking": ""
+      }
+    ],
+    "PowerShell Command / Quoting / $Variable Expansion Friction": [
+      {
+        "agent": "Author Shard 10",
+        "step_index": 6,
+        "snippet": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/augus/.gemini/antigravity/",
+        "thinking": ""
+      }
+    ],
+    "Anti-Giveaway & Psychometric Parity Violations (R-14..R-19)": [
+      {
+        "agent": "Author Shard 03",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_03'... | [!] Warning: Se detectó rf\"...\" conteniendo ",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 17",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_17'... | H-06 (T-H06-01, seed=100): [EPISTEMIC-CLOSUR",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 14",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_14'... | H-01 (T-H01-05, seed=100): [EPISTEMIC-CLOSUR",
+        "thinking": ""
+      }
+    ],
+    "Cross-check Verification False (TPL-CROSS)": [
+      {
+        "agent": "Author Shard 05",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_05'... | [!] Warning: Se detectó rf\"...\" conteniendo ",
+        "thinking": ""
+      }
+    ],
+    "LaTeX Control Character / Raw-String Corruption (R-03 / SyntaxWarning)": [
+      {
+        "agent": "Author Shard 08",
+        "step_index": 6,
+        "snippet": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/augus/.gemini/antigravity/",
+        "thinking": ""
+      },
+      {
+        "agent": "Author Shard 18",
+        "step_index": 6,
+        "snippet": "Command exited with code 1. | Command output: | [COMPILE 1/10] Compilando shard 'shard_18'... | <unknown>:205: SyntaxWarning: invalid escape",
+        "thinking": ""
+      }
+    ]
+  }
+}

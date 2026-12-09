@@ -1,12 +1,13 @@
 # Content-to-Course: Registro Histórico y Evolución de Rendimiento
 
 > [!NOTE]
-> Este documento se actualiza automáticamente con cada auditoría ejecutada. Última actualización: `2026-12-03 11:58:40`. Total de ejecuciones auditadas: **97**.
+> Este documento se actualiza automáticamente con cada auditoría ejecutada. Última actualización: `2026-12-09 15:30:57`. Total de ejecuciones auditadas: **98**.
 
 ## 1. Matriz de Evolución Temporal (Normalizada por Carga de Contenido)
 
 | Fecha | Run / Curso | Input (Pág / MB) | Output (Comp / Preg) | Tiempo de Pared | Speedup | Tokens Totales | Costo (USD) | Tok / Preg | Seg / Preg | Blind Judges (1st) | Intervenciones | Bottlenecks |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-09 20:30` | **mateco_k3_todo_o_nada** (`d03c3f76`) | 90 pág (5.37 MB) | 32 comp / 0 preg | 14.9 min (892.0s) | **6.09x** | 12,098,027 | **`$13.15`** | **0.0** | **0.0s** | ❌ Falló | 🛠️ 0 | ✅ 0 |
 | `2026-12-03 16:58` | **estadistica_3_final_k3_f_c** (`9162a0e8`) | 43 pág (0.38 MB) | 24 comp / 0 preg | 14.0 min (842.0s) | **5.35x** | 7,714,599 | **`$8.56`** | **0.0** | **0.0s** | ❌ Falló | 🛠️ 0 | ✅ 0 |
 | `2026-12-03 15:40` | **estadistica_3_final_k3** (`8f01496d`) | 43 pág (0.38 MB) | 23 comp / 0 preg | 13.6 min (818.0s) | **5.36x** | 7,101,467 | **`$8.65`** | **0.0** | **0.0s** | ❌ Falló | 🛠️ 0 | ✅ 0 |
 | `2026-11-28 09:48` | **est3_exp_arm_d** (`48b77db8`) | 43 pág (1.56 MB) | 23 comp / 0 preg | 58.5 min (3513.0s) | **2.69x** | 15,723,537 | **`$14.64`** | **0.0** | **0.0s** | ❌ Falló | 🛠️ 4 | ⚠️ 3 |
@@ -109,8 +110,8 @@
 
 ## 2. Métricas Promedio del Sistema (Baselines Globales)
 
-- **Factor de Aceleración Paralela Promedio**: `4.87x`
-- **Costo Estimado Promedio (Gemini 4 Hydrogen)**: `$15.07 USD`
+- **Factor de Aceleración Paralela Promedio**: `4.88x`
+- **Costo Estimado Promedio (Gemini 4 Hydrogen)**: `$15.05 USD`
 - **Densidad de Tokens Promedio por Pregunta**: `42,196.6 tokens/pregunta`
 - **Latencia Promedio por Pregunta Validada**: `4.87 s/pregunta`
 - **Rendimiento Promedio de Generación**: `27.08 preguntas/minuto`
