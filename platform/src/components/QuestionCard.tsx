@@ -300,7 +300,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                     {badgeContent}
                   </div>
                   <div
-                    className="flex-1 min-w-0 break-words leading-snug"
+                    className="flex-1 min-w-0 break-words leading-snug select-text"
                     style={{ fontSize: 'var(--qc-font)' }}
                   >
                     <MathText text={opt.content} inline />
