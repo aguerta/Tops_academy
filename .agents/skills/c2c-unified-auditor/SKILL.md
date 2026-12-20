@@ -66,7 +66,7 @@ Esta skill orquesta la **auditoría completa y automática post-creación de cur
    - Consumo granular de tokens por subagente (entrada, salida, caché y tokens activos).
    - Detección de cuellos de botella en camino crítico, fenómenos *straggler* y barreras síncronas.
    - Taxonomía consolidada de errores y fricciones operativas en 12 categorías.
-   - Unit Economics normalizados (Tokens/pregunta, Segundos/pregunta, Preguntas/minuto) y **valorización en dólares (USD) por etapa y total bajo tarifas de Gemini 4 Hydrogen** (`\$1.50/1M` entrada, `\$7.50/1M` salida+thinking, `\$0.08/1M` caché) con formato estricto de **máximo 2 decimales**.
+   - Unit Economics normalizados (Tokens/pregunta, Segundos/pregunta, Preguntas/minuto) y **valorización en dólares (USD) por etapa y total bajo tarifas de Gemini 4 Helium** (nuevo motor base, con tarifas por token idénticas a Gemini 4 Hydrogen: `\$1.50/1M` entrada, `\$7.50/1M` salida+thinking, `\$0.075/1M` caché) con montos USD en formato estricto de **máximo 2 decimales**.
 
 ---
 
@@ -165,7 +165,7 @@ python .agents/skills/c2c-unified-auditor/scripts/unified_audit_engine.py --cour
 ### Paso 4: Presentación al Usuario
 El orquestador presenta un resumen ejecutivo que incluye:
 - **Calificación Final Certificada** sobre 20.0 pts, Quality Tier y en las tablas deterministas (Rúbrica QM-OSCQR D4, Pilares MPRI Pilar 1 y Resumen de Linters) el **Piso Bloom Expected (`adaptive_bloom_floor`)** y el **Índice Bloom Real Generado (`bloom_weighted_index`, 1–5)**.
-- **Métricas Forenses Clave**: Tiempo de pared, factor de aceleración (*speedup*), tokens totales, densidad (tokens/pregunta, seg/pregunta) y **costo estimado en USD por etapa y total (tarifas Gemini 4 Hydrogen)**.
+- **Métricas Forenses Clave**: Tiempo de pared, factor de aceleración (*speedup*), tokens totales, densidad (tokens/pregunta, seg/pregunta) y **costo estimado en USD por etapa y total (tarifas Gemini 4 Helium)**.
 - **Diagnóstico Principal de Rendimiento**: Cuello de botella detectado (CTA, straggler de autores o llamadas web de jueces).
 - **Enlaces Clicables**:
   - [Reporte Unificado de Calidad y Rendimiento](file:///d:/Augusto/personal_portfolio/Tops_academy/reports/c2c_audits/merged_quality_and_performance_<course_id>.md) *(con Tabla de Contenidos interactiva)*.

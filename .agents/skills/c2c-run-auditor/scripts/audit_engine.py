@@ -81,24 +81,30 @@ def _extract_first_compile_blocking_rules(content: str) -> List[str]:
 
 
 # ---------------------------------------------------------------------------
-# Gemini 4 Hydrogen API Pricing & Cost Valuation (Standard Paid Tier, USD / 1M)
+# Gemini 4 Helium API Pricing & Cost Valuation (Standard Paid Tier, USD / 1M)
+# New base engine succeeding Gemini 4 Hydrogen (identical per-token rates).
 # ---------------------------------------------------------------------------
 
-GEMINI_4_HYDROGEN_PRICING_MODEL = "gemini-4-hydrogen"
-GEMINI_4_HYDROGEN_PRICING_LABEL = "Gemini 4 Hydrogen"
-GEMINI_4_HYDROGEN_RATES_PER_1M: Dict[str, float] = {
+GEMINI_4_HELIUM_PRICING_MODEL = "gemini-4-helium"
+GEMINI_4_HELIUM_PRICING_LABEL = "Gemini 4 Helium"
+GEMINI_4_HELIUM_RATES_PER_1M: Dict[str, float] = {
     "input_usd_per_1m": 1.50,        # Uncached input tokens
-    "cache_read_usd_per_1m": 0.08,   # Cached input read (rounded to max 2 decimals)
+    "cache_read_usd_per_1m": 0.075,  # Cached input read (95% discount off input)
     "output_usd_per_1m": 7.50,       # Output tokens (includes thinking/reasoning tokens)
 }
 
+# Backwards-compatible aliases
+GEMINI_4_HYDROGEN_PRICING_MODEL = GEMINI_4_HELIUM_PRICING_MODEL
+GEMINI_4_HYDROGEN_PRICING_LABEL = GEMINI_4_HELIUM_PRICING_LABEL
+GEMINI_4_HYDROGEN_RATES_PER_1M = GEMINI_4_HELIUM_RATES_PER_1M
 
-def compute_hydrogen_cost_usd(
+
+def compute_helium_cost_usd(
     input_tokens: int = 0,
     output_tokens: int = 0,
     cache_read_tokens: int = 0,
 ) -> Dict[str, float]:
-    """Compute USD cost under Gemini 4 Hydrogen standard paid tier rates.
+    """Compute USD cost under Gemini 4 Helium standard paid tier rates.
 
     Note: input_tokens is uncached input (disjoint from cache_read_tokens),
     and output_tokens already includes thinking/reasoning tokens in Antigravity transcripts.
@@ -106,9 +112,9 @@ def compute_hydrogen_cost_usd(
     inp = max(0, int(input_tokens or 0))
     out = max(0, int(output_tokens or 0))
     cache = max(0, int(cache_read_tokens or 0))
-    inp_usd = (inp / 1_000_000.0) * GEMINI_4_HYDROGEN_RATES_PER_1M["input_usd_per_1m"]
-    out_usd = (out / 1_000_000.0) * GEMINI_4_HYDROGEN_RATES_PER_1M["output_usd_per_1m"]
-    cache_usd = (cache / 1_000_000.0) * 0.075
+    inp_usd = (inp / 1_000_000.0) * GEMINI_4_HELIUM_RATES_PER_1M["input_usd_per_1m"]
+    out_usd = (out / 1_000_000.0) * GEMINI_4_HELIUM_RATES_PER_1M["output_usd_per_1m"]
+    cache_usd = (cache / 1_000_000.0) * GEMINI_4_HELIUM_RATES_PER_1M["cache_read_usd_per_1m"]
     total_usd = inp_usd + out_usd + cache_usd
     return {
         "input_usd": round(inp_usd, 2),
@@ -118,12 +124,15 @@ def compute_hydrogen_cost_usd(
     }
 
 
+compute_hydrogen_cost_usd = compute_helium_cost_usd
+
+
 def _sum_agent_group_cost(agents: List[Dict[str, Any]]) -> Dict[str, Any]:
-    """Aggregate input/output/cache tokens and Gemini 4 Hydrogen USD cost for an agent list."""
+    """Aggregate input/output/cache tokens and Gemini 4 Helium USD cost for an agent list."""
     inp = sum(int(a.get("input_tokens", 0) or 0) for a in agents)
     out = sum(int(a.get("output_tokens", 0) or 0) for a in agents)
     cache = sum(int(a.get("cache_read_tokens", 0) or 0) for a in agents)
-    bd = compute_hydrogen_cost_usd(inp, out, cache)
+    bd = compute_helium_cost_usd(inp, out, cache)
     return {
         "input_tokens": inp,
         "output_tokens": out,
@@ -1433,9 +1442,9 @@ class ExecutionAuditor:
                 "total_subagents_spawned": len(subagent_nodes),
                 "tool_calls_total": root_metrics["tool_calls_count"] + sum(s["tool_calls_count"] for s in subagent_nodes),
                 "tool_errors_total": root_metrics["tool_errors_count"] + sum(s["tool_errors_count"] for s in subagent_nodes),
-                "pricing_model": GEMINI_4_HYDROGEN_PRICING_MODEL,
-                "pricing_label": GEMINI_4_HYDROGEN_PRICING_LABEL,
-                "pricing_rates_per_1m": dict(GEMINI_4_HYDROGEN_RATES_PER_1M),
+                "pricing_model": GEMINI_4_HELIUM_PRICING_MODEL,
+                "pricing_label": GEMINI_4_HELIUM_PRICING_LABEL,
+                "pricing_rates_per_1m": dict(GEMINI_4_HELIUM_RATES_PER_1M),
                 "total_cost_usd": total_cost_bd["total_usd"],
                 "cost_breakdown_usd": total_cost_bd,
                 "stage_costs_usd": stage_costs_usd,
@@ -2871,7 +2880,7 @@ class HistoricalRegistry:
 
         lines.extend([
             f"- **Factor de Aceleración Paralela Promedio**: `{avg_speedup}x`",
-            f"- **Costo Estimado Promedio (Gemini 4 Hydrogen)**: `${avg_cost_usd:.2f} USD`",
+            f"- **Costo Estimado Promedio (Gemini 4 Helium)**: `${avg_cost_usd:.2f} USD`",
             f"- **Densidad de Tokens Promedio por Pregunta**: `{avg_tok_per_q:,} tokens/pregunta`",
             f"- **Latencia Promedio por Pregunta Validada**: `{avg_sec_per_q} s/pregunta`",
             f"- **Rendimiento Promedio de Generación**: `{avg_qpm} preguntas/minuto`",
@@ -2913,7 +2922,7 @@ class ReportGenerator:
             f"**Fecha de Auditoría:** `{meta['audit_timestamp'][:19].replace('T', ' ')} UTC`  ",
             f"**Conversación Orquestadora:** [`{meta['orchestrator_conversation_id']}`](conversation://{meta['orchestrator_conversation_id']})  ",
             f"**Directorio de Trabajo Validado (Zero-Collision):** `{w.get('work_dir_resolved') or 'N/A (Transcript-Only)'}` (`match={w.get('work_dir_conversation_match', False)}`)  ",
-            f"**Enfoque:** Telemetría Determinista de API, Subagentes, Shards, Latencias, Costos USD (Gemini 4 Hydrogen) y Operaciones del Orquestador.",
+            f"**Enfoque:** Telemetría Determinista de API, Subagentes, Shards, Latencias, Costos USD (Gemini 4 Helium) y Operaciones del Orquestador.",
             "",
             "---",
             "",
@@ -2933,7 +2942,7 @@ class ReportGenerator:
             f"| **Tokens Caché (Leídos)** | **`{summary['total_cache_read_tokens']:,}` tokens** | Caché de contexto reutilizado por la API |",
             f"| **Gran Total Tokens Activos** | **`{summary['total_active_tokens']:,}` tokens** | Entrada + Salida neto (sin contar caché) |",
             f"| **Gran Total Tokens (con Caché)** | **`{summary['total_tokens']:,}` tokens** | Consumo total de cuota facturable |",
-            f"| **Costo Estimado Total (Gemini 4 Hydrogen)** | **`${total_cost_usd:.2f} USD`** | In: `${cb['input_usd']:.2f}` (`$1.50/1M`), Out+Think: `${cb['output_usd']:.2f}` (`$7.50/1M`), Cache: `${cb['cache_read_usd']:.2f}` (`$0.08/1M`) |",
+            f"| **Costo Estimado Total (Gemini 4 Helium)** | **`${total_cost_usd:.2f} USD`** | In: `${cb['input_usd']:.2f}` (`$1.50/1M`), Out+Think: `${cb['output_usd']:.2f}` (`$7.50/1M`), Cache: `${cb['cache_read_usd']:.2f}` (`$0.075/1M`) |",
             "",
             "---",
             "",
@@ -2948,8 +2957,8 @@ class ReportGenerator:
             f"| **Tokens por Competencia (Global)** | **`{ue['tokens_per_competency']:,} tokens/comp`** | Densidad de diseño instruccional del curso |",
             f"| **Tokens de Autor por Competencia** | **`{ue['author_tokens_per_competency']:,} tokens/comp`** | Costo puro de la etapa de autoría por competencia |",
             f"| **Tokens Totales por Página / Slide** | **`{ue['tokens_per_page']:,} tokens/pág`** | Esfuerzo cognitivo por diapositiva original |",
-            f"| **Costo Estimado por Pregunta (Hydrogen)** | **`${ue.get('usd_per_question', 0.0):.2f} USD/preg`** | Costo monetario valorizado por reactivo |",
-            f"| **Costo Estimado por Competencia (Hydrogen)** | **`${ue.get('usd_per_competency', 0.0):.2f} USD/comp`** | Costo monetario valorizado por competencia |",
+            f"| **Costo Estimado por Pregunta (Helium)** | **`${ue.get('usd_per_question', 0.0):.2f} USD/preg`** | Costo monetario valorizado por reactivo |",
+            f"| **Costo Estimado por Competencia (Helium)** | **`${ue.get('usd_per_competency', 0.0):.2f} USD/comp`** | Costo monetario valorizado por competencia |",
             f"| **Segundos de Pared por Pregunta** | **`{ue['seconds_per_question']} s/preg`** | Ritmo de entrega percibido |",
             f"| **Rendimiento de Generación (QPM)** | **`{ue['questions_per_minute']} preg/min`** | Velocidad de producción del pipeline |",
             f"| **Factor de Aceleración Paralela** | **`{summary['parallel_speedup_factor']}x`** | Relación tiempo cómputo vs tiempo de pared |",
@@ -2958,8 +2967,8 @@ class ReportGenerator:
             "",
             "## 3. Desglose Forense por Etapas Críticas",
             "",
-            "### 3.0a. Valorización Monetaria por Etapa (Tarifas Gemini 4 Hydrogen)",
-            f"> Tarifas oficiales aplicables: Entrada `${GEMINI_4_HYDROGEN_RATES_PER_1M['input_usd_per_1m']:.2f}/1M`, Caché leído `${GEMINI_4_HYDROGEN_RATES_PER_1M['cache_read_usd_per_1m']:.2f}/1M`, Salida (incl. thinking) `${GEMINI_4_HYDROGEN_RATES_PER_1M['output_usd_per_1m']:.2f}/1M`.",
+            "### 3.0a. Valorización Monetaria por Etapa (Tarifas Gemini 4 Helium)",
+            f"> Tarifas oficiales aplicables (nuevo motor base, idénticas a Gemini 4 Hydrogen): Entrada `${GEMINI_4_HELIUM_RATES_PER_1M['input_usd_per_1m']:.2f}/1M`, Caché leído `${GEMINI_4_HELIUM_RATES_PER_1M['cache_read_usd_per_1m']:.3f}/1M`, Salida (incl. thinking) `${GEMINI_4_HELIUM_RATES_PER_1M['output_usd_per_1m']:.2f}/1M`.",
             "",
             "| Etapa / Rol | Agentes | Tokens Entrada | Tokens Salida | Caché Leído | Costo Estimado (USD) | % del Total |",
             "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
@@ -2988,7 +2997,7 @@ class ReportGenerator:
             f"| **Orquestador Principal (Director)** | 1 | {_orch_m.get('input_tokens', 0):,} | {_orch_m.get('output_tokens', 0):,} | {_orch_m.get('cache_read_tokens', 0):,} | **`${_o_usd:.2f}`** | {_o_pct:.1f}% |"
         )
         md.append(
-            f"| **TOTAL CORRIDA (Gemini 4 Hydrogen)** | **{len(subs) + 1}** | **{summary['total_input_tokens']:,}** | **{summary['total_output_tokens']:,}** | **{summary['total_cache_read_tokens']:,}** | **`${total_cost_usd:.2f} USD`** | **100.0%** |"
+            f"| **TOTAL CORRIDA (Gemini 4 Helium)** | **{len(subs) + 1}** | **{summary['total_input_tokens']:,}** | **{summary['total_output_tokens']:,}** | **{summary['total_cache_read_tokens']:,}** | **`${total_cost_usd:.2f} USD`** | **100.0%** |"
         )
         md.append("")
 
@@ -3023,7 +3032,7 @@ class ReportGenerator:
             "### 3.1. Stage 1A: Preprocesamiento de Visión",
             f"- **Subagentes de Visión Desplegados:** `{stg['stage_1a_vision']['agents_count']} agentes en paralelo`",
             f"- **Tiempo de Pared de la Etapa (Máximo / Critical Path):** **`{stg['stage_1a_vision']['max_wall_time_seconds']}s`** (`{round(stg['stage_1a_vision']['max_wall_time_seconds']/60, 1)} min`)",
-            f"- **Costo Estimado Etapa 1A (Gemini 4 Hydrogen):** **`${stg['stage_1a_vision'].get('cost_usd', 0.0):.2f} USD`**",
+            f"- **Costo Estimado Etapa 1A (Gemini 4 Helium):** **`${stg['stage_1a_vision'].get('cost_usd', 0.0):.2f} USD`**",
             f"- **Agente Determinante del Camino Crítico:** `{stg['stage_1a_vision']['critical_path_agent']}`",
             "",
             "| Subagente de Visión | Turnos | Tokens In | Tokens Out | Cache Leído | Total Activo | Costo (USD) | Duración |",
@@ -3052,7 +3061,7 @@ class ReportGenerator:
             f"- **Tiempo de Pared Fase Mappers (Máximo):** **`{stg['stage_1b_cta']['mappers_max_wall_time']}s`** (determinado por `{stg['stage_1b_cta']['critical_mapper']}`)",
             f"- **Tiempo Fase Harmonizer (Barrera Síncrona):** **`{stg['stage_1b_cta']['harmonizer_duration']}s`**",
             f"- **Tiempo de Pared Total de Etapa 1B:** **`{stg['stage_1b_cta']['total_stage_wall_time']}s`** (`{round(stg['stage_1b_cta']['total_stage_wall_time']/60, 1)} min`)",
-            f"- **Costo Estimado Etapa 1B (Gemini 4 Hydrogen):** **`${stg['stage_1b_cta'].get('cost_usd', 0.0):.2f} USD`**",
+            f"- **Costo Estimado Etapa 1B (Gemini 4 Helium):** **`${stg['stage_1b_cta'].get('cost_usd', 0.0):.2f} USD`**",
             "",
             "| Subagente CTA | Rol / Sección | Turnos | Tokens In | Tokens Out | Cache Leído | Costo (USD) | Errores | Duración |",
             "| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- |"
@@ -3087,7 +3096,7 @@ class ReportGenerator:
             f"- **Tiempo de Pared Máximo (Straggler Crítico):** **`{stg['stage_3_authors']['max_duration_seconds']}s`** (`{round(stg['stage_3_authors']['max_duration_seconds']/60, 1)} min`) por `{stg['stage_3_authors']['straggler_shard']}`",
             f"- **Retraso de Sincronización Impuesto por el Straggler:** **`+{stg['stage_3_authors']['straggler_delay_vs_median']}s`** frente a la mediana",
             f"- **Tokens Promedio por Competencia en Autores:** **`{stg['stage_3_authors']['avg_tokens_per_competency']:,} tokens/competencia`**",
-            f"- **Costo Estimado Etapa 3 (Gemini 4 Hydrogen):** **`${stg['stage_3_authors'].get('cost_usd', 0.0):.2f} USD`**",
+            f"- **Costo Estimado Etapa 3 (Gemini 4 Helium):** **`${stg['stage_3_authors'].get('cost_usd', 0.0):.2f} USD`**",
             "",
             "| Shard ID | Competencias Asignadas | Comps | Tokens In | Tokens Out | Cache Leído | Total Activo | Costo (USD) | Tokens / Comp | Turnos | Errores | Duración |",
             "| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :--- | :--- | :--- |"
@@ -3120,7 +3129,7 @@ class ReportGenerator:
                 f"- **Total de Repair Engineers Desplegados:** `{stg_3b['repairs_count']} subagentes` en **`{_r_rounds} ronda(s)`** (`DONE`: `{_r_done}`, `BLOCKED`: **`{_r_blocked}`**)",
                 f"- **Duración Mínima:** `{stg_3b['min_duration_seconds']}s` | **Mediana:** `{stg_3b['median_duration_seconds']}s` | **Máxima:** `{stg_3b['max_duration_seconds']}s` (`{round(stg_3b['max_duration_seconds']/60, 1)} min`)",
                 f"- **Tokens Activos Totales en Reparación:** `{stg_3b['total_active_tokens']:,} tokens`",
-                f"- **Costo Estimado Etapa 3B (Gemini 4 Hydrogen):** **`${stg_3b.get('cost_usd', 0.0):.2f} USD`**",
+                f"- **Costo Estimado Etapa 3B (Gemini 4 Helium):** **`${stg_3b.get('cost_usd', 0.0):.2f} USD`**",
                 f"- **Agente Determinante del Retraso:** `{stg_3b['slowest_repair']}`",
                 "",
                 "| Repair Engineer | Estado | Turnos | Tokens In | Tokens Out | Cache Leído | Total Activo | Costo (USD) | Errores | Duración |",
@@ -3162,7 +3171,7 @@ class ReportGenerator:
         judge_rows = [
             f"| **Lote Estratificado Ciego** | `{bj['batch_items_count']} reactivos` ({w['competencies_count']} comps × 2) | Lote de evaluación sin soluciones (`judge_batch.json`) |",
             f"| **Subagentes Jueces Ciegos** | `{bj.get('judges_count', 0)} jueces` | Aislamiento epistémico en Stage 5 |",
-            f"| **Costo Etapa 5 (Gemini 4 Hydrogen)** | **`${bj.get('cost_usd', 0.0):.2f} USD`** | Evaluado sobre los {bj.get('judges_count', 0)} Blind Judges (In: `{bj.get('total_input_tokens', 0):,}`, Out: `{bj.get('total_output_tokens', 0):,}`, Cache: `{bj.get('total_cache_tokens', 0):,}`) |",
+            f"| **Costo Etapa 5 (Gemini 4 Helium)** | **`${bj.get('cost_usd', 0.0):.2f} USD`** | Evaluado sobre los {bj.get('judges_count', 0)} Blind Judges (In: `{bj.get('total_input_tokens', 0):,}`, Out: `{bj.get('total_output_tokens', 0):,}`, Cache: `{bj.get('total_cache_tokens', 0):,}`) |",
             f"| **Resultado al Primer Intento** | **`{first_att_res}`** | {first_att_obs} |",
         ]
         if bj.get("has_rejudge") or bj.get("round_1_discrepancies_count", 0) > 0:
@@ -3198,7 +3207,7 @@ class ReportGenerator:
             "## 4. Auditoría Forense del Orquestador y Catálogo de Intervenciones Manuales",
             "",
             "### 4.1. Descomposición del Tiempo y Costo del Orquestador",
-            f"- 💵 **Costo Estimado del Orquestador Principal (Gemini 4 Hydrogen):** **`${sc.get('orchestrator', 0.0):.2f} USD`** (In: `{_orch_m.get('input_tokens', 0):,}`, Out: `{_orch_m.get('output_tokens', 0):,}`, Cache: `{_orch_m.get('cache_read_tokens', 0):,}`)",
+            f"- 💵 **Costo Estimado del Orquestador Principal (Gemini 4 Helium):** **`${sc.get('orchestrator', 0.0):.2f} USD`** (In: `{_orch_m.get('input_tokens', 0):,}`, Out: `{_orch_m.get('output_tokens', 0):,}`, Cache: `{_orch_m.get('cache_read_tokens', 0):,}`)",
             f"- ⏱️ **Tiempo Total de Pared del Orquestador:** `{summary['wall_clock_minutes']} min` (`{summary['wall_clock_seconds']}s`)",
             f"- 💻 **Tiempo Activo Ejecutando Comandos CLI (`run.py`):** `{orch['time_decomposition']['cli_execution_minutes']} min` (`{orch['time_decomposition']['cli_execution_seconds']}s`)",
             f"- 🛠️ **Tiempo Gastado en Intervenciones Manuales (Supervisor Repair):** **`{orch['time_decomposition']['supervisor_repair_minutes']} min`** (`{orch['time_decomposition']['supervisor_repair_seconds']}s`)",
@@ -3363,7 +3372,7 @@ class ReportGenerator:
              f"{mb.get('total_tokens', 0):,}",
              growth_factor(ma.get("total_tokens", 1), mb.get("total_tokens", 1))),
 
-            ("Costo Estimado Total (Gemini 4 Hydrogen)", f"${float(cost_a):.2f} USD",
+            ("Costo Estimado Total (Gemini 4 Helium)", f"${float(cost_a):.2f} USD",
              f"${float(cost_b):.2f} USD",
              growth_factor(cost_a or 0.01, cost_b or 0.01)),
 
@@ -3585,8 +3594,8 @@ def main():
     print(f"    - Wall-Clock Time: {audit_result['summary']['wall_clock_minutes']} min (Speedup: {audit_result['summary']['parallel_speedup_factor']}x)")
     print(f"    - Total Tokens:    {audit_result['summary']['total_tokens']:,} (Active: {audit_result['summary']['total_active_tokens']:,})")
     print(
-        f"    - Est. Cost (H2):  ${_cli_costs['total_cost_usd']:.2f} USD "
-        f"(Gemini 4 Hydrogen: In=${_cli_cb['input_usd']:.2f}, Out=${_cli_cb['output_usd']:.2f}, Cache=${_cli_cb['cache_read_usd']:.2f})"
+        f"    - Est. Cost (He):  ${_cli_costs['total_cost_usd']:.2f} USD "
+        f"(Gemini 4 Helium: In=${_cli_cb['input_usd']:.2f}, Out=${_cli_cb['output_usd']:.2f}, Cache=${_cli_cb['cache_read_usd']:.2f})"
     )
     print(
         f"    - Stage Costs USD: Vision=${_cli_sc.get('stage_1a_vision', 0.0):.2f} | CTA=${_cli_sc.get('stage_1b_cta', 0.0):.2f} | "

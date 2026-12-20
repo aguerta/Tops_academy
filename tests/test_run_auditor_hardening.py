@@ -383,7 +383,7 @@ def test_stage_costs_sum_equals_total_cost_and_renders_in_reports(tmp_path: Path
     sc = summary["stage_costs_usd"]
 
     # Exact totals: in=900k ($1.35), out=100k ($0.75), cache=2M ($0.15) => $2.2500
-    assert summary["pricing_model"] == "gemini-4-hydrogen"
+    assert summary["pricing_model"] == "gemini-4-helium"
     assert summary["total_cost_usd"] == pytest.approx(2.25, abs=1e-4)
     stage_sum = (
         sc["stage_1a_vision"]
@@ -400,7 +400,7 @@ def test_stage_costs_sum_equals_total_cost_and_renders_in_reports(tmp_path: Path
 
     # 1) audit_engine.ReportGenerator Markdown + Registry
     md = audit_engine.ReportGenerator.generate_markdown(audit_res)
-    assert "Gemini 4 Hydrogen" in md
+    assert "Gemini 4 Helium" in md
     assert "$2.25 USD" in md
     assert "3.0a. Valorización Monetaria por Etapa" in md
     reg_mgr = audit_engine.HistoricalRegistry(tmp_path / "c2c_audits")

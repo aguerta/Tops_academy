@@ -61,15 +61,15 @@ try:
         TranscriptParser, WorkloadExtractor, ExecutionAuditor,
         ReportGenerator, HistoricalRegistry, resolve_transcript_path,
         get_brain_dir, list_recent_c2c_runs,
-        GEMINI_4_HYDROGEN_PRICING_LABEL, compute_hydrogen_cost_usd,
+        GEMINI_4_HELIUM_PRICING_LABEL, compute_helium_cost_usd,
         resolve_telemetry_costs,
     )
     from traceback_analyzer import run_traceback_audit, list_recent_conversations
 except Exception as ex:
     print(f"[!] Notice: C2C Run Auditor imports loaded with fallback: {ex}", file=sys.stderr)
-    GEMINI_4_HYDROGEN_PRICING_LABEL = "Gemini 4 Hydrogen"
+    GEMINI_4_HELIUM_PRICING_LABEL = "Gemini 4 Helium"
 
-    def compute_hydrogen_cost_usd(input_tokens: int = 0, output_tokens: int = 0, cache_read_tokens: int = 0) -> Dict[str, float]:
+    def compute_helium_cost_usd(input_tokens: int = 0, output_tokens: int = 0, cache_read_tokens: int = 0) -> Dict[str, float]:
         inp_usd = (max(0, int(input_tokens or 0)) / 1_000_000.0) * 1.50
         out_usd = (max(0, int(output_tokens or 0)) / 1_000_000.0) * 7.50
         cache_usd = (max(0, int(cache_read_tokens or 0)) / 1_000_000.0) * 0.075
@@ -82,9 +82,9 @@ except Exception as ex:
 
     def resolve_telemetry_costs(telemetry_data: Dict[str, Any]) -> Dict[str, Any]:
         ts = telemetry_data.get("summary") or {}
-        cb = compute_hydrogen_cost_usd(ts.get("total_input_tokens", 0), ts.get("total_output_tokens", 0), ts.get("total_cache_read_tokens", 0))
+        cb = compute_helium_cost_usd(ts.get("total_input_tokens", 0), ts.get("total_output_tokens", 0), ts.get("total_cache_read_tokens", 0))
         return {
-            "pricing_label": GEMINI_4_HYDROGEN_PRICING_LABEL,
+            "pricing_label": GEMINI_4_HELIUM_PRICING_LABEL,
             "total_cost_usd": cb["total_usd"],
             "cost_breakdown_usd": cb,
             "stage_costs_usd": ts.get("stage_costs_usd") or {"total_usd": cb["total_usd"]},
@@ -644,7 +644,7 @@ def generate_merged_markdown_report(
 **Mastery Path Readiness Index (`MPRI`):** **`{mpri_score} / 100.0` ({mpri_tier})**  
 **Índice Bloom Ponderado (1–5):** {bloom_summary_str}  
 **Tiempo de Pared Global:** **{wall_min:.2f} minutos** | **Cómputo Total de Agentes:** **{comp_min:.2f} minutos** | **Speedup:** **{speedup:.2f}x**  
-**Costo Estimado Total (Gemini 4 Hydrogen):** **`${total_cost_usd:.2f} USD`** (`${usd_per_q:.2f} USD/preg` | In: `${cost_cb['input_usd']:.2f}`, Out+Think: `${cost_cb['output_usd']:.2f}`, Cache: `${cost_cb['cache_read_usd']:.2f}`)  
+**Costo Estimado Total (Gemini 4 Helium):** **`${total_cost_usd:.2f} USD`** (`${usd_per_q:.2f} USD/preg` | In: `${cost_cb['input_usd']:.2f}`, Out+Think: `${cost_cb['output_usd']:.2f}`, Cache: `${cost_cb['cache_read_usd']:.2f}`)  
 
 ---
 
@@ -862,13 +862,13 @@ def generate_merged_markdown_report(
 | **Trazas de Pensamiento (`thinking_traces`)** | **`{total_thinking_turns} turnos` ({total_thinking_chars:,} chars)** | Razonamiento interno extraído de `transcript.jsonl` / `transcript_full.jsonl` |
 | **Gran Total Tokens Activos** | **`{t_summary.get('total_active_tokens', 0):,} tokens`** | Entrada + Salida neto (sin contar caché) |
 | **Gran Total Tokens (con Caché)** | **`{t_summary.get('total_tokens', 0):,} tokens`** | Consumo total de cuota facturable |
-| **Costo Estimado Total (Gemini 4 Hydrogen)** | **`${total_cost_usd:.2f} USD`** | In: `${cost_cb['input_usd']:.2f}` (`$1.50/1M`), Out+Think: `${cost_cb['output_usd']:.2f}` (`$7.50/1M`), Cache: `${cost_cb['cache_read_usd']:.2f}` (`$0.08/1M`) |
+| **Costo Estimado Total (Gemini 4 Helium)** | **`${total_cost_usd:.2f} USD`** | In: `${cost_cb['input_usd']:.2f}` (`$1.50/1M`), Out+Think: `${cost_cb['output_usd']:.2f}` (`$7.50/1M`), Cache: `${cost_cb['cache_read_usd']:.2f}` (`$0.075/1M`) |
 | **Tiempo de Pared Total** | **`{wall_sec:.1f} s` ({wall_min:.2f} min)** | Tiempo transcurrido de principio a fin |
 | **Tiempo Cómputo Acumulado** | **`{comp_sec:.1f} s` ({comp_min:.2f} min)** | Suma escalar de tiempos de todos los agentes |
 | **Factor de Aceleración Paralela** | **`{speedup:.2f}x`** | Relación tiempo cómputo vs tiempo de pared |
 | **Tokens Totales por Pregunta** | **`{u_econ.get('tokens_per_question', 0.0):,.1f} tokens/preg`** | Esfuerzo de API por cada reactivo jugable |
 | **Tokens Activos por Pregunta** | **`{u_econ.get('active_tokens_per_question', 0.0):,.1f} tokens/preg`** | Tokens netos de razonamiento y código por reactivo |
-| **Costo Estimado por Pregunta (Hydrogen)** | **`${usd_per_q:.2f} USD/preg`** | Costo monetario por reactivo validado (`${usd_per_comp:.2f} USD/comp`) |
+| **Costo Estimado por Pregunta (Helium)** | **`${usd_per_q:.2f} USD/preg`** | Costo monetario por reactivo validado (`${usd_per_comp:.2f} USD/comp`) |
 | **Tokens por Competencia (Global)** | **`{u_econ.get('tokens_per_competency', 0.0):,.1f} tokens/comp`** | Densidad de diseño instruccional del curso |
 | **Tokens de Autor por Competencia** | **`{u_econ.get('author_tokens_per_competency', 0.0):,.1f} tokens/comp`** | Costo puro de la etapa de autoría |
 | **Segundos de Pared por Pregunta** | **`{u_econ.get('seconds_per_question', 0.0):.2f} s/preg`** | Ritmo de entrega percibido |
@@ -891,7 +891,7 @@ DISTRIBUCIÓN DEL TIEMPO DE PARED POR SUBAGENTE (INFERENCIA LLM vs TOOLS)
 
 ---
 
-## 8. Métricas Deterministas de Latencia y Costo por Etapa (Gemini 4 Hydrogen)
+## 8. Métricas Deterministas de Latencia y Costo por Etapa (Gemini 4 Helium)
 
 | Etapa del Pipeline | Agentes / Shards | Tiempo de Pared (s) | Costo (USD) | Detalle Determinista |
 | :--- | :---: | :---: | :---: | :--- |
@@ -900,7 +900,7 @@ DISTRIBUCIÓN DEL TIEMPO DE PARED POR SUBAGENTE (INFERENCIA LLM vs TOOLS)
 | **Stage 3B: Repair Engineers** | `{stg3b.get('repairs_count', 0)}` | `{round(float(stg3b.get('max_duration_seconds', 0.0)), 2)}s` | **`${stage_costs.get('stage_3b_repairs', 0.0):.2f}`** | Min: `{round(float(stg3b.get('min_duration_seconds', 0.0)), 2)}s`, Mediana: `{round(float(stg3b.get('median_duration_seconds', 0.0)), 2)}s`, Straggler / Slowest: `{stg3b.get('slowest_repair', 'N/A')}` |
 | **Stage 5: Blind Judges** | `{stg5.get('judges_count', 0)}` | `{round(float(stg5.get('max_judge_duration', 0.0)), 2)}s` | **`${stage_costs.get('stage_5_judges', 0.0):.2f}`** | Lote: `{stg5.get('batch_items_count', 0)}` ítems, 1er intento: `{stg5.get('passed_first_attempt', True)}`, Auto-repair: `{stg5.get('repair_iterations', 0)}` |
 | **Orquestador Principal** | `1` | `{wall_sec:.1f}s` | **`${stage_costs.get('orchestrator', 0.0):.2f}`** | CLI: `{round(float(orch_td.get('cli_execution_seconds', 0.0)), 2)}s`, Barrera: `{round(float(orch_td.get('barrier_wait_seconds', 0.0)), 2)}s`, Intervenciones: `{orch.get('interventions_count', 0)}` (`{round(float(orch_td.get('supervisor_repair_seconds', 0.0)), 2)}s`) |
-{other_sub_row}| **TOTAL CORRIDA (Gemini 4 Hydrogen)** | **`{t_summary.get('total_subagents_spawned', 0) + 1}`** | **`{wall_sec:.1f}s`** | **`${total_cost_usd:.2f} USD`** | `${usd_per_q:.2f} USD/preg` (`${usd_per_comp:.2f} USD/comp`) |
+{other_sub_row}| **TOTAL CORRIDA (Gemini 4 Helium)** | **`{t_summary.get('total_subagents_spawned', 0) + 1}`** | **`{wall_sec:.1f}s`** | **`${total_cost_usd:.2f} USD`** | `${usd_per_q:.2f} USD/preg` (`${usd_per_comp:.2f} USD/comp`) |
 
 ---
 
@@ -1046,7 +1046,7 @@ def run_unified_audit(
     print(f"    - Quality Score:    {qa_report.get('final_score', 'N/A')} / 20.0 ({qa_report.get('quality_tier', 'N/A')})")
     print(f"    - Wall-Clock Time:  {telemetry_data.get('summary', {}).get('wall_clock_minutes', 'N/A')} min")
     print(f"    - Speedup Factor:   {telemetry_data.get('summary', {}).get('parallel_speedup_factor', 'N/A')}x")
-    print(f"    - Est. Cost (H2):   ${_fin_costs['total_cost_usd']:.2f} USD (Gemini 4 Hydrogen)\n")
+    print(f"    - Est. Cost (He):   ${_fin_costs['total_cost_usd']:.2f} USD (Gemini 4 Helium)\n")
 
     return merged_output_file
 

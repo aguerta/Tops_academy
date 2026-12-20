@@ -6953,5 +6953,90 @@
       "usd_per_page": 0.15
     },
     "bottlenecks_count": 0
+  },
+  {
+    "run_id": "20261219_200007_bcrp_dg_cap02_datos_684a0225",
+    "timestamp": "2026-12-20T01:00:07.691012+00:00",
+    "course_id": "bcrp_dg_cap02_datos",
+    "course_title": "Bcrp Dg Cap02 Datos",
+    "conversation_id": "684a0225-8e63-4d0a-b780-014fd87d034d",
+    "workload": {
+      "source_files_count": 1,
+      "pages_or_slides": 47,
+      "input_mb": 1.34,
+      "competencies": 24,
+      "questions": 0,
+      "handouts": 0
+    },
+    "metrics": {
+      "wall_clock_seconds": 600.0,
+      "agent_compute_seconds": 3360.0,
+      "speedup": 5.6,
+      "total_tokens": 7441641,
+      "total_active_tokens": 2684364,
+      "input_tokens": 1947380,
+      "output_tokens": 656312,
+      "total_input_tokens": 2025924,
+      "total_output_tokens": 658440,
+      "cache_read_tokens": 4757277,
+      "pricing_model": "gemini-4-helium",
+      "total_cost_usd": 8.33,
+      "cost_breakdown_usd": {
+        "input_usd": 3.04,
+        "output_usd": 4.94,
+        "cache_read_usd": 0.36,
+        "total_usd": 8.33
+      },
+      "stage_costs_usd": {
+        "stage_1a_vision": 0.0,
+        "stage_1b_cta": 0.67,
+        "stage_3_authors": 5.98,
+        "stage_3b_repairs": 0.23,
+        "stage_5_judges": 1.31,
+        "orchestrator": 0.14,
+        "other_subagents": 0.0,
+        "total_usd": 8.33
+      },
+      "total_turns": 182,
+      "subagents_count": 40,
+      "tool_errors": 9,
+      "stage_1a_max_wall": 0.0,
+      "stage_1b_total_wall": 130.0,
+      "stage_3_max_wall": 149.0,
+      "orchestrator_interventions": 0,
+      "blind_judges": {
+        "passed_first_attempt": false,
+        "badge": "⚠️ NO PASÓ AL PRIMER INTENTO — APROBADO POST-REJUDGE (143/143 REACTIVOS)",
+        "batch_items_count": 143,
+        "initial_errors_count": 0,
+        "repair_iterations": 0,
+        "supervisor_interventions_count": 0,
+        "summary_desc": "La Ronda 1 de Blind Judges registró 2 discrepancia(s), por lo que no hubo acuerdo limpio al primer intento. Tras correcciones y Rejudge, el resultado final alcanzó 100.0% de acuerdo (0 discrepancias).",
+        "actions_taken": [
+          "1. **Ronda 1 (`judge_report_round_1.json` / `rounds_history`)**: 2 discrepancia(s) detectada(s).",
+          "2. **Bucle de Auto-Reparación / Rejudge**: 2 ola(s) de jueces ejecutada(s) (0 intervenciones de supervisor).",
+          "3. **Resultado Final Post-Rejudge (`judge_report.json`)**: ✅ Aprobado (`100.0% agreement rate`, `0 discrepancias` sobre 143 reactivos)."
+        ]
+      }
+    },
+    "unit_economics": {
+      "tokens_per_page": 158332.8,
+      "active_tokens_per_page": 57114.1,
+      "tokens_per_input_kb": 5427.7,
+      "tokens_per_competency": 310068.4,
+      "active_tokens_per_competency": 111848.5,
+      "author_tokens_per_competency": 76314.7,
+      "tokens_per_question": 0.0,
+      "active_tokens_per_question": 0.0,
+      "seconds_per_page": 12.77,
+      "seconds_per_question": 0.0,
+      "questions_per_minute": 0.0,
+      "agent_seconds_per_question": 0.0,
+      "output_tokens_per_question": 0.0,
+      "usd_per_question": 0.0,
+      "usd_per_competency": 0.35,
+      "usd_per_page": 0.18
+    },
+    "bottlenecks_count": 0
   }
 ]
