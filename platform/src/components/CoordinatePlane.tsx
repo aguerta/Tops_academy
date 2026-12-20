@@ -54,8 +54,23 @@ function strokeDashFor(style?: 'solid' | 'dashed' | 'dotted'): string | undefine
  * Renders crisp textbook-style SVG subscripts for tokens like `k_RD`, `u_k`, `x_1`, `c_0`.
  */
 function renderSvgLabel(raw: string): React.ReactNode {
-  const parts = raw.split(/([A-Za-z0-9α-ωΑ-Ω]+_[A-Za-z0-9]+)/g);
-  if (parts.length === 1) return raw;
+  const withGreek = raw
+    .replace(/(?<![A-Za-z])theta(?=[0-9_]|\b)/g, 'θ')
+    .replace(/(?<![A-Za-z])lambda(?=[0-9_]|\b)/g, 'λ')
+    .replace(/(?<![A-Za-z])lam(?=[0-9_]|\b)/g, 'λ')
+    .replace(/(?<![A-Za-z])alpha(?=[0-9_]|\b)/g, 'α')
+    .replace(/(?<![A-Za-z])beta(?=[0-9_]|\b)/g, 'β')
+    .replace(/(?<![A-Za-z])gamma(?=[0-9_]|\b)/g, 'γ')
+    .replace(/(?<![A-Za-z])delta(?=[0-9_]|\b)/g, 'δ')
+    .replace(/(?<![A-Za-z])Delta(?=[0-9_]|\b)/g, 'Δ')
+    .replace(/(?<![A-Za-z])sigma(?=[0-9_]|\b)/g, 'σ')
+    .replace(/(?<![A-Za-z])mu(?=[0-9_]|\b)/g, 'μ')
+    .replace(/(?<![A-Za-z])pi(?=[0-9_]|\b)/g, 'π')
+    .replace(/(?<![A-Za-z])phi(?=[0-9_]|\b)/g, 'φ')
+    .replace(/(?<![A-Za-z])epsilon(?=[0-9_]|\b)/g, 'ε')
+    .replace(/(?<![A-Za-z])eps(?=[0-9_]|\b)/g, 'ε');
+  const parts = withGreek.split(/([A-Za-z0-9α-ωΑ-Ω]+_[A-Za-z0-9]+)/g);
+  if (parts.length === 1) return withGreek;
   return parts.map((part, i) => {
     const idx = part.indexOf('_');
     if (idx > 0 && idx < part.length - 1) {
@@ -240,7 +255,7 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
   const padLeft = compact ? 34 : 42;
   const padRight = hasSecondary ? (compact ? 44 : 52) : (compact ? 24 : 32);
   const padTop = hasSecondary ? (compact ? 36 : 42) : (compact ? 25 : 30);
-  const padBottom = compact ? 30 : 36;
+  const padBottom = compact ? 36 : 42;
 
   const [xMin, xMax] = graph.x_range || [-7, 7];
   const [yMin, yMax] = graph.y_range || [-7, 7];
@@ -251,6 +266,39 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
   const plotH = height - padTop - padBottom;
 
   const toSvgX = (x: number) => padLeft + ((x - xMin) / xSpan) * plotW;
+
+  // Shared collision-avoidance registry for curve, point, and annotation labels
+  const placedLabels: Array<{ x: number; y: number; w: number }> = [];
+  const placeLabel = (
+    rawX: number,
+    rawY: number,
+    text: string,
+    anchor: 'start' | 'middle' | 'end' = 'start'
+  ): { x: number; y: number } => {
+    const estW = Math.max(28, text.length * (compact ? 7.2 : 8.0));
+    const minX = anchor === 'start' ? padLeft + 6 : anchor === 'end' ? padLeft + estW : padLeft + estW / 2;
+    const maxX = anchor === 'end' ? width - padRight - 6 : anchor === 'start' ? width - padRight - 6 : width - padRight - estW / 2;
+    const x = Math.min(Math.max(minX, rawX), Math.max(minX, maxX));
+    const minY = padTop + 12;
+    const maxY = height - padBottom - 6;
+    let y = Math.min(maxY, Math.max(minY, rawY));
+    const centerX = anchor === 'start' ? x + estW / 2 : anchor === 'end' ? x - estW / 2 : x;
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const hit = placedLabels.find(
+        (p) => Math.abs(centerX - p.x) < (estW + p.w) * 0.58 && Math.abs(y - p.y) < 18
+      );
+      if (!hit) break;
+      if (attempt % 2 === 0 && hit.y - 18 >= minY) {
+        y = hit.y - 18;
+      } else if (hit.y + 18 <= maxY) {
+        y = hit.y + 18;
+      } else {
+        y = Math.max(minY, hit.y - 18);
+      }
+    }
+    placedLabels.push({ x: centerX, y, w: estW });
+    return { x, y };
+  };
   const toSvgY = (y: number) => padTop + ((yMax - y) / ySpan) * plotH;
 
   const xTicks = computeNiceTicks(xMin, xMax, graph.step, compact ? 6 : 10);
@@ -340,7 +388,10 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
       if (!exprStr) return null;
       segs = buildExplicitCurveSegments(
         exprStr,
-        curve.domain || [xMin, xMax],
+        curve.domain ||
+          (curve.x_min !== undefined || curve.x_max !== undefined
+            ? [curve.x_min ?? xMin, curve.x_max ?? xMax]
+            : [xMin, xMax]),
         xMin,
         xMax,
         yMin,
@@ -379,13 +430,14 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
           );
         })}
         {curve.label && labelPos && (() => {
-          const lx = Math.min(width - padRight - 6, Math.max(padLeft + 6, labelPos[0] + 5));
-          const anchor = lx > width - padRight - 64 ? 'end' : 'start';
-          const ly = Math.max(padTop + 13, Math.min(height - padBottom - 6, labelPos[1] - 6));
+          const rawLx = Math.min(width - padRight - 6, Math.max(padLeft + 6, labelPos[0] + 5));
+          const anchor: 'start' | 'end' = rawLx > width - padRight - 64 ? 'end' : 'start';
+          const rawLy = Math.max(padTop + 13, Math.min(height - padBottom - 6, labelPos[1] - 6));
+          const pos = placeLabel(anchor === 'end' ? rawLx - 4 : rawLx, rawLy, curve.label, anchor);
           return (
             <text
-              x={anchor === 'end' ? lx - 4 : lx}
-              y={ly}
+              x={pos.x}
+              y={pos.y}
               fill={color}
               fontSize={compact ? 11 : 12}
               fontStyle="italic"
@@ -527,6 +579,7 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
             const x2 = toSvgX(tx);
             const y2 = toSvgY(ty);
             const color = seg.color || '#334155';
+            const isGuide = (seg.style as string) === 'dashed' || (seg.style as string) === 'dotted';
             return (
               <g key={`seg-${seg.id || idx}`}>
                 <line
@@ -535,8 +588,9 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
                   x2={x2}
                   y2={y2}
                   stroke={color}
-                  strokeWidth={seg.width || 2}
-                  strokeDasharray={seg.style === 'dashed' ? '5 4' : undefined}
+                  strokeWidth={seg.width ?? (isGuide ? (compact ? 1.5 : 1.75) : 2)}
+                  strokeOpacity={isGuide ? 0.8 : 1}
+                  strokeDasharray={strokeDashFor(seg.style)}
                   markerEnd={seg.arrow === 'end' || seg.arrow === 'both' ? `url(#${vecArrowId})` : undefined}
                   markerStart={seg.arrow === 'start' || seg.arrow === 'both' ? `url(#${vecArrowId})` : undefined}
                 />
@@ -563,13 +617,25 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
           {(graph.piecewise_paths || []).map((pw, pIdx) => {
             const color = pw.color || '#1865f2';
             const strokeW = pw.width || (compact ? 2.2 : 2.6);
+            const rawPts = (pw as { points?: Array<[number, number]> }).points;
+            const resolvedSegs: typeof pw.segments =
+              Array.isArray(pw.segments) && pw.segments.length > 0
+                ? pw.segments
+                : Array.isArray(rawPts) && rawPts.length >= 2
+                ? rawPts.slice(0, -1).map((pt, i) => ({
+                    from: pt,
+                    to: rawPts[i + 1],
+                    style: (pw as { style?: 'solid' | 'dashed' | 'dotted' }).style,
+                  }))
+                : [];
             return (
               <g key={pw.id || `pw-${pIdx}`}>
-                {(pw.segments || []).map((seg, sIdx) => {
+                {resolvedSegs.map((seg, sIdx) => {
                   const x1 = toSvgX(seg.from[0]);
                   const y1 = toSvgY(seg.from[1]);
                   const x2 = toSvgX(seg.to[0]);
                   const y2 = toSvgY(seg.to[1]);
+                  const isGuide = (seg.style as string) === 'dashed' || (seg.style as string) === 'dotted';
                   return (
                     <g key={`pws-${sIdx}`}>
                       <line
@@ -578,8 +644,9 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
                         x2={x2}
                         y2={y2}
                         stroke={color}
-                        strokeWidth={strokeW}
-                        strokeDasharray={seg.style === 'dashed' ? '5 4' : undefined}
+                        strokeWidth={isGuide ? (compact ? 1.5 : 1.75) : strokeW}
+                        strokeOpacity={isGuide ? 0.8 : 1}
+                        strokeDasharray={strokeDashFor(seg.style)}
                         strokeLinecap="round"
                         markerEnd={seg.arrow === 'end' || seg.arrow === 'both' ? `url(#${vecArrowId})` : undefined}
                         markerStart={seg.arrow === 'start' || seg.arrow === 'both' ? `url(#${vecArrowId})` : undefined}
@@ -690,13 +757,13 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
 
         {/* Primary Axis Labels */}
         <text
-          x={hasSecondary ? padLeft + plotW / 2 : width - padRight + 10}
-          y={hasSecondary ? height - 6 : originY + 4}
+          x={hasSecondary ? padLeft + plotW / 2 : width - 6}
+          y={hasSecondary ? height - 4 : height - 4}
           fontSize={compact ? 12 : 13}
           fontStyle="italic"
           fontWeight="bold"
           fill="#21242c"
-          textAnchor={hasSecondary ? 'middle' : 'start'}
+          textAnchor={hasSecondary ? 'middle' : 'end'}
           style={SVG_HALO_STYLE}
         >
           {renderSvgLabel(graph.x_label || 'x')}
@@ -746,55 +813,73 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
             </text>
           ))}
 
-        {/* Points (Open and Closed) */}
-        {(graph.points || []).map((pt, idx) => {
-          const cx = toSvgX(pt.x);
-          const cy = toSvgY(pt.y);
-          const color = pt.color || '#1865f2';
-          const r = compact ? 4.5 : 5.5;
-          return (
-            <g key={`pt-${idx}`}>
-              {pt.type === 'open' ? (
-                <circle cx={cx} cy={cy} r={r} fill="#ffffff" stroke={color} strokeWidth="2.2" className="open-point" />
-              ) : (
-                <circle cx={cx} cy={cy} r={r} fill={color} className="closed-point" />
-              )}
-              {pt.label && (() => {
-                const nearRight = cx > width - padRight - 72;
-                const nearTop = cy < padTop + 18;
-                return (
+        {/* Points (Open and Closed) with unified label collision avoidance */}
+        {(() => {
+          const pts = graph.points || [];
+          const labelCoords: Record<number, { x: number; y: number; textAnchor: 'start' | 'end' }> = {};
+          const order = pts
+            .map((pt, idx) => ({ idx, pt, cx: toSvgX(pt.x), cy: toSvgY(pt.y) }))
+            .filter((item) => Boolean(item.pt.label))
+            .sort((a, b) => a.cy - b.cy);
+
+          for (const { idx, pt, cx, cy } of order) {
+            const nearRight = cx > width - padRight - 72;
+            const nearTop = cy < padTop + 18;
+            const anchor: 'start' | 'end' = nearRight ? 'end' : 'start';
+            const pos = placeLabel(nearRight ? cx - 8 : cx + 7, nearTop ? cy + 14 : cy - 6, pt.label || '', anchor);
+            labelCoords[idx] = { x: pos.x, y: pos.y, textAnchor: anchor };
+          }
+
+          return pts.map((pt, idx) => {
+            const cx = toSvgX(pt.x);
+            const cy = toSvgY(pt.y);
+            const color = pt.color || '#1865f2';
+            const r = compact ? 4.5 : 5.5;
+            const lbl = labelCoords[idx];
+            return (
+              <g key={`pt-${idx}`}>
+                {pt.type === 'open' ? (
+                  <circle cx={cx} cy={cy} r={r} fill="#ffffff" stroke={color} strokeWidth="2.2" className="open-point" />
+                ) : (
+                  <circle cx={cx} cy={cy} r={r} fill={color} className="closed-point" />
+                )}
+                {pt.label && lbl && (
                   <text
-                    x={nearRight ? cx - 8 : cx + 7}
-                    y={nearTop ? cy + 14 : cy - 6}
+                    x={lbl.x}
+                    y={lbl.y}
                     fill="#0f172a"
                     fontSize={compact ? 11 : 12}
                     fontWeight="700"
-                    textAnchor={nearRight ? 'end' : 'start'}
+                    textAnchor={lbl.textAnchor}
                     style={SVG_HALO_STYLE}
                   >
                     {renderSvgLabel(pt.label)}
                   </text>
-                );
-              })()}
-            </g>
-          );
-        })}
+                )}
+              </g>
+            );
+          });
+        })()}
 
         {/* Annotations */}
-        {(graph.annotations || []).map((ann, idx) => (
-          <text
-            key={`ann-${idx}`}
-            x={Math.min(width - padRight - 6, Math.max(padLeft + 6, toSvgX(ann.x)))}
-            y={toSvgY(ann.y)}
-            fill={ann.color || '#334155'}
-            fontSize={compact ? 11 : 12}
-            fontWeight="700"
-            textAnchor={ann.align || 'middle'}
-            style={SVG_HALO_STYLE}
-          >
-            {renderSvgLabel(ann.text)}
-          </text>
-        ))}
+        {(graph.annotations || []).map((ann, idx) => {
+          const anchor = (ann.align || 'middle') as 'start' | 'middle' | 'end';
+          const pos = placeLabel(toSvgX(ann.x), toSvgY(ann.y), ann.text || '', anchor);
+          return (
+            <text
+              key={`ann-${idx}`}
+              x={pos.x}
+              y={pos.y}
+              fill={ann.color || '#334155'}
+              fontSize={compact ? 11 : 12}
+              fontWeight="700"
+              textAnchor={anchor}
+              style={SVG_HALO_STYLE}
+            >
+              {renderSvgLabel(ann.text)}
+            </text>
+          );
+        })}
       </svg>
     </div>
   );
@@ -824,16 +909,26 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
   const hasBottomLoop = edges.some((e) => (e.self_loop || e.from === e.to) && e.self_loop === 'bottom');
   const hasBidirectional = edges.some((e) => edges.some((o) => o.from === e.to && o.to === e.from && o.from !== o.to));
 
-  const width = graph.width || (compact ? 340 : 440);
+  const nodeR = compact ? 17 : 20;
+  const maxRx = Math.max(
+    nodeR,
+    ...nodes.map((n) => {
+      const s = String(n.label ?? n.id);
+      return s.length > 4 ? Math.max(nodeR, Math.min(54, s.length * (compact ? 3.8 : 4.2))) : nodeR;
+    })
+  );
+  const distinctCols = new Set(nodes.map((n) => Math.round(n.x * 100))).size;
+  const padX = Math.max(compact ? 42 : 52, maxRx + 14);
+  const baseWidth = graph.width || (compact ? 340 : 440);
+  const minWidthForNodes = padX * 2 + Math.max(1, distinctCols - 1) * (2 * maxRx + 28);
+  const width = Math.max(baseWidth, Math.min(680, minWidthForNodes));
   const flatHeight = hasTopLoop || hasBottomLoop
     ? (hasTopLoop && hasBottomLoop ? (compact ? 175 : 200) : (compact ? 145 : 165))
     : hasBidirectional
       ? (compact ? 130 : 145)
       : (compact ? 110 : 125);
   const height = graph.height || (isFlatRow ? flatHeight : (compact ? 210 : 280));
-  const padX = compact ? 38 : 48;
   const padY = isFlatRow ? (compact ? 22 : 26) : (compact ? 38 : 48);
-  const nodeR = compact ? 17 : 20;
   const innerW = Math.max(1, width - 2 * padX);
   const innerH = Math.max(1, height - 2 * padY);
 
@@ -848,7 +943,16 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
   const toSvgX = (x: number) => (spanX < 1e-6 ? width / 2 : padX + ((x - minX) / spanX) * innerW);
   const toSvgY = (y: number) => (isFlatRow ? flatBaselineY : padY + ((maxY - y) / spanY) * innerH);
 
-  const nodePos = new Map(nodes.map((n) => [n.id, { x: toSvgX(n.x), y: toSvgY(n.y), node: n }]));
+  const nodePos = new Map(
+    nodes.map((n) => {
+      const lbl = String(n.label ?? n.id);
+      const isWide = lbl.length > 4;
+      const rx = isWide ? Math.max(nodeR, Math.min(48, lbl.length * (compact ? 3.5 : 4.0))) : nodeR;
+      return [n.id, { x: toSvgX(n.x), y: toSvgY(n.y), rx, ry: nodeR, node: n }];
+    })
+  );
+  const ellipseRadius = (ux: number, uy: number, rx: number, ry: number) =>
+    1 / Math.max(1e-6, Math.hypot(ux / Math.max(1, rx), uy / Math.max(1, ry)));
   const directedPairs = new Set(edges.map((e) => `${e.from}->${e.to}`));
 
   // Unique arrow markers per edge color
@@ -866,7 +970,7 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
         data-testid="state-graph"
         role="img"
         aria-label={graph.title || `Grafo dirigido de estados con ${nodes.length} nodos`}
-        className={`coordinate-plane block w-full h-auto mx-auto ${compact ? 'max-w-[440px]' : 'max-w-[560px]'}`}
+        className={`coordinate-plane block w-full h-auto mx-auto ${compact ? '' : 'max-w-[600px]'}`}
         viewBox={`0 0 ${width} ${height}`}
       >
         <defs>
@@ -892,7 +996,7 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
           const toP = nodePos.get(edge.to);
           if (!fromP || !toP) return null;
           const color = edge.color || '#334155';
-          const dash = edge.style === 'dashed' ? '5 4' : undefined;
+          const dash = strokeDashFor(edge.style);
           const strokeW = compact ? 1.8 : 2.1;
           const mk = `url(#${markerIdFor(color)})`;
 
@@ -955,21 +1059,27 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
           const cx = mx + nx * curve;
           const cy = my + ny * curve;
 
-          // Trim endpoints to circle boundaries along tangent to control point
+          // Trim endpoints to ellipse/circle boundaries along tangent to control point
           const sdx = cx - fromP.x;
           const sdy = cy - fromP.y;
           const sDist = Math.max(1e-6, Math.hypot(sdx, sdy));
-          const sx = fromP.x + (sdx / sDist) * (nodeR + 1.5);
-          const sy = fromP.y + (sdy / sDist) * (nodeR + 1.5);
+          const sux = sdx / sDist;
+          const suy = sdy / sDist;
+          const sRad = ellipseRadius(sux, suy, fromP.rx, fromP.ry);
+          const sx = fromP.x + sux * (sRad + 1.5);
+          const sy = fromP.y + suy * (sRad + 1.5);
 
           const edx = toP.x - cx;
           const edy = toP.y - cy;
           const eDist = Math.max(1e-6, Math.hypot(edx, edy));
-          const ex = toP.x - (edx / eDist) * (nodeR + 4.5);
-          const ey = toP.y - (edy / eDist) * (nodeR + 4.5);
+          const eux = edx / eDist;
+          const euy = edy / eDist;
+          const eRad = ellipseRadius(eux, euy, toP.rx, toP.ry);
+          const ex = toP.x - eux * (eRad + 4.5);
+          const ey = toP.y - euy * (eRad + 4.5);
 
-          const lx = 0.25 * sx + 0.5 * cx + 0.25 * ex + (Math.abs(curve) < 1e-3 ? nx * 13 : 0);
-          const ly = 0.25 * sy + 0.5 * cy + 0.25 * ey + (Math.abs(curve) < 1e-3 ? ny * 13 : 0);
+          const lx = 0.25 * sx + 0.5 * cx + 0.25 * ex + (Math.abs(curve) < 1e-3 ? nx * 18 : 0);
+          const ly = 0.25 * sy + 0.5 * cy + 0.25 * ey + (Math.abs(curve) < 1e-3 ? ny * 18 : 0);
 
           return (
             <g key={`e-${idx}`}>
@@ -1004,35 +1114,62 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
           const p = nodePos.get(node.id)!;
           const isHL = Boolean(node.highlight);
           const strokeCol = node.color || (isHL ? '#1865f2' : '#0f172a');
+          const lblText = String(node.label ?? node.id);
+          const isWide = lblText.length > 4;
+          const rx = isWide ? Math.max(nodeR, Math.min(54, lblText.length * (compact ? 3.8 : 4.2))) : nodeR;
           return (
             <g key={`n-${node.id}`} data-testid={`state-node-${node.id}`}>
-              <circle
-                cx={p.x}
-                cy={p.y}
-                r={nodeR}
-                fill={isHL ? '#dbeafe' : '#ffffff'}
-                stroke={strokeCol}
-                strokeWidth={isHL ? 2.5 : 2}
-              />
-              {node.absorbing && (
+              {isWide ? (
+                <ellipse
+                  cx={p.x}
+                  cy={p.y}
+                  rx={rx}
+                  ry={nodeR}
+                  fill={isHL ? '#dbeafe' : '#ffffff'}
+                  stroke={strokeCol}
+                  strokeWidth={isHL ? 2.5 : 2}
+                />
+              ) : (
                 <circle
                   cx={p.x}
                   cy={p.y}
-                  r={Math.max(4, nodeR - 4)}
-                  fill="none"
+                  r={nodeR}
+                  fill={isHL ? '#dbeafe' : '#ffffff'}
                   stroke={strokeCol}
-                  strokeWidth={1.5}
+                  strokeWidth={isHL ? 2.5 : 2}
                 />
+              )}
+              {node.absorbing && (
+                isWide ? (
+                  <ellipse
+                    cx={p.x}
+                    cy={p.y}
+                    rx={Math.max(4, rx - 4)}
+                    ry={Math.max(4, nodeR - 4)}
+                    fill="none"
+                    stroke={strokeCol}
+                    strokeWidth={1.5}
+                  />
+                ) : (
+                  <circle
+                    cx={p.x}
+                    cy={p.y}
+                    r={Math.max(4, nodeR - 4)}
+                    fill="none"
+                    stroke={strokeCol}
+                    strokeWidth={1.5}
+                  />
+                )
               )}
               <text
                 x={p.x}
-                y={p.y + (compact ? 4 : 4.5)}
+                y={p.y + (compact ? 3.5 : 4)}
                 textAnchor="middle"
-                fontSize={compact ? 12.5 : 14}
+                fontSize={isWide ? (compact ? 10 : 11) : (compact ? 12.5 : 14)}
                 fontWeight="700"
                 fill="#0f172a"
               >
-                {renderSvgLabel(node.label ?? node.id)}
+                {renderSvgLabel(lblText)}
               </text>
             </g>
           );

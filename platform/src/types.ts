@@ -95,6 +95,8 @@ export interface CurveSpec {
   expression?: string;
   fn?: string;
   domain?: [number, number];
+  x_min?: number;
+  x_max?: number;
   style?: 'solid' | 'dashed' | 'dotted';
   width?: number;
   arrow?: 'end' | 'start' | 'mid' | 'both';
@@ -121,7 +123,7 @@ export interface GraphPiecewiseSegment {
   left?: 'open' | 'closed' | 'none';
   right?: 'open' | 'closed' | 'none';
   arrow?: 'end' | 'start' | 'mid' | 'both';
-  style?: 'solid' | 'dashed';
+  style?: 'solid' | 'dashed' | 'dotted';
 }
 
 export interface PiecewisePathSpec {
@@ -162,7 +164,7 @@ export interface StateGraphEdgeSpec {
   label?: string;
   curve?: number;
   self_loop?: 'top' | 'bottom' | 'left' | 'right' | boolean;
-  style?: 'solid' | 'dashed';
+  style?: 'solid' | 'dashed' | 'dotted';
   color?: string;
 }
 
@@ -359,6 +361,8 @@ export interface CanvasCurve {
   expression?: string;
   fn?: string;
   domain?: [number, number];
+  x_min?: number;
+  x_max?: number;
   style?: 'solid' | 'dashed' | 'dotted';
   arrow?: 'end' | 'start' | 'mid' | 'both';
   kind?: 'explicit' | 'vertical' | 'parametric';
