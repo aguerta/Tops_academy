@@ -202,10 +202,17 @@ DSL_REFERENCE: Dict[str, Any] = {
             "distintos, o usar rng.randint / rng.uniform, para satisfacer TPL-VAR (mínimo 4 variantes únicas generadas)."
         ),
         "native_graph_schema": (
-            "SOPORTE NATIVO DE GRÁFICOS: Para diagramas o curvas analíticas, Top's Academy soporta "
-            "el esquema JSON nativo 'graph': {'title': str, 'x_axis': {'label': str, 'min': float, 'max': float}, "
-            "'y_axis': {'label': str, 'min': float, 'max': float}, 'curves': [{'name': str, 'fn': str, 'style': 'solid'}], "
-            "'points': [{'name': str, 'x': float, 'y': float, 'label': str}]}. NO simular gráficos en puro texto KaTeX."
+            "SOPORTE NATIVO DE GRÁFICOS (Atlas v2 — Nivel A y Nivel B, 100% agnóstico al dominio): "
+            "(1) Plano Cartesiano 2D (default): `gen(rng)` retorna `'graph': GraphSpec` con `x_range: [min,max]`, `y_range: [min,max]`, "
+            "`x_label`, `y_label`, `title?`, `curves?: [{id,label,label_pos?,expression,domain?,style?:'solid'|'dashed'|'dotted',kind?:'explicit'|'vertical'|'parametric',x_const?,x_expr?,y_expr?,t_range?,arrow?:'end'|'start'|'mid'|'both',discontinuities?,origin?:'primary'|'secondary',color?}]`, "
+            "`points?: [{x,y,type:'open'|'closed',label?,color?}]`, `segments?: [{from,to,style?,arrow?,color?,label?}]`, "
+            "`polygons?: [{vertices,fill?,stroke?}]`, `shaded_regions?`, `piecewise_paths?: [{segments:[{from,to,left?,right?,arrow?,style?}],color?}]`, "
+            "`annotations?: [{x,y,text,align?}]`, `secondary_axes?`, `panels?: [GraphSpec, GraphSpec]`, `panel_layout?: 'vertical'|'horizontal'`, `align_x?: [x1,...]`. "
+            "(2) Grafo Dirigido de Estados (`type: 'state_graph'`): `nodes: [{id, x, y, label?, absorbing?, highlight?, color?}]` y "
+            "`edges: [{from, to, label?, curve?, self_loop?:'top'|'bottom'|'left'|'right'|true, style?:'solid'|'dashed', color?}]` "
+            "(útil para cualquier sistema con transiciones o dependencias: p. ej. cadenas de Markov, caminatas en Z/Z^2, autómatas de estados o DAGs causales). "
+            "Ambos tipos son compatibles con Nivel A (estímulo `'graph'`) y Nivel B (selección visual de 5–6 opciones con `'graph'` por opción en `MC7`/`MS`). "
+            "NO simular gráficos en texto/ASCII ni usar el esquema obsoleto `x_axis`/`y_axis`."
         ),
         "shard_isolated_script": (
             "SCRIPT INDEPENDIENTE: Cada shard escribe exclusivamente su propio script work/shards/<shard_id>_data.py. "

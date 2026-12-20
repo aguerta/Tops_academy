@@ -1,6 +1,13 @@
 import React, { useId, useRef, useState } from 'react';
-import { InvariantCanvasSpec } from '../types';
+import {
+  BuilderCurveItem,
+  BuilderPointItem,
+  BuilderPolygonItem,
+  BuilderPolylineItem,
+  InvariantCanvasSpec,
+} from '../types';
 import { hasRawLatex } from '../utils/latexOptionLabel';
+import { BlankCanvasBuilder } from './canvas/BlankCanvasBuilder';
 import { evaluateCartesianExpression } from './canvas/TopologyValidator';
 import { MathText } from './MathText';
 
@@ -11,6 +18,11 @@ export interface InvariantCanvasAnswerState {
   infoSets: string[][];
   inequalityStyle?: 'solid' | 'dashed';
   inequalityShade?: 'above' | 'below' | 'none';
+  builderCurves?: BuilderCurveItem[];
+  builderPolylines?: BuilderPolylineItem[];
+  builderPoints?: BuilderPointItem[];
+  builderPolygons?: BuilderPolygonItem[];
+  regionArrows?: Record<string, string>;
 }
 
 interface InvariantCanvasProps {
@@ -70,6 +82,23 @@ export const InvariantCanvas: React.FC<InvariantCanvasProps> = ({
   const [draggingPointId, setDraggingPointId] = useState<string | null>(null);
   const [focusedPointId, setFocusedPointId] = useState<string | null>(null);
   const [draftGroupNodes, setDraftGroupNodes] = useState<string[]>([]);
+
+  if (spec.mode === 'builder') {
+    return (
+      <BlankCanvasBuilder
+        spec={spec}
+        value={{
+          builderCurves: value.builderCurves || [],
+          builderPolylines: value.builderPolylines || [],
+          builderPoints: value.builderPoints || [],
+          builderPolygons: value.builderPolygons || [],
+          regionArrows: value.regionArrows || {},
+        }}
+        disabled={disabled}
+        onChange={(nextBuilder) => onChange({ ...value, ...nextBuilder })}
+      />
+    );
+  }
 
   if (spec.mode === 'tree') {
     const W = spec.width || 520;
@@ -392,6 +421,7 @@ export const InvariantCanvas: React.FC<InvariantCanvasProps> = ({
   const PAD = 38;
   const [xMin, xMax] = spec.x_range || [0, 100];
   const [yMin, yMax] = spec.y_range || [0, 220];
+  const xSpan = Math.max(1e-6, xMax - xMin);
   const ySpan = Math.max(1e-6, yMax - yMin);
   const defaultSnap = spec.snap ?? 0.5;
 
@@ -428,13 +458,62 @@ export const InvariantCanvas: React.FC<InvariantCanvasProps> = ({
   const allCurves = [...(spec.fixed_curves || []), ...(spec.interactive_curves || [])];
   const curveById = new Map(allCurves.filter((c) => c.id).map((c) => [c.id!, c]));
 
-  const buildCurvePaths = (expr: string, domain?: [number, number]) => {
+  const buildCurvePaths = (
+    expr: string,
+    domain?: [number, number],
+    discontinuities?: number[],
+    kind?: 'explicit' | 'vertical' | 'parametric',
+    xConst?: number | string,
+    xExpr?: string,
+    yExpr?: string,
+    tRange?: [number, number]
+  ) => {
+    if (kind === 'vertical') {
+      const xv = evalNumExpr(xConst, evalScope);
+      if (xv === null || xv < xMin - xSpan * 0.1 || xv > xMax + xSpan * 0.1) return [];
+      const sx = toSvgX(xv).toFixed(1);
+      return [`M ${sx} ${toSvgY(yMin).toFixed(1)} L ${sx} ${toSvgY(yMax).toFixed(1)}`];
+    }
+    if (kind === 'parametric' && xExpr && yExpr) {
+      const [t0, t1] = tRange || [0, 2 * Math.PI];
+      const samples = 220;
+      const segments: string[] = [];
+      let activeCmd = '';
+      for (let i = 0; i <= samples; i++) {
+        const t = t0 + (i / samples) * (t1 - t0);
+        const x = evaluateCartesianExpression(xExpr, { ...evalScope, t });
+        const y = evaluateCartesianExpression(yExpr, { ...evalScope, t });
+        if (
+          x === null ||
+          y === null ||
+          x < xMin - xSpan * 1.5 ||
+          x > xMax + xSpan * 1.5 ||
+          y < yMin - ySpan * 1.5 ||
+          y > yMax + ySpan * 1.5
+        ) {
+          if (activeCmd) {
+            segments.push(activeCmd);
+            activeCmd = '';
+          }
+          continue;
+        }
+        const sx = toSvgX(x).toFixed(1);
+        const sy = toSvgY(y).toFixed(1);
+        activeCmd += activeCmd ? ` L ${sx} ${sy}` : `M ${sx} ${sy}`;
+      }
+      if (activeCmd) segments.push(activeCmd);
+      return segments;
+    }
+
     const dMin = domain ? Math.max(xMin, domain[0]) : xMin;
     const dMax = domain ? Math.min(xMax, domain[1]) : xMax;
-    const samples = 200;
+    const samples = 220;
+    const discs = (discontinuities || []).filter((d) => Number.isFinite(d));
     const segments: string[] = [];
     let activeCmd = '';
+    let prevX: number | null = null;
     let prevY: number | null = null;
+    let prevSlope: number | null = null;
     for (let i = 0; i <= samples; i++) {
       const x = dMin + (i / samples) * (dMax - dMin);
       const y = evaluateCartesianExpression(expr, { ...evalScope, x });
@@ -443,18 +522,34 @@ export const InvariantCanvas: React.FC<InvariantCanvasProps> = ({
           segments.push(activeCmd);
           activeCmd = '';
         }
+        prevX = null;
         prevY = null;
+        prevSlope = null;
         continue;
       }
-      if (prevY !== null && Math.abs(y - prevY) > ySpan * 1.4) {
-        if (activeCmd) {
-          segments.push(activeCmd);
-          activeCmd = '';
+      if (prevX !== null && prevY !== null) {
+        const crossedDisc = discs.some((d) => prevX! <= d && d <= x);
+        const dy = Math.abs(y - prevY);
+        const curSlope = dy / Math.max(1e-9, Math.abs(x - prevX));
+        const isFiniteJump =
+          dy > ySpan * 0.9 ||
+          (prevSlope !== null &&
+            dy > ySpan * 0.06 &&
+            curSlope > Math.max(prevSlope * 15, (ySpan / Math.max(1e-6, xSpan)) * 25));
+        if (crossedDisc || isFiniteJump) {
+          if (activeCmd) {
+            segments.push(activeCmd);
+            activeCmd = '';
+          }
+          prevSlope = null;
+        } else {
+          prevSlope = curSlope;
         }
       }
       const sx = toSvgX(x).toFixed(1);
       const sy = toSvgY(y).toFixed(1);
       activeCmd += activeCmd ? ` L ${sx} ${sy}` : `M ${sx} ${sy}`;
+      prevX = x;
       prevY = y;
     }
     if (activeCmd) segments.push(activeCmd);
@@ -720,28 +815,42 @@ export const InvariantCanvas: React.FC<InvariantCanvasProps> = ({
               );
             })}
 
-            {/* Segments & Asymptotes */}
+            {/* Segments, Vectors & Asymptotes */}
             {(spec.segments || []).map((seg, idx) => {
               const fx = evalNumExpr(seg.from?.[0], evalScope);
               const fy = evalNumExpr(seg.from?.[1], evalScope);
               const tx = evalNumExpr(seg.to?.[0], evalScope);
               const ty = evalNumExpr(seg.to?.[1], evalScope);
               if (fx === null || fy === null || tx === null || ty === null) return null;
+              const sx1 = toSvgX(fx);
+              const sy1 = toSvgY(fy);
+              const sx2 = toSvgX(tx);
+              const sy2 = toSvgY(ty);
+              const midAngle = (Math.atan2(sy2 - sy1, sx2 - sx1) * 180) / Math.PI;
               return (
                 <g key={`seg-${seg.id || idx}`}>
                   <line
-                    x1={toSvgX(fx)}
-                    y1={toSvgY(fy)}
-                    x2={toSvgX(tx)}
-                    y2={toSvgY(ty)}
+                    x1={sx1}
+                    y1={sy1}
+                    x2={sx2}
+                    y2={sy2}
                     stroke={seg.color || '#64748b'}
-                    strokeWidth={2}
+                    strokeWidth={seg.width || 2}
                     strokeDasharray={seg.style === 'dashed' ? '6 4' : undefined}
+                    markerEnd={seg.arrow === 'end' || seg.arrow === 'both' ? `url(#${arrowId})` : undefined}
+                    markerStart={seg.arrow === 'start' || seg.arrow === 'both' ? `url(#${arrowId})` : undefined}
                   />
+                  {seg.arrow === 'mid' && (
+                    <path
+                      d="M -5 -3.5 L 4 0 L -5 3.5 z"
+                      fill={seg.color || '#334155'}
+                      transform={`translate(${((sx1 + sx2) / 2).toFixed(1)}, ${((sy1 + sy2) / 2).toFixed(1)}) rotate(${midAngle.toFixed(1)})`}
+                    />
+                  )}
                   {seg.label && (
                     <text
-                      x={(toSvgX(fx) + toSvgX(tx)) / 2 + 6}
-                      y={(toSvgY(fy) + toSvgY(ty)) / 2 - 6}
+                      x={(sx1 + sx2) / 2 + 6}
+                      y={(sy1 + sy2) / 2 - 6}
                       fontSize={10}
                       fontWeight={600}
                       fill={seg.color || '#475569'}
@@ -756,7 +865,16 @@ export const InvariantCanvas: React.FC<InvariantCanvasProps> = ({
             {/* Fixed & Interactive Curves */}
             {allCurves.map((cv, cIdx) => {
               const expr = cv.expression || cv.fn || '';
-              const segs = buildCurvePaths(expr, cv.domain);
+              const segs = buildCurvePaths(
+                expr,
+                cv.domain,
+                cv.discontinuities,
+                cv.kind,
+                cv.x_const,
+                cv.x_expr,
+                cv.y_expr,
+                cv.t_range
+              );
               const stroke = cv.color || (cIdx === 0 ? '#1865f2' : '#0f766e');
               const isIneqBoundary = Boolean(spec.inequality?.curve_id && cv.id === spec.inequality.curve_id);
               const dashPattern = isIneqBoundary
@@ -765,7 +883,9 @@ export const InvariantCanvas: React.FC<InvariantCanvasProps> = ({
                   : undefined
                 : cv.style === 'dashed'
                   ? '6 4'
-                  : undefined;
+                  : cv.style === 'dotted'
+                    ? '2 4'
+                    : undefined;
 
               return segs.map((d, sIdx) => (
                 <g key={`cv-${cv.id || cIdx}-${sIdx}`}>
@@ -858,14 +978,15 @@ export const InvariantCanvas: React.FC<InvariantCanvasProps> = ({
             </text>
           )}
 
-          {/* Axis Variable Labels */}
+          {/* Axis Variable Labels (placed outside plot area so they never collide with curves) */}
           <text
-            x={W - PAD + 4}
-            y={Math.max(PAD + 12, xAxisSvgY - 8)}
-            textAnchor="end"
+            x={W / 2}
+            y={H - 4}
+            textAnchor="middle"
             fontSize={11}
             fontWeight={700}
             fill="#1e293b"
+            style={{ paintOrder: 'stroke', stroke: '#ffffff', strokeWidth: 3 }}
           >
             {spec.x_label || 'x'}
           </text>

@@ -329,9 +329,43 @@ def _ver_m20_guard(
                     norm_qt = key
                     break
 
+    if norm_qt in ("mc7", "multiple_choice_7_options"):
+        opts = r.get("options")
+        if not isinstance(opts, list):
+            return False
+        has_visual = any(isinstance(o, dict) and isinstance(o.get("graph"), dict) for o in opts)
+        valid_len = (5 <= len(opts) <= 7) if has_visual else (len(opts) == 7)
+        if not valid_len:
+            return False
+        true_opts = []
+        false_opts = []
+        for opt in opts:
+            if not isinstance(opt, dict):
+                return False
+            is_corr = opt.get("is_correct")
+            if not isinstance(is_corr, bool):
+                return False
+            txt = opt.get("value") if "value" in opt else opt.get("content")
+            if _has_bad_sentinel(txt):
+                return False
+            if not (isinstance(txt, str) and txt.strip()) and not (has_visual and isinstance(opt.get("graph"), dict)):
+                return False
+            if is_corr:
+                if opt.get("distractor_id") or opt.get("did"):
+                    return False
+                true_opts.append(opt)
+            else:
+                if not _check_distractor_entry(opt, rats, require_inline_rationale=True):
+                    return False
+                false_opts.append(opt)
+        return len(true_opts) == 1 and len(false_opts) >= (4 if has_visual else 6)
+
     if norm_qt in ("ms", "multiple_select"):
         opts = r.get("options")
-        if not isinstance(opts, list) or len(opts) != 7:
+        if not isinstance(opts, list):
+            return False
+        has_visual = any(isinstance(o, dict) and isinstance(o.get("graph"), dict) for o in opts)
+        if (not (5 <= len(opts) <= 7)) if has_visual else (len(opts) != 7):
             return False
         true_opts = []
         false_opts = []

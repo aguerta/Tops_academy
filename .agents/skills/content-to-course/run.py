@@ -428,8 +428,10 @@ class PipelineRunner:
         unlock: bool = False,
         base_course: Optional[Union[str, Path]] = None,
         force_recheck: bool = False,
+        overwrite: bool = False,
     ) -> None:
         self.force_recheck = force_recheck
+        self.overwrite = overwrite
         if pdf is not None:
             self.raw_pdf = pdf
         elif sources is not None:
@@ -3328,6 +3330,38 @@ class PipelineRunner:
                 "Cannot execute bootstrap: No input path provided via --pdf, --sources, or --source-dir."
             )
 
+        # Collision guard: prevent silently overwriting or reusing an existing course_id.
+        if not self.append:
+            published_json = self.output_dir / f"{self.course_id}.json"
+            existing_work_entries = list(self.work_dir.iterdir()) if self.work_dir.is_dir() else []
+            # Ignore a freshly created empty logs/ dir if bootstrap already ran mkdir above.
+            non_empty_work = [
+                p for p in existing_work_entries
+                if not (p.name == "logs" and p.is_dir() and not any(p.iterdir()))
+            ]
+            conflicts: List[str] = []
+            if published_json.is_file():
+                conflicts.append(published_json.as_posix())
+            if non_empty_work:
+                conflicts.append(self.work_dir.as_posix())
+            if conflicts and not self.overwrite:
+                conflict_str = ", ".join(conflicts)
+                raise FileExistsError(
+                    f"COURSE_ID_ALREADY_EXISTS: El curso '{self.course_id}' ya está tomado ({conflict_str}). "
+                    f"NO sobrescribas ni borres artefactos automáticamente. Pregunta al usuario qué desea hacer: "
+                    f"(1) Reemplazarlo/empezar de cero (--overwrite), "
+                    f"(2) Usar otro --course-id (ej. {self.course_id}_v2), o "
+                    f"(3) Extenderlo incrementalmente (--append --base-course {published_json.as_posix()})."
+                )
+            if conflicts and self.overwrite and self.work_dir.is_dir():
+                import shutil
+                for entry in list(self.work_dir.iterdir()):
+                    if entry.is_dir():
+                        shutil.rmtree(entry, ignore_errors=True)
+                    else:
+                        entry.unlink(missing_ok=True)
+                logs_dir.mkdir(parents=True, exist_ok=True)
+
         if self.append and self.work_dir.name == "work_append" and self.work_dir.is_dir():
             import shutil
             for stale_item in ("cta.json", "cta.md", "cta_data.py", "course.json", "course_verified.json", "judge_report.json", "templates", "shards", "verification", "cta_parts", "cta"):
@@ -3908,6 +3942,12 @@ def main() -> None:
         default=False,
         help="Bypass certificate caching and force full re-execution.",
     )
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        default=False,
+        help="Allow bootstrap to replace an existing course_id (clears stale work_dir artifacts; published JSON is overwritten on publish).",
+    )
 
     sanitized_argv = [sys.argv[0]] + [sanitize_cli_arg(a) for a in sys.argv[1:]]
     args = parser.parse_args(sanitized_argv[1:])
@@ -3952,6 +3992,7 @@ def main() -> None:
         unlock=args.unlock,
         base_course=sanitize_cli_arg(args.base_course),
         force_recheck=args.force_recheck,
+        overwrite=args.overwrite,
     )
 
     if args.unlock:

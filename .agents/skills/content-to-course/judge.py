@@ -879,7 +879,10 @@ def generate_judge_batch(
                 raw_id = opt.get("option_id") or opt.get("id", "")
                 letter = _normalize_option_letter(raw_id)
                 content = opt.get("content", "")
-                options_blind.append({"id": letter, "content": content})
+                b_opt: Dict[str, Any] = {"id": letter, "content": content}
+                if isinstance(opt.get("graph"), dict) and opt.get("graph"):
+                    b_opt["graph"] = opt["graph"]
+                options_blind.append(b_opt)
                 if opt.get("is_correct") is True:
                     correct_letter = letter
                     correct_content = content
@@ -906,7 +909,10 @@ def generate_judge_batch(
                 raw_id = opt.get("option_id") or opt.get("id", "")
                 letter = _normalize_option_letter(raw_id)
                 content = opt.get("content", "")
-                options_blind.append({"id": letter, "content": content})
+                b_opt: Dict[str, Any] = {"id": letter, "content": content}
+                if isinstance(opt.get("graph"), dict) and opt.get("graph"):
+                    b_opt["graph"] = opt["graph"]
+                options_blind.append(b_opt)
                 if opt.get("is_correct") is True:
                     correct_letters.append(letter)
                     correct_contents.append(content)
@@ -1409,10 +1415,13 @@ def emit_judge_redispatch(
                             clean_opts = []
                             for opt in itm["options"]:
                                 if isinstance(opt, dict):
-                                    clean_opts.append({
+                                    co: Dict[str, Any] = {
                                         "id": opt.get("id") or opt.get("option_id", ""),
                                         "content": opt.get("content", ""),
-                                    })
+                                    }
+                                    if isinstance(opt.get("graph"), dict) and opt.get("graph"):
+                                        co["graph"] = opt["graph"]
+                                    clean_opts.append(co)
                             blind_item["options"] = clean_opts
                         if "answer_contract" in itm:
                             blind_item["answer_contract"] = itm["answer_contract"]

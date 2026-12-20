@@ -223,17 +223,28 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             {question.type === 'concept_matching' && 'Asocia cada premisa con su consecuencia correcta:'}
           </div>
 
-      {/* Type 1: MCQ with 7 options */}
-      {question.type === 'multiple_choice_7_options' && (
+      {/* Type 1: MCQ with options (supports Nivel B visual graph grid: 2x2 for <=4, 3x2 for 5-6) */}
+      {question.type === 'multiple_choice_7_options' && (() => {
+        const hasVisualOptions = question.options.some((o) => Boolean(o.graph));
+        const visualGridClass =
+          question.options.length >= 5
+            ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5'
+            : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+        return (
         <div className="qc-options-scroll">
           <div
-            className="qc-options"
+            className={hasVisualOptions ? visualGridClass : 'qc-options'}
             role="radiogroup"
             aria-label="Answer options"
-            style={{
-              ['--qc-rows' as any]: mcqRowCount,
-              ['--rows' as any]: mcqRowCount,
-            }}
+            data-testid={hasVisualOptions ? 'visual-mcq-grid' : undefined}
+            style={
+              hasVisualOptions
+                ? undefined
+                : {
+                    ['--qc-rows' as any]: mcqRowCount,
+                    ['--rows' as any]: mcqRowCount,
+                  }
+            }
           >
             {question.options.map((opt, idx) => {
               const isSelected = selectedOption === opt.id;
@@ -251,14 +262,12 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 
               if (isChecked) {
                 if (isCorrect && correctOpt) {
-                  // Correct answer state (Screen 4 / good_answer.png) - only illuminated when user selected and approved
                   containerClasses =
                     'border-2 border-ka-green-border bg-emerald-50/50 text-ka-green-text';
                   badgeClasses =
                     'bg-ka-green-badge border-ka-green-badge text-white font-bold';
                   badgeContent = `✓ ${letter}`;
                 } else if (wrongSelected) {
-                  // Wrong selected option
                   containerClasses =
                     'border-2 border-red-500 bg-red-50/50 text-red-800';
                   badgeClasses =
@@ -266,7 +275,6 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                   badgeContent = `✕ ${letter}`;
                 }
               } else if (isSelected) {
-                // Selected prior to check
                 containerClasses =
                   'border-2 border-ka-blue bg-ka-blue-light text-ka-blue font-medium';
                 badgeClasses =
@@ -280,49 +288,92 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                   aria-pressed={isSelected}
                   disabled={(isChecked && isCorrect === true) || isExhausted}
                   onClick={() => onSelectOption(opt.id)}
-                  className={`option-item answer-option qc-option-item w-full min-w-0 text-left rounded-lg flex items-center transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ka-blue ${containerClasses} ${
+                  className={`option-item answer-option qc-option-item w-full min-w-0 text-left rounded-lg flex ${
+                    opt.graph ? 'flex-col items-stretch p-2.5 gap-2' : 'items-center'
+                  } transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ka-blue ${containerClasses} ${
                     isExhausted ? 'cursor-not-allowed opacity-75' : ''
                   }`}
-                  style={{
-                    padding: 'var(--qc-pad)',
-                    gap: 'var(--qc-gap)',
-                  }}
+                  style={
+                    opt.graph
+                      ? undefined
+                      : {
+                          padding: 'var(--qc-pad)',
+                          gap: 'var(--qc-gap)',
+                        }
+                  }
                 >
-                  <div
-                    className={`qc-badge rounded-full flex items-center justify-center text-xs flex-shrink-0 transition-all ${badgeClasses}`}
-                    style={{
-                      width: 'var(--qc-badge)',
-                      height: 'var(--qc-badge)',
-                      minWidth: 'var(--qc-badge)',
-                      minHeight: 'var(--qc-badge)',
-                    }}
-                  >
-                    {badgeContent}
-                  </div>
-                  <div
-                    className="flex-1 min-w-0 break-words leading-snug select-text"
-                    style={{ fontSize: 'var(--qc-font)' }}
-                  >
-                    <MathText text={opt.content} inline />
-                  </div>
+                  {opt.graph ? (
+                    <>
+                      <div className="flex items-center gap-2">
+                        <div
+                          className={`qc-badge rounded-full flex items-center justify-center text-xs flex-shrink-0 transition-all ${badgeClasses}`}
+                          style={{ width: 26, height: 26, minWidth: 26, minHeight: 26 }}
+                        >
+                          {badgeContent}
+                        </div>
+                        {opt.content && (
+                          <div className="flex-1 min-w-0 text-xs sm:text-sm break-words leading-snug select-text">
+                            <MathText text={opt.content} inline />
+                          </div>
+                        )}
+                      </div>
+                      <CoordinatePlane
+                        graph={opt.graph}
+                        compact
+                        className="w-full my-0 border-0 shadow-none p-0 bg-transparent"
+                      />
+                    </>
+                  ) : (
+                    <>
+                      <div
+                        className={`qc-badge rounded-full flex items-center justify-center text-xs flex-shrink-0 transition-all ${badgeClasses}`}
+                        style={{
+                          width: 'var(--qc-badge)',
+                          height: 'var(--qc-badge)',
+                          minWidth: 'var(--qc-badge)',
+                          minHeight: 'var(--qc-badge)',
+                        }}
+                      >
+                        {badgeContent}
+                      </div>
+                      <div
+                        className="flex-1 min-w-0 break-words leading-snug select-text"
+                        style={{ fontSize: 'var(--qc-font)' }}
+                      >
+                        <MathText text={opt.content} inline />
+                      </div>
+                    </>
+                  )}
                 </button>
               );
             })}
           </div>
         </div>
-      )}
+        );
+      })()}
 
-      {/* Type 2: Multiple Select */}
-      {question.type === 'multiple_select' && (
+      {/* Type 2: Multiple Select (supports Nivel B visual graph grid: 2x2 for <=4, 3x2 for 5-6) */}
+      {question.type === 'multiple_select' && (() => {
+        const hasVisualOptions = question.options.some((o) => Boolean(o.graph));
+        const visualGridClass =
+          question.options.length >= 5
+            ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5'
+            : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+        return (
         <div className="qc-options-scroll">
           <div
-            className="qc-options"
+            className={hasVisualOptions ? visualGridClass : 'qc-options'}
             role="group"
             aria-label="Multiple choice options"
-            style={{
-              ['--qc-rows' as any]: multiRowCount,
-              ['--rows' as any]: multiRowCount,
-            }}
+            data-testid={hasVisualOptions ? 'visual-multiselect-grid' : undefined}
+            style={
+              hasVisualOptions
+                ? undefined
+                : {
+                    ['--qc-rows' as any]: multiRowCount,
+                    ['--rows' as any]: multiRowCount,
+                  }
+            }
           >
             {question.options.map((opt, idx) => {
               const isSelected = selectedMultiOptions.includes(opt.id);
@@ -344,39 +395,76 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 <label
                   key={opt.id}
                   data-testid={`option-${opt.id}`}
-                  className={`option-item answer-option qc-option-item w-full min-w-0 text-left rounded-lg border flex items-center transition-all focus-within:ring-2 focus-within:ring-ka-blue ${
+                  className={`option-item answer-option qc-option-item w-full min-w-0 text-left rounded-lg border flex ${
+                    opt.graph ? 'flex-col items-stretch p-2.5 gap-2' : 'items-center'
+                  } transition-all focus-within:ring-2 focus-within:ring-ka-blue ${
                     isExhausted ? 'cursor-not-allowed opacity-75' : 'cursor-pointer'
                   } ${borderClass}`}
-                  style={{
-                    padding: 'var(--qc-pad)',
-                    gap: 'var(--qc-gap)',
-                  }}
+                  style={
+                    opt.graph
+                      ? undefined
+                      : {
+                          padding: 'var(--qc-pad)',
+                          gap: 'var(--qc-gap)',
+                        }
+                  }
                 >
-                  <input
-                    type="checkbox"
-                    data-testid="multiselect-option"
-                    checked={isSelected}
-                    disabled={(isChecked && isCorrect === true) || isExhausted}
-                    onChange={() => onToggleMultiOption(opt.id)}
-                    className={`w-4 h-4 sm:w-5 sm:h-5 rounded border-slate-300 text-ka-blue focus:ring-ka-blue ${
-                      isExhausted ? 'cursor-not-allowed' : 'cursor-pointer'
-                    }`}
-                  />
-                  <span className="w-5 sm:w-6 text-xs font-bold text-slate-500 flex-shrink-0">
-                    {letter}
-                  </span>
-                  <div
-                    className="flex-1 min-w-0 break-words leading-snug text-ka-text-primary"
-                    style={{ fontSize: 'var(--qc-font)' }}
-                  >
-                    <MathText text={opt.content} inline />
-                  </div>
+                  {opt.graph ? (
+                    <>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="checkbox"
+                          data-testid="multiselect-option"
+                          checked={isSelected}
+                          disabled={(isChecked && isCorrect === true) || isExhausted}
+                          onChange={() => onToggleMultiOption(opt.id)}
+                          className={`w-4 h-4 sm:w-5 sm:h-5 rounded border-slate-300 text-ka-blue focus:ring-ka-blue ${
+                            isExhausted ? 'cursor-not-allowed' : 'cursor-pointer'
+                          }`}
+                        />
+                        <span className="w-5 text-xs font-bold text-slate-500 flex-shrink-0">{letter}</span>
+                        {opt.content && (
+                          <div className="flex-1 min-w-0 text-xs sm:text-sm break-words leading-snug text-ka-text-primary">
+                            <MathText text={opt.content} inline />
+                          </div>
+                        )}
+                      </div>
+                      <CoordinatePlane
+                        graph={opt.graph}
+                        compact
+                        className="w-full my-0 border-0 shadow-none p-0 bg-transparent"
+                      />
+                    </>
+                  ) : (
+                    <>
+                      <input
+                        type="checkbox"
+                        data-testid="multiselect-option"
+                        checked={isSelected}
+                        disabled={(isChecked && isCorrect === true) || isExhausted}
+                        onChange={() => onToggleMultiOption(opt.id)}
+                        className={`w-4 h-4 sm:w-5 sm:h-5 rounded border-slate-300 text-ka-blue focus:ring-ka-blue ${
+                          isExhausted ? 'cursor-not-allowed' : 'cursor-pointer'
+                        }`}
+                      />
+                      <span className="w-5 sm:w-6 text-xs font-bold text-slate-500 flex-shrink-0">
+                        {letter}
+                      </span>
+                      <div
+                        className="flex-1 min-w-0 break-words leading-snug text-ka-text-primary"
+                        style={{ fontSize: 'var(--qc-font)' }}
+                      >
+                        <MathText text={opt.content} inline />
+                      </div>
+                    </>
+                  )}
                 </label>
               );
             })}
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {/* Type 3: Fill in the blank */}
       {question.type === 'fill_in_the_blank' && (
@@ -575,6 +663,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                   infoSets: structuredAnswer.infoSets,
                   inequalityStyle: structuredAnswer.inequalityStyle,
                   inequalityShade: structuredAnswer.inequalityShade,
+                  builderCurves: structuredAnswer.builderCurves,
+                  builderPolylines: structuredAnswer.builderPolylines,
+                  builderPoints: structuredAnswer.builderPoints,
+                  builderPolygons: structuredAnswer.builderPolygons,
+                  regionArrows: structuredAnswer.regionArrows,
                 }
               : {
                   sliderValues: {},
@@ -583,6 +676,11 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                   infoSets: [],
                   inequalityStyle: question.invariant_canvas.inequality?.initial_style ?? 'solid',
                   inequalityShade: question.invariant_canvas.inequality?.initial_shade ?? 'above',
+                  builderCurves: [],
+                  builderPolylines: [],
+                  builderPoints: [],
+                  builderPolygons: [],
+                  regionArrows: {},
                 }
           }
           disabled={(isChecked && isCorrect === true) || isExhausted}

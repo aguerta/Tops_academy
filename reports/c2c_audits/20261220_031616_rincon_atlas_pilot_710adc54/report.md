@@ -1,7 +1,7 @@
 # Informe de Auditoría Arquitectónica Forense: Rendimiento, Shards y Telemetría Multi-Agente
 ## Curso: Rincon Atlas Pilot (`rincon_atlas_pilot`)
 
-**Fecha de Auditoría:** `2026-12-20 08:12:45 UTC`  
+**Fecha de Auditoría:** `2026-12-20 08:16:16 UTC`  
 **Conversación Orquestadora:** [`710adc54-47fa-4736-be53-d6f4375246fb`](conversation://710adc54-47fa-4736-be53-d6f4375246fb)  
 **Directorio de Trabajo Validado (Zero-Collision):** `D:\Augusto\personal_portfolio\Tops_academy\courses\rincon_atlas_pilot\work` (`match=True`)  
 **Enfoque:** Telemetría Determinista de API, Subagentes, Shards, Latencias, Costos USD (Gemini 4 Helium) y Operaciones del Orquestador.
@@ -18,13 +18,13 @@
 | **Competencias Extraídas** | **`11 competencias`** | Desglose pedagógico (Hechos, Conceptos, Habilidades) |
 | **Shards Particionados** | **`8 shards`** | Unidades de trabajo concurrentes |
 | **Subagentes Desplegados** | **`20 subagentes`** | Visión (0), CTA (1), Autores (8), Repairs (3), Jueces (8) |
-| **Reactivos Finales Validados** | **`0 preguntas`** | Evaluadas en sandbox |
+| **Reactivos Finales Validados** | **`264 preguntas`** | Evaluadas en sandbox |
 | **Tokens Entrada (Subagentes)** | **`1,163,180` tokens** | Contexto acumulativo enviado a subagentes |
 | **Tokens Salida (Subagentes)** | **`319,933` tokens** | Código de plantillas y JSON generado |
-| **Tokens Caché (Leídos)** | **`3,581,289` tokens** | Caché de contexto reutilizado por la API |
-| **Gran Total Tokens Activos** | **`1,609,449` tokens** | Entrada + Salida neto (sin contar caché) |
-| **Gran Total Tokens (con Caché)** | **`5,190,738` tokens** | Consumo total de cuota facturable |
-| **Costo Estimado Total (Gemini 4 Helium)** | **`$4.63 USD`** | In: `$1.93` (`$1.50/1M`), Out+Think: `$2.43` (`$7.50/1M`), Cache: `$0.27` (`$0.075/1M`) |
+| **Tokens Caché (Leídos)** | **`4,405,439` tokens** | Caché de contexto reutilizado por la API |
+| **Gran Total Tokens Activos** | **`1,662,660` tokens** | Entrada + Salida neto (sin contar caché) |
+| **Gran Total Tokens (con Caché)** | **`6,068,099` tokens** | Consumo total de cuota facturable |
+| **Costo Estimado Total (Gemini 4 Helium)** | **`$4.85 USD`** | In: `$1.99` (`$1.50/1M`), Out+Think: `$2.53` (`$7.50/1M`), Cache: `$0.33` (`$0.075/1M`) |
 
 ---
 
@@ -34,16 +34,16 @@ Métricas normalizadas para comparación *apples-to-apples* frente a cursos de d
 
 | Métrica Unitaria | Valor Obtenido | Interpretación de Eficiencia |
 | :--- | :--- | :--- |
-| **Tokens Totales por Pregunta** | **`0.0 tokens/preg`** | Esfuerzo de API por cada reactivo jugable |
-| **Tokens Activos por Pregunta** | **`0.0 tokens/preg`** | Tokens netos de razonamiento y código por reactivo |
-| **Tokens por Competencia (Global)** | **`471,885.3 tokens/comp`** | Densidad de diseño instruccional del curso |
+| **Tokens Totales por Pregunta** | **`22,985.2 tokens/preg`** | Esfuerzo de API por cada reactivo jugable |
+| **Tokens Activos por Pregunta** | **`6,298.0 tokens/preg`** | Tokens netos de razonamiento y código por reactivo |
+| **Tokens por Competencia (Global)** | **`551,645.4 tokens/comp`** | Densidad de diseño instruccional del curso |
 | **Tokens de Autor por Competencia** | **`64,458.3 tokens/comp`** | Costo puro de la etapa de autoría por competencia |
-| **Tokens Totales por Página / Slide** | **`235,942.6 tokens/pág`** | Esfuerzo cognitivo por diapositiva original |
-| **Costo Estimado por Pregunta (Helium)** | **`$0.00 USD/preg`** | Costo monetario valorizado por reactivo |
-| **Costo Estimado por Competencia (Helium)** | **`$0.42 USD/comp`** | Costo monetario valorizado por competencia |
-| **Segundos de Pared por Pregunta** | **`0.0 s/preg`** | Ritmo de entrega percibido |
-| **Rendimiento de Generación (QPM)** | **`0.0 preg/min`** | Velocidad de producción del pipeline |
-| **Factor de Aceleración Paralela** | **`3.41x`** | Relación tiempo cómputo vs tiempo de pared |
+| **Tokens Totales por Página / Slide** | **`275,822.7 tokens/pág`** | Esfuerzo cognitivo por diapositiva original |
+| **Costo Estimado por Pregunta (Helium)** | **`$0.02 USD/preg`** | Costo monetario valorizado por reactivo |
+| **Costo Estimado por Competencia (Helium)** | **`$0.44 USD/comp`** | Costo monetario valorizado por competencia |
+| **Segundos de Pared por Pregunta** | **`3.2 s/preg`** | Ritmo de entrega percibido |
+| **Rendimiento de Generación (QPM)** | **`18.75 preg/min`** | Velocidad de producción del pipeline |
+| **Factor de Aceleración Paralela** | **`2.88x`** | Relación tiempo cómputo vs tiempo de pared |
 
 ---
 
@@ -55,12 +55,12 @@ Métricas normalizadas para comparación *apples-to-apples* frente a cursos de d
 | Etapa / Rol | Agentes | Tokens Entrada | Tokens Salida | Caché Leído | Costo Estimado (USD) | % del Total |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Stage 1A: Visión** | 0 | 0 | 0 | 0 | **`$0.00`** | 0.0% |
-| **Stage 1B: CTA Architects** | 1 | 63,915 | 18,654 | 216,668 | **`$0.25`** | 5.4% |
-| **Stage 3: Shard Authors** | 8 | 515,460 | 193,581 | 2,032,684 | **`$2.38`** | 51.4% |
-| **Stage 3B: Repair Engineers** | 3 | 186,072 | 14,742 | 394,501 | **`$0.42`** | 9.1% |
-| **Stage 5: Blind Judges** | 8 | 397,733 | 92,956 | 581,932 | **`$1.34`** | 28.9% |
-| **Orquestador Principal (Director)** | 1 | 122,520 | 3,816 | 355,504 | **`$0.24`** | 5.2% |
-| **TOTAL CORRIDA (Gemini 4 Helium)** | **21** | **1,285,700** | **323,749** | **3,581,289** | **`$4.63 USD`** | **100.0%** |
+| **Stage 1B: CTA Architects** | 1 | 63,915 | 18,654 | 216,668 | **`$0.25`** | 5.2% |
+| **Stage 3: Shard Authors** | 8 | 515,460 | 193,581 | 2,032,684 | **`$2.38`** | 49.1% |
+| **Stage 3B: Repair Engineers** | 3 | 186,072 | 14,742 | 394,501 | **`$0.42`** | 8.7% |
+| **Stage 5: Blind Judges** | 8 | 397,733 | 92,956 | 581,932 | **`$1.34`** | 27.6% |
+| **Orquestador Principal (Director)** | 1 | 161,517 | 18,030 | 1,179,654 | **`$0.47`** | 9.7% |
+| **TOTAL CORRIDA (Gemini 4 Helium)** | **21** | **1,324,697** | **337,963** | **4,405,439** | **`$4.85 USD`** | **100.0%** |
 
 ### 3.0. Telemetría Incremental por Etapa C2C v3.2 (`work/telemetry/*.json` & `state.json`)
 - **Snapshots de Etapa Verificados (`conversation_id` = `710adc54`):** `9 etapas`
@@ -167,12 +167,12 @@ Métricas normalizadas para comparación *apples-to-apples* frente a cursos de d
 ## 4. Auditoría Forense del Orquestador y Catálogo de Intervenciones Manuales
 
 ### 4.1. Descomposición del Tiempo y Costo del Orquestador
-- 💵 **Costo Estimado del Orquestador Principal (Gemini 4 Helium):** **`$0.24 USD`** (In: `122,520`, Out: `3,816`, Cache: `355,504`)
-- ⏱️ **Tiempo Total de Pared del Orquestador:** `10.95 min` (`657.0s`)
-- 💻 **Tiempo Activo Ejecutando Comandos CLI (`run.py`):** `0.15 min` (`9.0s`)
+- 💵 **Costo Estimado del Orquestador Principal (Gemini 4 Helium):** **`$0.47 USD`** (In: `161,517`, Out: `18,030`, Cache: `1,179,654`)
+- ⏱️ **Tiempo Total de Pared del Orquestador:** `14.08 min` (`845.0s`)
+- 💻 **Tiempo Activo Ejecutando Comandos CLI (`run.py`):** `0.62 min` (`37.0s`)
 - 🛠️ **Tiempo Gastado en Intervenciones Manuales (Supervisor Repair):** **`0.0 min`** (`0.0s`)
-- ⏳ **Tiempo Ocioso en Barreras de Sincronización (Esperando Subagentes):** `10.03 min` (`602.0s`)
-- 🧠 **Tiempo de Inferencia y Razonamiento del Modelo:** `0.73 min` (`44.0s`)
+- ⏳ **Tiempo Ocioso en Barreras de Sincronización (Esperando Subagentes):** `10.1 min` (`606.0s`)
+- 🧠 **Tiempo de Inferencia y Razonamiento del Modelo:** `1.5 min` (`90.0s`)
 
 ### 4.2. Catálogo Cronológico de Reparaciones Manuales del Orquestador
 Operaciones directas de edición de código ejecutadas por el orquestador: **`0`**
@@ -197,9 +197,9 @@ Operaciones directas de edición de código ejecutadas por el orquestador: **`0`
 
 ## 6. Telemetría de Razonamiento Cognitivo (Thinking Traces)
 
-- **Total de Turnos con Razonamiento:** `31 turnos`
-- **Volumen Total de Razonamiento:** `80,600 caracteres`
-- **Razonamiento del Orquestador:** `3 turnos` (764 chars)
+- **Total de Turnos con Razonamiento:** `34 turnos`
+- **Volumen Total de Razonamiento:** `81,513 caracteres`
+- **Razonamiento del Orquestador:** `6 turnos` (1,677 chars)
 - **Razonamiento de Subagentes:** `28 turnos` (79,836 chars)
 
 | Agente / Subagente | Turnos de Thinking | Caracteres de Thinking | Trazas de Error Capturadas |

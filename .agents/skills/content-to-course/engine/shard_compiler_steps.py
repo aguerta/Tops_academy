@@ -263,6 +263,29 @@ def generate_params(rng):
  elif not isinstance(r,dict):return r
  {fmt_def}
  ids,st={declared_ids_repr},{strict_repr}
+ _vopts=r.get("options")
+ if isinstance(_vopts,list) and any(isinstance(o,dict) and isinstance(o.get("graph"),dict) for o in _vopts):
+  _nopts,_nds,_cc=[], [], ""
+  for o in _vopts:
+   if not isinstance(o,dict):continue
+   is_c=bool(o.get("is_correct") if "is_correct" in o else o.get("correct",False))
+   raw_v=str(o.get("value") if o.get("value") is not None else (o.get("content") or "")).strip()
+   w=f(raw_v) if {bool(fmt and "@X@" in fmt)} else raw_v
+   item={{"value":w,"content":w,"is_correct":is_c}}
+   if isinstance(o.get("graph"),dict):item["graph"]=o["graph"]
+   if is_c:
+    if not _cc:_cc=w
+   else:
+    did=o.get("distractor_id") or o.get("id")
+    if did:did=str(did).strip().replace("_","-")
+    if did and ids and did not in ids and st:raise ValueError(f"Distractor ID '{{did}}' no esta declarado en cta.json ({cid}).")
+    rat=str(o.get("error_rationale") or o.get("rationale") or "")
+    if did:item["distractor_id"]=did
+    item["error_rationale"]=rat
+    _nds.append(item)
+   _nopts.append(item)
+  r["correct"],r["distractors"],r["options"]=_cc,_nds,_nopts
+  return r
  ds=[]
  for d in (r.get("distractors") or r.get("ds") or []):
   if isinstance(d,(tuple,list)) and len(d)>=3:
@@ -279,10 +302,14 @@ def generate_params(rng):
    raw_w=str(d.get("value") if d.get("value") is not None else (d.get("content") or d.get("ans",""))).strip()
    w=f(raw_w) if {bool(fmt and "@X@" in fmt)} else raw_w
    rat=str(d.get("error_rationale") or d.get("rationale") or "")
-   ds.append({{"value":w,"content":w,"distractor_id":did,"error_rationale":rat,"is_correct":False}})
+   _di={{"value":w,"content":w,"distractor_id":did,"error_rationale":rat,"is_correct":False}}
+   if isinstance(d.get("graph"),dict):_di["graph"]=d["graph"]
+   ds.append(_di)
   elif st:raise ValueError(f"[TPL-MC7-STRICT] 3-tupla requerida: {{d!r}}")
  c={f_c}
- r["correct"],r["distractors"],r["options"]=c,ds,[{{"value":c,"content":c,"is_correct":True}}]+ds
+ _ci={{"value":c,"content":c,"is_correct":True}}
+ if isinstance(r.get("correct_graph"),dict):_ci["graph"]=r["correct_graph"]
+ r["correct"],r["distractors"],r["options"]=c,ds,[_ci]+ds
  return r
 generate=generate_params
 """
@@ -297,9 +324,33 @@ def generate_params(rng):
  elif not isinstance(r,dict):return r
  rats,st,f={rats_map_repr},{strict_repr},{fmt_helper}
  ids={ids_code}
+ _vopts=r.get("options")
+ if isinstance(_vopts,list) and any(isinstance(o,dict) and isinstance(o.get("graph"),dict) for o in _vopts):
+  _nopts,_nds,_cc=[], [], ""
+  for o in _vopts:
+   if not isinstance(o,dict):continue
+   is_c=bool(o.get("is_correct") if "is_correct" in o else o.get("correct",False))
+   raw_v=str(o.get("value") if o.get("value") is not None else (o.get("content") or "")).strip()
+   w=f(raw_v)
+   item={{"value":w,"content":w,"is_correct":is_c}}
+   if isinstance(o.get("graph"),dict):item["graph"]=o["graph"]
+   if is_c:
+    if not _cc:_cc=w
+   else:
+    did=o.get("distractor_id") or o.get("id")
+    if did:did=str(did).strip().replace("_","-")
+    if did and ids and did not in ids and st:raise ValueError(f"Distractor ID '{{did}}' no esta declarado en cta.json ({cid}).")
+    rat=str(o.get("error_rationale") or o.get("rationale") or (rats.get(did) if did else "") or "")
+    if did:item["distractor_id"]=did
+    item["error_rationale"]=rat
+    _nds.append(item)
+   _nopts.append(item)
+  r["correct"],r["distractors"],r["options"]=_cc,_nds,_nopts
+  return r
  c=f(str(r.get("correct") if r.get("correct") is not None else r.get("ans","")).strip())
  r["correct"],ds=c,[]
  for d in (r.get("distractors") or r.get("ds") or []):
+  _dg=d.get("graph") if isinstance(d,dict) and isinstance(d.get("graph"),dict) else None
   if isinstance(d,dict):v,i,t=str(d.get("value") if d.get("value") is not None else (d.get("content") or d.get("ans",""))).strip(),d.get("distractor_id") or d.get("id"),d.get("error_rationale") or d.get("rationale")
   elif isinstance(d,(tuple,list)) and len(d)>=2:
    d0=str(d[0]).strip().replace("_","-")
@@ -309,8 +360,12 @@ def generate_params(rng):
   elif st:raise ValueError(f"Distractor escalar no permitido: {{d!r}}")
   else:i,t,v=None,"",str(d[0] if isinstance(d,(tuple,list)) and d else d).strip()
   if i and ids and i not in ids and st:raise ValueError(f"Distractor ID '{{i}}' no esta declarado en cta.json ({cid}).")
-  w=f(v);ds.append({{"value":w,"content":w,"distractor_id":i,"error_rationale":t or "","is_correct":False}})
- r["distractors"],r["options"]=ds,[{{"value":c,"content":c,"is_correct":True}}]+ds
+  w=f(v);_di={{"value":w,"content":w,"distractor_id":i,"error_rationale":t or "","is_correct":False}}
+  if _dg is not None:_di["graph"]=_dg
+  ds.append(_di)
+ _ci={{"value":c,"content":c,"is_correct":True}}
+ if isinstance(r.get("correct_graph"),dict):_ci["graph"]=r["correct_graph"]
+ r["distractors"],r["options"]=ds,[_ci]+ds
  return r
 generate=generate_params
 """

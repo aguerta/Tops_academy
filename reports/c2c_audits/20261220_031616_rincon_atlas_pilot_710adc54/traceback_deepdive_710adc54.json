@@ -1,10 +1,10 @@
 {
   "conversation_id": "710adc54-47fa-4736-be53-d6f4375246fb",
   "global_timings": {
-    "wall_clock_seconds": 657.0,
-    "wall_clock_minutes": 10.95,
-    "total_turns": 116,
-    "total_errors": 9,
+    "wall_clock_seconds": 845.0,
+    "wall_clock_minutes": 14.08,
+    "total_turns": 128,
+    "total_errors": 10,
     "avg_inference_pct": 89.84,
     "avg_tool_pct": 10.16
   },
@@ -142,12 +142,12 @@
     ]
   },
   "thinking_traces": {
-    "total_thinking_turns": 31,
-    "total_thinking_chars": 80600,
+    "total_thinking_turns": 34,
+    "total_thinking_chars": 81513,
     "agents": {
       "Orchestrator": {
-        "thinking_turns_count": 3,
-        "total_thinking_chars": 764,
+        "thinking_turns_count": 6,
+        "total_thinking_chars": 1677,
         "traces": [
           {
             "step_index": 5,
@@ -166,6 +166,24 @@
             "created_at": "2026-12-20T08:04:37Z",
             "thinking_chars": 273,
             "thinking_snippet": "Numerous stale directories and output artifacts from prior runs clutter the workspace. Suspecting these remnants could cause state pollution or conflict with fresh generation cycles. Target these specific file patterns for comprehensive pur"
+          },
+          {
+            "step_index": 34,
+            "created_at": "2026-12-20T08:12:49Z",
+            "thinking_chars": 396,
+            "thinking_snippet": "Pipeline execution successfully completed across template, build, verify, and publish stages, releasing locks and generating the audit report. However, the published title reads \"Rincon Atlas Pilot\" while the target request specifies \"Proce"
+          },
+          {
+            "step_index": 47,
+            "created_at": "2026-12-20T08:14:01Z",
+            "thinking_chars": 216,
+            "thinking_snippet": "Initial evaluation shows 67 graphic-based questions comprising 25.4% of the dataset. Distinct segregation exists between questions featuring top-level graphical stems and those embedding complete graphical options."
+          },
+          {
+            "step_index": 52,
+            "created_at": "2026-12-20T08:15:24Z",
+            "thinking_chars": 301,
+            "thinking_snippet": "Workspace repository state indicates an existing branch tracking the remote repository, containing numerous unrelated modified and untracked files. User directive requires executing a merge operation, requiring careful handling of the worki"
           }
         ]
       },
@@ -1017,6 +1035,14 @@
     }
   },
   "error_taxonomy": {
+    "Exploratory Python One-Liner / Script Exceptions (Syntax/Key/Type/ValueError)": [
+      {
+        "agent": "Orchestrator",
+        "step_index": 40,
+        "snippet": "Command exited with code 1. | Command output: | File \"<string>\", line 4 | path = rD:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\rincon_",
+        "thinking": ""
+      }
+    ],
     "CTA Compilation & Schema Errors (CTA-SCHEMA / CTA-EV / DAG Cycle)": [
       {
         "agent": "CTA Architect (part_01)",

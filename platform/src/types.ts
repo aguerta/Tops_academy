@@ -95,6 +95,16 @@ export interface CurveSpec {
   expression?: string;
   fn?: string;
   domain?: [number, number];
+  style?: 'solid' | 'dashed' | 'dotted';
+  width?: number;
+  arrow?: 'end' | 'start' | 'mid' | 'both';
+  kind?: 'explicit' | 'vertical' | 'parametric';
+  x_const?: number | string;
+  x_expr?: string;
+  y_expr?: string;
+  t_range?: [number, number];
+  discontinuities?: number[];
+  origin?: 'primary' | 'secondary';
 }
 
 export interface PointSpec {
@@ -105,21 +115,87 @@ export interface PointSpec {
   color?: string;
 }
 
+export interface GraphPiecewiseSegment {
+  from: [number, number];
+  to: [number, number];
+  left?: 'open' | 'closed' | 'none';
+  right?: 'open' | 'closed' | 'none';
+  arrow?: 'end' | 'start' | 'mid' | 'both';
+  style?: 'solid' | 'dashed';
+}
+
+export interface PiecewisePathSpec {
+  id?: string;
+  label?: string;
+  color?: string;
+  width?: number;
+  segments: GraphPiecewiseSegment[];
+}
+
+export interface GraphAnnotationSpec {
+  x: number;
+  y: number;
+  text: string;
+  color?: string;
+  align?: 'start' | 'middle' | 'end';
+}
+
+export interface SecondaryAxesSpec {
+  x_label: string;
+  y_label: string;
+  origin?: 'top-right';
+}
+
+export interface StateGraphNodeSpec {
+  id: string;
+  x: number;
+  y: number;
+  label?: string;
+  absorbing?: boolean;
+  highlight?: boolean;
+  color?: string;
+}
+
+export interface StateGraphEdgeSpec {
+  from: string;
+  to: string;
+  label?: string;
+  curve?: number;
+  self_loop?: 'top' | 'bottom' | 'left' | 'right' | boolean;
+  style?: 'solid' | 'dashed';
+  color?: string;
+}
+
 export interface GraphSpec {
   type?: string;
-  x_range: [number, number];
-  y_range: [number, number];
+  title?: string;
+  x_range?: [number, number];
+  y_range?: [number, number];
   step?: number;
+  x_label?: string;
+  y_label?: string;
   width?: number;
   height?: number;
   curves?: CurveSpec[];
   points?: PointSpec[];
+  segments?: CanvasSegment[];
+  polygons?: CanvasPolygon[];
+  shaded_regions?: CanvasShadedRegion[];
+  piecewise_paths?: PiecewisePathSpec[];
+  annotations?: GraphAnnotationSpec[];
+  secondary_axes?: SecondaryAxesSpec;
+  nodes?: StateGraphNodeSpec[];
+  edges?: StateGraphEdgeSpec[];
+  panels?: GraphSpec[];
+  panel_layout?: 'vertical' | 'horizontal';
+  align_x?: number[];
 }
 
 export interface QuestionOption {
   id: string;
   option_id?: string;
   content: string;
+  graph?: GraphSpec;
   is_correct?: boolean;
   distractor_id?: string;
   error_rationale?: string | null;
@@ -283,7 +359,14 @@ export interface CanvasCurve {
   expression?: string;
   fn?: string;
   domain?: [number, number];
-  style?: 'solid' | 'dashed';
+  style?: 'solid' | 'dashed' | 'dotted';
+  arrow?: 'end' | 'start' | 'mid' | 'both';
+  kind?: 'explicit' | 'vertical' | 'parametric';
+  x_const?: number | string;
+  x_expr?: string;
+  y_expr?: string;
+  t_range?: [number, number];
+  discontinuities?: number[];
 }
 
 export interface CanvasPoint {
@@ -316,6 +399,8 @@ export interface CanvasSegment {
   to: [number | string, number | string];
   color?: string;
   style?: 'solid' | 'dashed';
+  arrow?: 'end' | 'start' | 'mid' | 'both';
+  width?: number;
   label?: string;
 }
 
@@ -405,8 +490,77 @@ export interface TreeInvariantsSpec {
   info_set_error_rationale?: string;
 }
 
+export type BuilderTool = 'curve' | 'polyline' | 'point' | 'arrow_2d' | 'arrow_1d' | 'polygon';
+
+export interface BuilderCompassSlot {
+  id: string;
+  x: number;
+  y: number;
+  label?: string;
+  mode: '1d' | '2d';
+}
+
+export interface BuilderCurveItem {
+  id: string;
+  expr: string;
+  style: 'solid' | 'dashed';
+  color: string;
+}
+
+export interface BuilderPolylineItem {
+  id: string;
+  vertices: Array<{ x: number; y: number; style?: 'closed' | 'open' }>;
+  color: string;
+  style: 'solid' | 'dashed';
+  arrow?: 'end' | 'none';
+}
+
+export interface BuilderPointItem {
+  id: string;
+  x: number;
+  y: number;
+  style: 'closed' | 'open';
+  label?: string;
+  color: string;
+}
+
+export interface BuilderPolygonItem {
+  id: string;
+  vertices: Array<{ x: number; y: number }>;
+  color: string;
+}
+
+export interface BuilderInvariant {
+  id?: string;
+  kind:
+    | 'curve_matches'
+    | 'vertical_curve_at'
+    | 'polyline_has_vertices'
+    | 'random_walk_valid'
+    | 'point_placed_at'
+    | 'point_count_exact'
+    | 'region_arrows_match'
+    | 'polygon_contains_vertices';
+  expr?: string;
+  domain?: [number, number];
+  target_x?: number;
+  target_y?: number;
+  vertices?: Array<[number, number]>;
+  expected_arrows?: Record<string, string>;
+  expected_style?: 'solid' | 'dashed' | 'open' | 'closed';
+  count?: number;
+  start?: [number, number];
+  steps?: number;
+  min_y?: number;
+  max_y?: number;
+  end_y?: number;
+  tolerance?: number;
+  distractor_id?: string;
+  error_rationale?: string;
+}
+
 export interface InvariantCanvasSpec {
-  mode: 'cartesian' | 'tree';
+  mode: 'cartesian' | 'tree' | 'builder';
   x_range?: [number, number];
   y_range?: [number, number];
   step?: number;
@@ -429,6 +583,11 @@ export interface InvariantCanvasSpec {
   nodes?: TreeNodeSpec[];
   edges?: TreeEdgeSpec[];
   tree_invariants?: TreeInvariantsSpec;
+  // Blank-Canvas Builder (Maquinar desde 0)
+  allowed_tools?: BuilderTool[];
+  compass_slots?: BuilderCompassSlot[];
+  builder_invariants?: BuilderInvariant[];
+  builder_placeholder?: string;
 }
 
 export interface MatchingItem {
@@ -472,6 +631,11 @@ export type StructuredUserAnswer =
       infoSets: string[][];
       inequalityStyle?: 'solid' | 'dashed';
       inequalityShade?: 'above' | 'below' | 'none';
+      builderCurves?: BuilderCurveItem[];
+      builderPolylines?: BuilderPolylineItem[];
+      builderPoints?: BuilderPointItem[];
+      builderPolygons?: BuilderPolygonItem[];
+      regionArrows?: Record<string, string>;
     }
   | { kind: 'concept_matching'; pairs: Record<string, string> };
 

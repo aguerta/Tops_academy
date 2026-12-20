@@ -1521,6 +1521,63 @@ def _assign_slot_metadata(
     return out
 
 
+_PDF_FIG_CAPTION_RE = re.compile(
+    r"^\s*(?:Figura|Figure|Fig\.|Gr[áa]fic[oa]|Diagrama|Esquema)\s+\d",
+    re.IGNORECASE | re.MULTILINE,
+)
+_VISUAL_COMP_TEXT_RE = re.compile(
+    r"(?:gr[áa]fic|curva|diagrama|plano\s+de\s+fase|fase|trayectoria|caminata|grafo|transici[óo]n|barrera|pendiente|tangente|sensibilidad|isocuanta|frontera|pol[íi]gono|mapa\s+de|ciclo|absorben)",
+    re.IGNORECASE,
+)
+
+
+def _detect_pdf_figure_pages(pdf_path: str) -> Set[int]:
+    """Zero-token PDF figure detector returning 1-indexed pages containing diagrams or figures."""
+    if not pdf_path:
+        return set()
+    try:
+        p = Path(pdf_path)
+        if not p.is_file():
+            return set()
+        import fitz  # PyMuPDF
+
+        fig_pages: Set[int] = set()
+        with fitz.open(str(p)) as doc:
+            for idx, page in enumerate(doc, start=1):
+                try:
+                    text = page.get_text("text") or ""
+                    if _PDF_FIG_CAPTION_RE.search(text):
+                        fig_pages.add(idx)
+                        continue
+                    rect = page.rect
+                    page_area = max(float(rect.width * rect.height), 1.0)
+                    has_non_bg_img = False
+                    for img in page.get_images(full=True):
+                        xref = img[0]
+                        for b in page.get_image_rects(xref):
+                            area = max(float(b.width * b.height), 0.0)
+                            if 0.005 * page_area < area < 0.72 * page_area:
+                                has_non_bg_img = True
+                                break
+                        if has_non_bg_img:
+                            break
+                    if has_non_bg_img:
+                        fig_pages.add(idx)
+                        continue
+                    if len(page.get_drawings()) >= 15:
+                        fig_pages.add(idx)
+                except Exception:
+                    continue
+        return fig_pages
+    except Exception:
+        return set()
+
+
+def _has_visual_competency_text(name: str, desc: str) -> bool:
+    """Return True if competency title/description signals geometric, graphical, or topological content."""
+    return bool(_VISUAL_COMP_TEXT_RE.search(f"{name or ''} {desc or ''}"))
+
+
 def _build_author_skeleton(comp_entries: List[Dict[str, Any]], eff_tpl_per_mod: int) -> str:
     """Build a read-only Form-C contractual reference skeleton for author_XX_data.md."""
     mc7_aliases = {"mc7", "mc_7", "mc", "multiple_choice", "multiple-choice", "multiple_choice_7_options", "single_choice"}
@@ -1593,31 +1650,54 @@ def _build_author_skeleton(comp_entries: List[Dict[str, Any]], eff_tpl_per_mod: 
         adv_slot_idx = 0
         adv_pos_cycle = ("S2", "S4", "S3")
         uniq_note = "; >=10 claves unicas en 50 seeds" if is_skill else ""
+        has_visual = bool(entry.get("has_visual_signal"))
+        vis_a_tagged = False
+        vis_b_tagged = False
         for slot_pos, (qt, (arch, diff, bloom_lbl)) in enumerate(zip(slot_qtypes, slot_meta), start=1):
             g_idx += 1
             tpl_id = f"T-{clean_cid}-{slot_pos:02d}"
             if qt == "FIB":
-                fn_lines.append(f"def gen_{g_idx}(rng): raise NotImplementedError('TODO')  # for _ in range(40): ... if _ok_ds(ans, ds, tol=0.005) and _no_fib_leak(ans, vars_d): break{uniq_note}")
+                vis_note = ""
+                if has_visual and not vis_a_tagged:
+                    vis_a_tagged = True
+                    vis_note = "  # [Nivel A] retorna 'graph': {...} cartesiano o {'type':'state_graph',...}"
+                fn_lines.append(f"def gen_{g_idx}(rng): raise NotImplementedError('TODO')  # for _ in range(40): ... if _ok_ds(ans, ds, tol=0.005) and _no_fib_leak(ans, vars_d): break{uniq_note}{vis_note}")
                 ver_hint = "# return c2c_ver.numeric(c, exact_val, tol=0.005)"
                 fn_lines.append(f"def ver_{g_idx}(c, v): raise NotImplementedError('TODO')  {ver_hint}")
             elif qt == "MC7":
-                fn_lines.append(f"def gen_{g_idx}(rng): raise NotImplementedError('TODO')  # for _ in range(40): ... if _ok_ds(ans, ds): break  # (did, val, rationale_con_@var@){uniq_note}")
+                vis_note = ""
+                if has_visual and not vis_b_tagged:
+                    vis_b_tagged = True
+                    vis_note = "  # [Nivel B] 5-6 opciones con 'graph' por opcion"
+                fn_lines.append(f"def gen_{g_idx}(rng): raise NotImplementedError('TODO')  # for _ in range(40): ... if _ok_ds(ans, ds): break  # (did, val, rationale_con_@var@){uniq_note}{vis_note}")
                 ver_hint = "# return c2c_ver.numeric(c, v['ans'], tol=1e-4)"
                 fn_lines.append(f"def ver_{g_idx}(c, v): raise NotImplementedError('TODO')  {ver_hint}")
             elif qt == "open_symbolic":
-                fn_lines.append(f"def gen_{g_idx}(rng): raise NotImplementedError('TODO')  # for _ in range(40): ... if _ok_ds(ans, ds): break{uniq_note}")
+                vis_note = ""
+                if has_visual and not vis_a_tagged:
+                    vis_a_tagged = True
+                    vis_note = "  # [Nivel A] retorna 'graph': {...} cartesiano o {'type':'state_graph',...}"
+                fn_lines.append(f"def gen_{g_idx}(rng): raise NotImplementedError('TODO')  # for _ in range(40): ... if _ok_ds(ans, ds): break{uniq_note}{vis_note}")
                 ver_hint = "# return c2c_ver.equiv(c, expected_expr, variables=['x'])"
                 fn_lines.append(f"def ver_{g_idx}(c, v): raise NotImplementedError('TODO')  {ver_hint}")
             elif qt == "MS":
                 exp_cnt = ms_corr_cycle[ms_slot_idx % len(ms_corr_cycle)]
                 ms_slot_idx += 1
-                fn_lines.append(f"def gen_{g_idx}(rng): raise NotImplementedError('TODO')  # Balance MS: len(true)~=len(false) (0.85x-1.15x); cada distractor con @var@ en rationale")
-                ver_hint = f"# return c2c_ver.m20_guard(r, RATS, 'MS', expected_correct_count={exp_cnt})  # 7 opciones, 2..5 correctas"
+                vis_note = ""
+                if has_visual and not vis_b_tagged:
+                    vis_b_tagged = True
+                    vis_note = "  # [Nivel B] 5-6 opciones con 'graph' por opcion"
+                fn_lines.append(f"def gen_{g_idx}(rng): raise NotImplementedError('TODO')  # Balance MS: len(true)~=len(false) (0.85x-1.15x); cada distractor con @var@ en rationale{vis_note}")
+                ver_hint = f"# return c2c_ver.m20_guard(r, RATS, 'MS', expected_correct_count={exp_cnt})  # 7 opciones texto (o 5-6 opciones visuales con 'graph'), 2..5 correctas"
                 fn_lines.append(f"def ver_{g_idx}(r): raise NotImplementedError('TODO')  {ver_hint}")
             elif qt == "adversarial_break":
                 adv_pos = adv_pos_cycle[adv_slot_idx % len(adv_pos_cycle)]
                 adv_slot_idx += 1
-                fn_lines.append(f"def gen_{g_idx}(rng): raise NotImplementedError('TODO')")
+                vis_note = ""
+                if has_visual and not vis_a_tagged:
+                    vis_a_tagged = True
+                    vis_note = "  # [Nivel A] retorna 'graph': {...} cartesiano o {'type':'state_graph',...}"
+                fn_lines.append(f"def gen_{g_idx}(rng): raise NotImplementedError('TODO'){vis_note}")
                 ver_hint = f"# return c2c_ver.m20_guard(r, RATS, 'adversarial_break')  # si find_fallacy, variar falacia (ej. {adv_pos})"
                 fn_lines.append(f"def ver_{g_idx}(r): raise NotImplementedError('TODO')  {ver_hint}")
             else:
@@ -1807,6 +1887,7 @@ def dispatch_authors(
                 logger.warning("Could not persist min_archetypes to %s: %s", shard_manifest_path, e)
 
     manifest_comps_by_id: Dict[str, Dict[str, Any]] = {}
+    pdf_fig_pages_cache: Dict[str, Set[int]] = {}
     shards_raw = shard_manifest_data.get("shards", [])
     if isinstance(shards_raw, dict):
         shard_list = []
@@ -1937,8 +2018,9 @@ def dispatch_authors(
 
             desc_latex = _clean_str(c_obj.get("description_latex") or c_obj.get("description")) or "(Definición pedagógica según fuentes del curso)"
 
-            # Evidence
+            # Evidence + zero-token visual signal detection
             ev_list = []
+            ev_visual_hit = False
             raw_ev = c_obj.get("evidence", [])
             if isinstance(raw_ev, dict):
                 raw_ev = [raw_ev]
@@ -1954,7 +2036,27 @@ def dispatch_authors(
                             source_doc_set.add(resolved_doc)
                         ev_desc = f"`{resolved_doc or doc}` (pág. {page}" + (f", sección: '{sec}'" if sec else "") + ")"
                         ev_list.append(ev_desc)
+                        if not ev_visual_hit and resolved_doc:
+                            if resolved_doc not in pdf_fig_pages_cache:
+                                pdf_fig_pages_cache[resolved_doc] = _detect_pdf_figure_pages(resolved_doc)
+                            fig_pages = pdf_fig_pages_cache[resolved_doc]
+                            try:
+                                p_num = int(page)
+                            except (TypeError, ValueError):
+                                p_num = None
+                            if p_num is not None and (
+                                p_num in fig_pages or (p_num - 1) in fig_pages or (p_num + 1) in fig_pages
+                            ):
+                                ev_visual_hit = True
             ev_str = "; ".join(ev_list) if ev_list else "Consultar material fuente en `content/`"
+            has_visual_signal = bool(ev_visual_hit or _has_visual_competency_text(c_name, desc_latex))
+            visual_signal_line = (
+                "- **Contenido Visual Detectado (Nivel A / Nivel B):** La fuente/competencia contiene figuras o relaciones geométricas/topológicas. "
+                "Incluye **al menos 1–2 plantillas con `'graph'`** en `gen(rng)`: **Nivel A** (estímulo `'graph'` cartesiano 2D o `{'type': 'state_graph', ...}`) "
+                "en `FIB`/`open_symbolic`/`MS`/`adversarial_break`, y/o **Nivel B** (selección visual de **5–6 opciones** con `'graph'` por opción en `MS` o `MC7`).\n"
+                if has_visual_signal
+                else ""
+            )
 
             # 6 Distractors D-XX-01..06
             raw_distractors = c_obj.get("distractors", [])
@@ -2062,6 +2164,7 @@ def dispatch_authors(
                 f"- **Descripción (LaTeX):** {desc_latex}\n"
                 f"{cb_line}"
                 f"- **Evidencia Fuente:** {ev_str}\n"
+                f"{visual_signal_line}"
                 f"- **Supuestos Epistémicos (Assumptions A-XX-YY; obligatorio vincular en Arquetipo 4 con `assumption_id=\"<id>\"`):**\n"
                 f"{assumptions_block}\n"
                 f"- **6 Distractores Canónicos (D-XX-01..06):**\n"
@@ -2085,6 +2188,7 @@ def dispatch_authors(
                     if isinstance(a, dict) and _clean_str(a.get("id"))
                 ],
                 "target_bloom": target_bloom,
+                "has_visual_signal": has_visual_signal,
             })
 
         source_doc_list = sorted(source_doc_set) if source_doc_set else ["content/**"]
@@ -2128,6 +2232,14 @@ def dispatch_authors(
             prompt_lines.append(f"  - `{sdoc}`")
         _n_head = len(prompt_lines)
 
+        shard_has_visual = any(bool(e.get("has_visual_signal")) for e in skeleton_entries)
+        visual_prompt_note = (
+            [
+                "6. **Gráficos Nativos Atlas v2 (OBLIGATORIO en este shard):** Incluye al menos 1–2 plantillas con `'graph'` (Nivel A cartesiano 2D o `{'type': 'state_graph', ...}` y/o Nivel B con 5–6 opciones visuales en `MS`/`MC7`). Consulta la Sección 4 de `author_XX_data.md`."
+            ]
+            if shard_has_visual
+            else []
+        )
         prompt_lines.extend([
             "",
             "## 2. ESPECIFICACIÓN TURN-0 COMPLETA DE COMPETENCIAS Y DISTRACTORES",
@@ -2139,6 +2251,7 @@ def dispatch_authors(
             f"3. **Compilación determinista:** `{compile_cmd}`",
             f"4. **Reparación (Matriz 2D):** Con < 6 errores (1..5 errores) usa `edit_file` quirúrgico (en >= 300 líneas NO reescribas todo el archivo desde cero con `write_file`); con >= 6 errores usa `{work_rel}/shards/shard_fixes/<CID>.py`.",
             f"5. **[Corte Inmediato Post-PASS]:** Cierre al aprobar: `{target_json}` (señal terminal DONE).",
+            *visual_prompt_note,
         ])
         prompt_full = "\n".join(prompt_lines)
 
@@ -2189,6 +2302,21 @@ def dispatch_authors(
         data_filename = f"{item_file.stem}_data.md"
         data_file = items_dir / data_filename
         skeleton_block = _build_author_skeleton(skeleton_entries, eff_tpl_per_mod)
+        visual_schema_section = ""
+        if shard_has_visual:
+            try:
+                from plan_shards import SHARED_AUTHOR_INSTRUCTIONS as _ps_shared
+                _native_schema = str(_ps_shared.get("native_graph_schema") or "").strip()
+            except Exception:
+                _native_schema = ""
+            if not _native_schema:
+                _native_schema = (
+                    "SOPORTE NATIVO DE GRÁFICOS (Atlas v2 — Nivel A y Nivel B): "
+                    "(1) Plano Cartesiano 2D: `'graph': {x_range, y_range, x_label, y_label, curves?, points?, segments?, polygons?, piecewise_paths?, annotations?, panels?, align_x?}`. "
+                    "(2) Grafo Dirigido de Estados: `'graph': {type: 'state_graph', nodes: [{id,x,y,label?,absorbing?,color?}], edges: [{from,to,label?,curve?,self_loop?,style?,color?}]}`. "
+                    "Compatible con Nivel A (estímulo `'graph'`) y Nivel B (5–6 opciones con `'graph'` por opción en `MC7`/`MS`)."
+                )
+            visual_schema_section = f"\n\n## 4. ESQUEMA NATIVO DE GRÁFICOS (Atlas v2 — SOLO LECTURA)\n{_native_schema}"
         author_data_md = (
             f"# Shard `{s_id}`\n\n"
             f"## 1. METADATOS DEL SHARD\n"
@@ -2203,6 +2331,7 @@ def dispatch_authors(
             + "\n\n## 3. ESQUELETO CONTRACTUAL DE REFERENCIA (SOLO LECTURA)\n"
             + f"Copia los IDs exactos de `RATS` y `TEMPLATES` en `{out_py}`, selecciona `archetype`/`band` cubriendo los 4 arquetipos y 3 bandas, y reemplaza cada `raise NotImplementedError('TODO')` y cadena vacía antes de compilar.\n\n"
             + skeleton_block
+            + visual_schema_section
             + "\n"
         )
         data_file.write_text(author_data_md, encoding="utf-8")

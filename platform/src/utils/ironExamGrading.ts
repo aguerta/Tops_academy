@@ -15,6 +15,7 @@ import {
   validateSymbolicAnswer,
 } from '../services/symbolicValidator';
 import {
+  validateBuilderInvariants,
   validateCartesianInvariants,
   validateTreeInvariants,
 } from '../components/canvas/TopologyValidator';
@@ -357,6 +358,11 @@ export function gradeIronExamQuestion(
               infoSets: [],
               inequalityStyle: q.invariant_canvas?.inequality?.initial_style ?? 'solid',
               inequalityShade: q.invariant_canvas?.inequality?.initial_shade ?? 'above',
+              builderCurves: [],
+              builderPolylines: [],
+              builderPoints: [],
+              builderPolygons: [],
+              regionArrows: {},
             };
       if (!q.invariant_canvas) {
         return { isCorrect: false, answered: true, userSummary: 'Sin especificación canvas' };
@@ -367,19 +373,32 @@ export function gradeIronExamQuestion(
               { selectedEdgeIds: cVal.selectedEdgeIds, infoSets: cVal.infoSets },
               q.invariant_canvas
             )
-          : validateCartesianInvariants(
-              {
-                sliderValues: cVal.sliderValues,
-                pointPositions: cVal.pointPositions,
-                inequalityStyle: cVal.inequalityStyle,
-                inequalityShade: cVal.inequalityShade,
-              },
-              q.invariant_canvas
-            );
+          : q.invariant_canvas.mode === 'builder'
+            ? validateBuilderInvariants(
+                {
+                  builderCurves: cVal.builderCurves || [],
+                  builderPolylines: cVal.builderPolylines || [],
+                  builderPoints: cVal.builderPoints || [],
+                  builderPolygons: cVal.builderPolygons || [],
+                  regionArrows: cVal.regionArrows || {},
+                },
+                q.invariant_canvas
+              )
+            : validateCartesianInvariants(
+                {
+                  sliderValues: cVal.sliderValues,
+                  pointPositions: cVal.pointPositions,
+                  inequalityStyle: cVal.inequalityStyle,
+                  inequalityShade: cVal.inequalityShade,
+                },
+                q.invariant_canvas
+              );
       const summary =
         q.invariant_canvas.mode === 'tree'
           ? `Ramas: [${cVal.selectedEdgeIds.join(', ')}], InfoSets: ${cVal.infoSets.length}`
-          : `Sliders: ${JSON.stringify(cVal.sliderValues)}, Puntos: ${JSON.stringify(cVal.pointPositions)}`;
+          : q.invariant_canvas.mode === 'builder'
+            ? `Curvas: ${(cVal.builderCurves || []).length}, Trazos: ${(cVal.builderPolylines || []).length}, Puntos: ${(cVal.builderPoints || []).length}, Flechas: ${Object.keys(cVal.regionArrows || {}).length}`
+            : `Sliders: ${JSON.stringify(cVal.sliderValues)}, Puntos: ${JSON.stringify(cVal.pointPositions)}`;
       const diagRationale = !res.isCorrect ? res.diagnosticRationale : undefined;
       return {
         isCorrect: res.isCorrect,

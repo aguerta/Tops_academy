@@ -1,10 +1,24 @@
 import * as math from 'mathjs';
-import { InvariantCanvasSpec } from '../../types';
+import {
+  BuilderCurveItem,
+  BuilderPointItem,
+  BuilderPolygonItem,
+  BuilderPolylineItem,
+  InvariantCanvasSpec,
+} from '../../types';
 import {
   DiagnosticGradingResult,
   evaluateSafePredicate,
   normalizeSymbolicInput,
 } from '../../services/symbolicValidator';
+
+export interface BuilderCanvasState {
+  builderCurves: BuilderCurveItem[];
+  builderPolylines: BuilderPolylineItem[];
+  builderPoints: BuilderPointItem[];
+  builderPolygons: BuilderPolygonItem[];
+  regionArrows: Record<string, string>;
+}
 
 export interface CartesianCanvasState {
   sliderValues: Record<string, number>;
@@ -332,6 +346,217 @@ export function validateTreeInvariants(
     isCorrect: failedInvariants.length === 0,
     failedInvariants,
     matchedDistractorId: failedInvariants.length > 0 ? did : undefined,
+    diagnosticRationale: firstRationale,
+  };
+}
+
+/**
+ * Parses a student-entered vertical equation like `x = 2.56` or `x = 16/5`.
+ * Returns the numeric x-value if it is a vertical line, otherwise null.
+ */
+export function parseVerticalEquation(raw: string): number | null {
+  const m = raw.trim().match(/^x\s*=\s*(.+)$/i);
+  if (!m) return null;
+  return evaluateCartesianExpression(m[1], {});
+}
+
+/**
+ * Normalizes a student-entered explicit formula: strips optional `y =` / `c =` / `f(x) =` prefix
+ * and replaces common economic independent-variable aliases (`k`, `q`, `L`, `p`, `t`) when `x` is absent.
+ */
+export function normalizeBuilderCurveExpr(raw: string): string {
+  let s = raw.trim();
+  s = s.replace(/^[a-zA-Z][a-zA-Z0-9_]*\s*(?:\([a-zA-Z]\))?\s*=\s*/, '');
+  if (!/\bx\b/.test(s)) {
+    // Allow students to type naturally in domain variable k, L, q, t, p
+    for (const alias of ['k', 'L', 'q', 'p', 't']) {
+      const rx = new RegExp(`\\b${alias}\\b`, 'g');
+      if (rx.test(s)) {
+        s = s.replace(rx, 'x');
+        break;
+      }
+    }
+  }
+  return s;
+}
+
+function verticesMatchSequence(
+  studentVerts: Array<{ x: number; y: number }>,
+  expectedVerts: Array<[number, number]>,
+  tol: number
+): boolean {
+  if (studentVerts.length !== expectedVerts.length) return false;
+  const fwd = expectedVerts.every(
+    ([ex, ey], i) => Math.abs(studentVerts[i].x - ex) <= tol && Math.abs(studentVerts[i].y - ey) <= tol
+  );
+  if (fwd) return true;
+  const rev = expectedVerts.every(([ex, ey], i) => {
+    const sv = studentVerts[studentVerts.length - 1 - i];
+    return Math.abs(sv.x - ex) <= tol && Math.abs(sv.y - ey) <= tol;
+  });
+  return rev;
+}
+
+/**
+ * Validates Blank-Canvas Graph Builder (`mode: 'builder'`) constructions from scratch.
+ * Supports algebraic curve equivalence, vertical lines, kinked polylines, topological random walks,
+ * critical points, anti-spam point counts, 1D/2D region phase arrows, and polygons.
+ */
+export function validateBuilderInvariants(
+  state: BuilderCanvasState,
+  spec: InvariantCanvasSpec
+): CanvasValidationResult {
+  const invariants = spec.builder_invariants || [];
+  if (invariants.length === 0) {
+    return { isCorrect: true, failedInvariants: [] };
+  }
+
+  const [xMin, xMax] = spec.x_range || [0, 10];
+  const failedInvariants: string[] = [];
+  let firstRationale: string | undefined;
+  let firstDid: string | undefined;
+
+  const curves = state.builderCurves || [];
+  const polylines = state.builderPolylines || [];
+  const points = state.builderPoints || [];
+  const polygons = state.builderPolygons || [];
+  const arrows = state.regionArrows || {};
+
+  for (let idx = 0; idx < invariants.length; idx++) {
+    const inv = invariants[idx];
+    const invId = inv.id || `BINV${idx + 1}`;
+    const tol = typeof inv.tolerance === 'number' ? inv.tolerance : 0.15;
+    let passed = false;
+
+    switch (inv.kind) {
+      case 'curve_matches': {
+        if (inv.expr) {
+          const [d0, d1] = inv.domain || [xMin, xMax];
+          const samples = 24;
+          passed = curves.some((cv) => {
+            if (parseVerticalEquation(cv.expr) !== null) return false;
+            if (inv.expected_style && (inv.expected_style === 'solid' || inv.expected_style === 'dashed')) {
+              if (cv.style !== inv.expected_style) return false;
+            }
+            const cleanExpr = normalizeBuilderCurveExpr(cv.expr);
+            let validChecks = 0;
+            for (let i = 1; i < samples; i++) {
+              const x = d0 + (i / samples) * (d1 - d0);
+              const yRef = evaluateCartesianExpression(inv.expr!, { x });
+              const yStu = evaluateCartesianExpression(cleanExpr, { x });
+              if (yRef === null) continue;
+              if (yStu === null || Math.abs(yStu - yRef) > tol) return false;
+              validChecks++;
+            }
+            return validChecks >= 10;
+          });
+        }
+        break;
+      }
+
+      case 'vertical_curve_at': {
+        if (typeof inv.target_x === 'number') {
+          passed = curves.some((cv) => {
+            if (inv.expected_style && (inv.expected_style === 'solid' || inv.expected_style === 'dashed')) {
+              if (cv.style !== inv.expected_style) return false;
+            }
+            const xv = parseVerticalEquation(cv.expr);
+            return xv !== null && Math.abs(xv - inv.target_x!) <= tol;
+          });
+        }
+        break;
+      }
+
+      case 'polyline_has_vertices': {
+        if (inv.vertices && inv.vertices.length >= 2) {
+          passed = polylines.some((pl) => verticesMatchSequence(pl.vertices || [], inv.vertices!, tol));
+        }
+        break;
+      }
+
+      case 'random_walk_valid': {
+        const start = inv.start || [0, 0];
+        const steps = inv.steps ?? 5;
+        const minY = inv.min_y ?? 0;
+        const maxY = inv.max_y ?? 6;
+        passed = polylines.some((pl) => {
+          const vs = pl.vertices || [];
+          if (vs.length !== steps + 1) return false;
+          if (Math.abs(vs[0].x - start[0]) > tol || Math.abs(vs[0].y - start[1]) > tol) return false;
+          for (let i = 1; i < vs.length; i++) {
+            const dx = vs[i].x - vs[i - 1].x;
+            const dy = Math.abs(vs[i].y - vs[i - 1].y);
+            if (Math.abs(dx - 1) > tol || Math.abs(dy - 1) > tol) return false;
+            // Must not hit absorbing barriers strictly before final step
+            if (i < vs.length - 1 && (vs[i].y <= minY + tol || vs[i].y >= maxY - tol)) return false;
+          }
+          if (typeof inv.end_y === 'number' && Math.abs(vs[vs.length - 1].y - inv.end_y) > tol) {
+            return false;
+          }
+          return true;
+        });
+        break;
+      }
+
+      case 'point_placed_at': {
+        if (typeof inv.target_x === 'number' && typeof inv.target_y === 'number') {
+          passed = points.some((pt) => {
+            const styleOk =
+              !inv.expected_style ||
+              (inv.expected_style !== 'open' && inv.expected_style !== 'closed') ||
+              pt.style === inv.expected_style;
+            return (
+              styleOk &&
+              Math.abs(pt.x - inv.target_x!) <= tol &&
+              Math.abs(pt.y - inv.target_y!) <= tol
+            );
+          });
+        }
+        break;
+      }
+
+      case 'point_count_exact': {
+        if (typeof inv.count === 'number') {
+          passed = points.length === inv.count;
+        }
+        break;
+      }
+
+      case 'region_arrows_match': {
+        if (inv.expected_arrows) {
+          const entries = Object.entries(inv.expected_arrows);
+          passed = entries.length > 0 && entries.every(([slotId, dir]) => arrows[slotId] === dir);
+        }
+        break;
+      }
+
+      case 'polygon_contains_vertices': {
+        if (inv.vertices && inv.vertices.length >= 3) {
+          passed = polygons.some((pg) => {
+            const vs = pg.vertices || [];
+            if (vs.length !== inv.vertices!.length) return false;
+            return inv.vertices!.every(([ex, ey]) =>
+              vs.some((v) => Math.abs(v.x - ex) <= tol && Math.abs(v.y - ey) <= tol)
+            );
+          });
+        }
+        break;
+      }
+    }
+
+    if (!passed) {
+      failedInvariants.push(invId);
+      if (!firstRationale && inv.error_rationale) {
+        firstRationale = inv.error_rationale;
+        firstDid = inv.distractor_id;
+      }
+    }
+  }
+
+  return {
+    isCorrect: failedInvariants.length === 0,
+    failedInvariants,
+    matchedDistractorId: firstDid,
     diagnosticRationale: firstRationale,
   };
 }

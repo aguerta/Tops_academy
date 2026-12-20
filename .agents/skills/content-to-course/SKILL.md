@@ -72,6 +72,10 @@ inputs:
     type: boolean
     description: Whether to append questions into an existing course bank instead of replacing it
     default: false
+  overwrite:
+    type: boolean
+    description: Whether to explicitly replace an existing course_id (clears stale work_dir artifacts on bootstrap; requires prior user confirmation)
+    default: false
 outputs:
   course_file:
     type: string
@@ -110,6 +114,11 @@ A universal, subject-agnostic educational engineering pipeline that converts raw
 >   & ".venv\Scripts\python.exe" .agents/skills/content-to-course/run.py --stage bootstrap --course-id <id> --sources <ruta_o_directorio_fuente> --cta-mode <direct|mapreduce> --granularity <standard|fine|coarse> --director-id <CONVERSATION_ID>
 >   ```
 >   *(Si el usuario no especifica modo o granularidad, usa `--cta-mode mapreduce --granularity standard` (default). Si el usuario pide explícitamente `cta_direct`/`direct`, pasa `--cta-mode direct`: la instrucción del usuario SIEMPRE prevalece y NUNCA se promueve a mapreduce por número de páginas o archivos. Si es extensión incremental de un curso existente, añade `--append --base-course courses/<id>.json`).*
+> - **Guardia anti-colisión de `course_id` (OBLIGATORIO):** Si `--stage bootstrap` falla con `COURSE_ID_ALREADY_EXISTS` (porque ya existe `courses/<id>.json` o `courses/<id>/work/`), **DETENTE inmediatamente**. Prohibido pasar `--overwrite`, renombrar el curso en silencio o borrar artefactos por tu cuenta. Informa al usuario que ese `course_id` ya está tomado (mostrando las rutas encontradas) y pregúntale qué desea hacer:
+>   1. **Reemplazarlo / empezar de cero** (re-ejecutar `bootstrap` con `--overwrite`, lo cual limpia `work/` antes de arrancar).
+>   2. **Usar otro `course_id`** (p. ej. `<id>_v2`).
+>   3. **Extenderlo incrementalmente** (`--append --base-course courses/<id>.json`).
+>   4. **Cancelar**.
 > - **Turno 2 (Fast-Path Cero-Define — cuando `c2c_cta_architect`, `c2c_cta_harmonizer`, `c2c_shard_author`, `c2c_judge` y `c2c_repair` YA aparecen en tu bloque `<subagents>`)**:
 >   - 🚫 **PROHIBIDO leer `type_spec_files` ni llamar a `define_subagent`** cuando los 5 subagentes C2C ya están pre-cargados en `<subagents>` por el plugin `c2c-agents`.
 >   - Llama **DIRECTAMENTE** a `run_workflow` en el Turno 2 (`< 2s`):

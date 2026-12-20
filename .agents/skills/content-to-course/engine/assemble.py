@@ -1300,8 +1300,9 @@ def assemble_question(
         "misconception_warning": common_misconception_warning,
     }
 
-    if template.get("graph"):
-        assembled["graph"] = template["graph"]
+    raw_graph = gen_result.get("graph") if isinstance(gen_result.get("graph"), dict) else template.get("graph")
+    if isinstance(raw_graph, dict) and raw_graph:
+        assembled["graph"] = raw_graph
 
     archetype = template.get("archetype")
     if isinstance(archetype, str) and archetype.strip():
@@ -1336,52 +1337,99 @@ def assemble_question(
 
     # Assemble interaction-specific fields
     if interaction_type == "multiple_choice_7_options":
-        correct_raw = str(gen_result.get("correct", "")).strip()
-        correct_val = sanitize_katex_syntax(format_template_string(correct_raw, variables))
-        if not correct_val.strip():
-            raise ValueError(f"MC7 correct option cannot be empty for {competency_id} #{question_index}")
-        raw_distractors = gen_result.get("distractors", [])
-        
-        # Ensure we have 6 distractors
-        if len(raw_distractors) < 6:
-            raise ValueError(f"MC7 requires 6 distractors, found {len(raw_distractors)}")
-        
-        selected_distractors = raw_distractors[:6]
-        seen_option_contents = {correct_val.strip()}
-        items_to_shuffle: List[Dict[str, Any]] = [
-            {
+        raw_visual_opts = gen_result.get("options")
+        has_direct_visual_opts = (
+            isinstance(raw_visual_opts, list)
+            and 5 <= len(raw_visual_opts) <= 7
+            and any(isinstance(o, dict) and isinstance(o.get("graph"), dict) for o in raw_visual_opts)
+        )
+        items_to_shuffle: List[Dict[str, Any]] = []
+
+        if has_direct_visual_opts:
+            correct_count = 0
+            for o in raw_visual_opts:
+                is_corr = bool(o.get("is_correct") if "is_correct" in o else o.get("correct", False))
+                raw_txt = o.get("content") if o.get("content") is not None else o.get("value", "")
+                val_txt = sanitize_katex_syntax(format_template_string(str(raw_txt).strip(), variables))
+                if not val_txt.strip() and not isinstance(o.get("graph"), dict):
+                    raise ValueError(f"MC7 visual option cannot be empty for {competency_id} #{question_index}")
+                d_id = o.get("distractor_id") if not is_corr else None
+                rationale = None
+                if not is_corr:
+                    default_fb = "Distractor gráfico derivado de error conceptual o de representación."
+                    rationale = _resolve_distractor_rationale(
+                        o, d_id, cta_distractors_map, default_fb, variables=variables
+                    )
+                    if isinstance(rationale, str):
+                        rationale, _ = normalize_prose_outside_math(rationale)
+                        if validate_katex_syntax(rationale, "distractor_rationale", allow_template_vars=False):
+                            rationale = sanitize_katex_syntax(default_fb)
+                else:
+                    correct_count += 1
+                entry = {
+                    "content": val_txt,
+                    "is_correct": is_corr,
+                    "error_rationale": rationale,
+                    "distractor_id": d_id,
+                }
+                if isinstance(o.get("graph"), dict):
+                    entry["graph"] = o["graph"]
+                items_to_shuffle.append(entry)
+            if correct_count != 1:
+                raise ValueError(f"MC7 visual options require exactly 1 correct option, found {correct_count}")
+        else:
+            correct_raw = str(gen_result.get("correct", "")).strip()
+            correct_val = sanitize_katex_syntax(format_template_string(correct_raw, variables))
+            if not correct_val.strip():
+                raise ValueError(f"MC7 correct option cannot be empty for {competency_id} #{question_index}")
+            raw_distractors = gen_result.get("distractors", [])
+            has_graph_distractors = isinstance(gen_result.get("correct_graph"), dict) or any(
+                isinstance(d, dict) and isinstance(d.get("graph"), dict) for d in raw_distractors
+            )
+            min_dists = 4 if has_graph_distractors else 6
+            if len(raw_distractors) < min_dists:
+                raise ValueError(f"MC7 requires {min_dists} distractors, found {len(raw_distractors)}")
+
+            selected_distractors = raw_distractors[:6]
+            seen_option_contents = {correct_val.strip()}
+            correct_item: Dict[str, Any] = {
                 "content": correct_val,
                 "is_correct": True,
                 "error_rationale": None,
                 "distractor_id": None,
             }
-        ]
+            if isinstance(gen_result.get("correct_graph"), dict):
+                correct_item["graph"] = gen_result["correct_graph"]
+            items_to_shuffle.append(correct_item)
 
-        for d in selected_distractors:
-            d_raw = str(d.get("value", "")).strip()
-            d_val = sanitize_katex_syntax(format_template_string(d_raw, variables))
-            if not d_val.strip():
-                raise ValueError(f"MC7 distractor content cannot be empty for {competency_id} #{question_index}")
-            if d_val.strip() in seen_option_contents:
-                raise ValueError(f"MC7 duplicate option content detected ({d_val!r}) for {competency_id} #{question_index}")
-            seen_option_contents.add(d_val.strip())
-            d_id = d.get("distractor_id")
-            default_fb = "Distractor derivado de error de procedimiento o misconception"
-            rationale = _resolve_distractor_rationale(
-                d, d_id, cta_distractors_map, default_fb, variables=variables
-            )
-            if isinstance(rationale, str):
-                rationale, _ = normalize_prose_outside_math(rationale)
-                errs = validate_katex_syntax(rationale, "distractor_rationale", allow_template_vars=False)
-                if errs:
-                    rationale = sanitize_katex_syntax(default_fb)
-            
-            items_to_shuffle.append({
-                "content": d_val,
-                "is_correct": False,
-                "error_rationale": rationale,
-                "distractor_id": d_id,
-            })
+            for d in selected_distractors:
+                d_raw = str(d.get("value", "")).strip()
+                d_val = sanitize_katex_syntax(format_template_string(d_raw, variables))
+                if not d_val.strip() and not isinstance(d.get("graph"), dict):
+                    raise ValueError(f"MC7 distractor content cannot be empty for {competency_id} #{question_index}")
+                if not has_graph_distractors and d_val.strip() in seen_option_contents:
+                    raise ValueError(f"MC7 duplicate option content detected ({d_val!r}) for {competency_id} #{question_index}")
+                seen_option_contents.add(d_val.strip())
+                d_id = d.get("distractor_id")
+                default_fb = "Distractor derivado de error de procedimiento o misconception"
+                rationale = _resolve_distractor_rationale(
+                    d, d_id, cta_distractors_map, default_fb, variables=variables
+                )
+                if isinstance(rationale, str):
+                    rationale, _ = normalize_prose_outside_math(rationale)
+                    errs = validate_katex_syntax(rationale, "distractor_rationale", allow_template_vars=False)
+                    if errs:
+                        rationale = sanitize_katex_syntax(default_fb)
+
+                d_item: Dict[str, Any] = {
+                    "content": d_val,
+                    "is_correct": False,
+                    "error_rationale": rationale,
+                    "distractor_id": d_id,
+                }
+                if isinstance(d.get("graph"), dict):
+                    d_item["graph"] = d["graph"]
+                items_to_shuffle.append(d_item)
 
         rng.shuffle(items_to_shuffle)
 
@@ -1398,6 +1446,8 @@ def assemble_question(
             }
             if item["distractor_id"]:
                 opt_entry["distractor_id"] = item["distractor_id"]
+            if isinstance(item.get("graph"), dict):
+                opt_entry["graph"] = item["graph"]
             options.append(opt_entry)
 
             if item["is_correct"]:
@@ -1645,8 +1695,13 @@ def assemble_question(
 
     elif interaction_type == "multiple_select":
         raw_options = gen_result.get("options", [])
-        if len(raw_options) != 7:
-            raise ValueError(f"MS requires exactly 7 options, found {len(raw_options)}")
+        has_visual_ms = isinstance(raw_options, list) and any(
+            isinstance(o, dict) and isinstance(o.get("graph"), dict) for o in raw_options
+        )
+        valid_ms_len = (5 <= len(raw_options) <= 7) if has_visual_ms else (len(raw_options) == 7)
+        if not valid_ms_len:
+            expected_desc = "5 to 7 visual options" if has_visual_ms else "exactly 7 options"
+            raise ValueError(f"MS requires {expected_desc}, found {len(raw_options)}")
 
         shuffled_options = list(raw_options)
         rng.shuffle(shuffled_options)
@@ -1705,6 +1760,8 @@ def assemble_question(
             }
             if d_id:
                 opt_entry["distractor_id"] = d_id
+            if isinstance(opt.get("graph"), dict) and opt.get("graph"):
+                opt_entry["graph"] = opt["graph"]
             options.append(opt_entry)
 
             if opt_entry["is_correct"]:

@@ -262,7 +262,11 @@ def _check_m20_rigor_for_instance(
     """Enforce M2.0 structural rigor on the first assembled instance of a template."""
     if interaction_type == "multiple_select":
         opts = assembled_q.get("options") or []
-        if strict and isinstance(opts, list) and len(opts) != 7:
+        has_visual_opts = isinstance(opts, list) and any(
+            isinstance(o, dict) and isinstance(o.get("graph"), dict) for o in opts
+        )
+        valid_ms_count = (5 <= len(opts) <= 7) if has_visual_opts else (len(opts) == 7)
+        if strict and isinstance(opts, list) and not valid_ms_count:
             errors.append(format_diagnostic_error(
                 "MS-MIN-OPTIONS: OPCIONES INSUFICIENTES EN MULTIPLE_SELECT",
                 competency_id,
@@ -270,9 +274,13 @@ def _check_m20_rigor_for_instance(
                 tpl_id,
                 "options",
                 f"len(options)={len(opts)}",
-                f"[-] [MS-MIN-OPTIONS] En '{tpl_id}': multiple_select en modo estricto exige exactamente 7 opciones (encontradas {len(opts)}).",
+                (
+                    f"[-] [MS-MIN-OPTIONS] En '{tpl_id}': multiple_select visual exige entre 5 y 7 opciones (encontradas {len(opts)})."
+                    if has_visual_opts
+                    else f"[-] [MS-MIN-OPTIONS] En '{tpl_id}': multiple_select en modo estricto exige exactamente 7 opciones (encontradas {len(opts)})."
+                ),
                 [
-                    "Ajustar la lista 'options' a exactamente 7 opciones diagnósticas (2 a 5 verdaderas y 2 a 5 falsas).",
+                    "Ajustar la lista 'options' a 5–6 opciones (si llevan 'graph') o exactamente 7 opciones en texto (2 a 5 verdaderas y 2 a 5 falsas).",
                     "Añadir los distractores faltantes con 'distractor_id' y 'error_rationale' dinámico.",
                 ],
             ))

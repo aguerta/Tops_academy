@@ -28,6 +28,7 @@ import {
   validateSymbolicAnswer,
 } from '../services/symbolicValidator';
 import {
+  validateBuilderInvariants,
   validateCartesianInvariants,
   validateTreeInvariants,
 } from './canvas/TopologyValidator';
@@ -556,6 +557,11 @@ export const PracticeSession: React.FC<PracticeSessionProps> = ({
               infoSets: [],
               inequalityStyle: currentQuestion.invariant_canvas.inequality?.initial_style ?? 'solid',
               inequalityShade: currentQuestion.invariant_canvas.inequality?.initial_shade ?? 'above',
+              builderCurves: [],
+              builderPolylines: [],
+              builderPoints: [],
+              builderPolygons: [],
+              regionArrows: {},
             };
       const res =
         currentQuestion.invariant_canvas.mode === 'tree'
@@ -563,15 +569,26 @@ export const PracticeSession: React.FC<PracticeSessionProps> = ({
               { selectedEdgeIds: cVal.selectedEdgeIds, infoSets: cVal.infoSets },
               currentQuestion.invariant_canvas
             )
-          : validateCartesianInvariants(
-              {
-                sliderValues: cVal.sliderValues,
-                pointPositions: cVal.pointPositions,
-                inequalityStyle: cVal.inequalityStyle,
-                inequalityShade: cVal.inequalityShade,
-              },
-              currentQuestion.invariant_canvas
-            );
+          : currentQuestion.invariant_canvas.mode === 'builder'
+            ? validateBuilderInvariants(
+                {
+                  builderCurves: cVal.builderCurves || [],
+                  builderPolylines: cVal.builderPolylines || [],
+                  builderPoints: cVal.builderPoints || [],
+                  builderPolygons: cVal.builderPolygons || [],
+                  regionArrows: cVal.regionArrows || {},
+                },
+                currentQuestion.invariant_canvas
+              )
+            : validateCartesianInvariants(
+                {
+                  sliderValues: cVal.sliderValues,
+                  pointPositions: cVal.pointPositions,
+                  inequalityStyle: cVal.inequalityStyle,
+                  inequalityShade: cVal.inequalityShade,
+                },
+                currentQuestion.invariant_canvas
+              );
       correct = res.isCorrect;
       diagRationale = res.diagnosticRationale || null;
       if (!correct && res.matchedDistractorId) {

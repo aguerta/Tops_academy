@@ -1,7 +1,7 @@
 # Auditoría Forense Ultra-Detallada del Traceback de Ejecución
 ## Pipeline Content-to-Course (C2C) — Conversación [`710adc54-47fa-4736-be53-d6f4375246fb`](conversation://710adc54-47fa-4736-be53-d6f4375246fb)
 
-**Fecha de Auditoría:** `2026-12-20 08:12:45 UTC`  
+**Fecha de Auditoría:** `2026-12-20 08:16:16 UTC`  
 **Conversación Orquestadora:** [`710adc54-47fa-4736-be53-d6f4375246fb`](conversation://710adc54-47fa-4736-be53-d6f4375246fb)  
 **Directorio de Telemetría Validado (Zero-Collision):** `D:\Augusto\personal_portfolio\Tops_academy\courses\rincon_atlas_pilot\work` (`9` snapshots C2C v3.2)  
 **Motor Forense:** C2C Traceback Deep-Dive Analyzer (Antigravity SDK)  
@@ -12,9 +12,9 @@
 
 | Métrica Forense | Valor Registrado | Observación Técnica |
 | :--- | :--- | :--- |
-| **Tiempo de Pared Total** | **`10.95 min`** (657.0 s) | Tiempo transcurrido de extremo a extremo |
-| **Total de Turnos Analizados** | **`116 turnos`** | Suma de orquestador y subagentes |
-| **Total de Errores Catalogados** | **`9 errores`** | Clasificados en 5 categorías técnicas (0% caja negra) |
+| **Tiempo de Pared Total** | **`14.08 min`** (845.0 s) | Tiempo transcurrido de extremo a extremo |
+| **Total de Turnos Analizados** | **`128 turnos`** | Suma de orquestador y subagentes |
+| **Total de Errores Catalogados** | **`10 errores`** | Clasificados en 6 categorías técnicas (0% caja negra) |
 | **Inferencia LLM Promedio** | **`89.84%`** | Porcentaje de tiempo dedicado a generación/thinking |
 | **Ejecución Local de Tools** | **`10.16%`** | Porcentaje de tiempo consumido en I/O y terminal |
 
@@ -102,12 +102,13 @@ Judge 01 (879b5f)      :     40s (97.6%) LLM |    1s Tools
 
 ---
 
-## 5. Taxonomía Consolidada de Errores (9 Registrados)
+## 5. Taxonomía Consolidada de Errores (10 Registrados)
 
 | Categoría de Error | Ocurrencias | Ejemplo de Incidencia | Razonamiento Previo (Thinking) |
 | :--- | :---: | :--- | :--- |
 | **Anti-Giveaway & Psychometric Parity Violations (R-14..R-19)** | **4** | `Author Shard 07` (Paso 10): Command exited with code 1. | Command output: | [COMPILE 2/10] Compila... | *Sin thinking capturado* |
 | **Shard Compilation & Template Validator Failure (compile_shard / check_templates)** | **2** | `Author Shard 05` (Paso 6): Command exited with code 1. | Command output: | [COMPILE 1/10] Compila... | *Sin thinking capturado* |
+| **Exploratory Python One-Liner / Script Exceptions (Syntax/Key/Type/ValueError)** | **1** | `Orchestrator` (Paso 40): Command exited with code 1. | Command output: | File "<string>", line ... | *Sin thinking capturado* |
 | **CTA Compilation & Schema Errors (CTA-SCHEMA / CTA-EV / DAG Cycle)** | **1** | `CTA Architect (part_01)` (Paso 7): Command exited with code 1. | Command output: | [CONSOLIDATED ERROR PA... | *Sin thinking capturado* |
 | **Parameter Diversity & Option Collapse (TPL-VAR / TPL-COLLAPSE)** | **1** | `Author Shard 06` (Paso 6): Command exited with code 1. | Command output: | [COMPILE 1/10] Compila... | *Sin thinking capturado* |
 | **Cross-check Verification False (TPL-CROSS)** | **1** | `Author Shard 07` (Paso 6): Command exited with code 1. | Command output: | [COMPILE 1/10] Compila... | *Sin thinking capturado* |
@@ -115,8 +116,8 @@ Judge 01 (879b5f)      :     40s (97.6%) LLM |    1s Tools
 ---
 
 ## 6. Telemetría de Razonamiento Cognitivo (Thinking Traces)
-- **Total de Turnos con Razonamiento:** `31 turnos`
-- **Volumen Total de Razonamiento:** `80,600 caracteres`
+- **Total de Turnos con Razonamiento:** `34 turnos`
+- **Volumen Total de Razonamiento:** `81,513 caracteres`
 
 | Agente | Turnos con Thinking | Volumen (Caracteres) | Muestra de Razonamiento Previo |
 | :--- | :---: | :---: | :--- |
@@ -137,7 +138,7 @@ Judge 01 (879b5f)      :     40s (97.6%) LLM |    1s Tools
 | **Judge 05** | 1 | 6,337 | `Parsed the dataset completely, but manual counting runs the risk of missing entr...` |
 | **Judge 06** | 1 | 4,226 | `Deriving items systematically from first principles, beginning with the initial ...` |
 | **Judge 07** | 1 | 5,413 | `Initial review of the dataset reveals a potential contradiction in the stem ment...` |
-| **Orchestrator** | 3 | 764 | `Targeting initial bootstrap phase for course generation using specific source ma...` |
+| **Orchestrator** | 6 | 1,677 | `Targeting initial bootstrap phase for course generation using specific source ma...` |
 | **Repair Engineer C-04 (03f982)** | 1 | 916 | `Reviewing the judge flags for template variants. The first flag indicates a para...` |
 | **Repair Engineer C-06 (027c75)** | 1 | 1,523 | `Initial assessment of `T-C06-01_judge_1` reveals a discrepancy where the judge s...` |
 | **Repair Engineer shard_05 (C-01, C-02) (a89be8)** | 1 | 2,256 | `Targeted evaluation points diverge between selection outputs and expected sets i...` |

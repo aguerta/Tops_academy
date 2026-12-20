@@ -1,6 +1,6 @@
 ---
 name: tops-system2
-description: Protocolo Off-App System-2 (Milestone 23 V3) para cursos universitarios de Régimen C/D (rigor formal, perturbaciones de supuestos y cadenas largas desde prosa). Opera con air-gap físico respecto a Top's Academy PWA ($0 API), combinando triage semestral, generación de simulacros calibrados al profesor verificados con SymPy/Z3, auditoría multimodal directa de fotos manuscritas con Incorporación Inmediata, tracking ligero en Markdown (study_state/) y autopsia post-examen en 3 buckets.
+description: Protocolo Off-App System-2 (Milestone 23 V3) para cursos universitarios de Régimen C/D (rigor formal, perturbaciones de supuestos, cadenas largas desde prosa y construcción gráfica compleja en papel). Opera con air-gap físico respecto a Top's Academy PWA ($0 API), combinando triage semestral, generación de simulacros calibrados al profesor verificados con SymPy/Z3, auditoría multimodal directa de fotos manuscritas con Incorporación Inmediata, tracking ligero en Markdown (study_state/) y autopsia post-examen en 3 buckets.
 triggers:
   - "tops-system2"
   - "triage semestral"
@@ -8,6 +8,8 @@ triggers:
   - "boss fight"
   - "auditar demostración"
   - "auditar mi hoja"
+  - "auditar gráfico"
+  - "auditar diagrama"
   - "post-mortem examen"
   - "autopsia parcial"
 inputs:
@@ -73,6 +75,7 @@ Construye una hoja de examen lista para resolver **offline en papel (laptop cerr
    - Alternar entre:
      - **Semana de *Variety of Attention* (15–20 min):** 3 enunciados en prosa pura (*Analogical Examples*) pidiendo **exclusivamente *Stage-0*** (variables, funcional objetivo, ecuación de movimiento, fronteras/transversalidad y justificación del método, sin resolver el álgebra).
      - **Semana de Cadena Completa (45–50 min):** 1–2 problemas completos desde prosa pura hasta trayectoria óptima + clasificación de equilibrio y diagrama de fase $(g,y)$, encabezados obligatoriamente con el **Encabezado de Restricción Dura** (`[MÉTODO FORZADO]`, `[PUNTAJE]`, `[TIEMPO]`, `[PENALIZACIONES]`).
+   - **Gráficos Complejos en Papel (solo si el curso/profesor lo requiere):** Cuando el ejercicio exija maquinación gráfica desde hoja en blanco con múltiples curvas, choques encadenados o derivas no lineales (p. ej. diagramas de fase Ramsey/Dornbusch con saltos, choques encadenados Empresa↔Mercado, Caja de Edgeworth completa, cobwebs/bifurcaciones o árboles extensivos complejos), pedir explícitamente su trazado a mano en el simulacro; este nivel queda reservado a `/tops-system2`, dejando en la PWA los estímulos y la selección visual.
 3. **Compuerta Anti-Alucinación (`SymPy`/`Z3`):** Si generas o perturbas cualquier problema algebraico/paramétrico nuevo (que no sea *verbatim* de un PDF), **DEBE verificarse ejecutando Python/`SymPy`/`Z3`** vía `run_command` antes de entregárselo al estudiante para garantizar existencia de solución, dominio bien definido y ausencia de degeneraciones.
 4. **Priorizar Re-Tests:** Si `tracker.md` tiene brechas en `🟡 ÁMBAR` con $\ge 48\text{–}72\text{h}$ transcurridas, incluye al menos 1 re-test frío equivalente en la hoja.
 5. **Instrucción de Cierre Offline:** Indica explícitamente al alumno cerrar la laptop/PWA, cronometrar `45–50 min` en papel, tomar **10–15 min de pausa opuesta sin pantallas** (*waking rest*), hacer **5 min de auto-chequeo con lápiz de otro color** (contrastando solucionario si existe) y recién volver con la foto para `auditar`.
@@ -88,6 +91,7 @@ Construye una hoja de examen lista para resolver **offline en papel (laptop cerr
 3. **Verificación Neuro-Simbólica Obligatoria:**
    - **Regla de Método Forzado:** Si el problema tenía un `[MÉTODO FORZADO]` y el estudiante usó otro método $\to$ marcar **`🔴 ROJO` automático** (aunque el resultado algebraico final coincida).
    - **Ejecutar Python/`SymPy`/`Z3`:** Para toda afirmación algebraica, condición de primer/segundo orden, autovalor, límite o cuantificador dudoso, ejecuta un script corto en `.venv\Scripts\python.exe` para verificar el paso y construir un **contraejemplo concreto ejecutado** (cero contraejemplos alucinados en prosa).
+   - **Auditoría Gráfica en Papel (solo si el ejercicio incluye gráfico):** Evalúa únicamente invariantes matemáticos/estructurales (nunca estética ni pulso): *(i)* ejes, variables y alineación entre paneles (o doble origen $O_A/O_B$ en Edgeworth); *(ii)* pendientes relativas, concavidad/convexidad, tangencias, quiebres y discontinuidades (puntos abiertos/cerrados); y *(iii)* compatibilidad de flechas de fase con signos de derivadas parciales, continuidad de variables de estado vs. saltos en variables de control. Verifica cruces, pendientes críticas y signos/autovalores en `SymPy` antes de marcar fallo. Aplica *First-Failure-Only* sobre el 1.er error estructural del gráfico y exige redibujar solo el sub-tramo/cuadrante fallado en la Incorporación Inmediata.
    - Ancla toda crítica conceptual a `courses/<id>.json` (`assumptions`) o a la página exacta de `content/*.pdf`.
 4. **Regla *First-Failure-Only* + Lista Muda de *Flags*:**
    - Reporta con precisión quirúrgica **únicamente el 1.er fallo crítico** + su contraejemplo verificado en `SymPy`/`Z3` (o cita a `assumptions`/PDF).

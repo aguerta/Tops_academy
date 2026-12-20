@@ -1,7 +1,7 @@
 {
   "course_id": "rincon_atlas_pilot",
   "conversation_id": "710adc54-47fa-4736-be53-d6f4375246fb",
-  "run_dir": "D:\\Augusto\\personal_portfolio\\Tops_academy\\reports\\c2c_audits\\20261220_031245_rincon_atlas_pilot_710adc54",
+  "run_dir": "reports\\c2c_audits\\20261220_031616_rincon_atlas_pilot_710adc54",
   "total_shards": 8,
   "total_repairs": 3,
   "median_wall_time_s": 109.0,
