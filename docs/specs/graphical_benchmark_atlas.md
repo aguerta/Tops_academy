@@ -304,3 +304,18 @@ Estos payloads sirven como contrato directo para ingeniería frontend y plantill
 1. **Fase 1 (Nivel A — Estímulo Rico + Anti-Intuición):** Implementar **G1 + G3 + G4 + G7** en `CoordinatePlane.tsx` (eliminando `new Function` y arreglando el bug de saltos finitos también en `InvariantCanvas.tsx` L449). Desbloquea lectura directa, sensibilidad paramétrica y todo P6.
 2. **Fase 2 (Nivel B — Selección Visual 2×2 + Multi-Panel):** Implementar **G2** (`QuestionOption.graph` en `types.ts` + `QuestionCard.tsx`), **G6** (paneles duales) y **G8** (Caja de Edgeworth). Desbloquea el 100% de las 38 Fichas Oro en modalidad A/B.
 3. **Fase 3 (Nivel C — Reactivación Controlada de `invariant_canvas` v2):** Implementar **G5** (`region_arrows` + `region_arrows_match`), **G9** (`interactive_path` + `path_invariants`) y **G10** (`accepted_edge_sets` + `chance`), más la compuerta C2C QA de `>= 2` DOF reales. Validar primero en un curso piloto (`Solow_model` o `just_ricon`) antes de habilitar en producción.
+
+---
+
+## 7. Actualización de Optimizaciones Visuales (2026-12-20)
+
+- **Reglas activas en C2C (`3d92b9e` + ajustes de `dispatch.py`/`prompt_shard_author.md`):**
+  - Validación automática de gráficos mediante `engine/graph_checks.py` (`validate_question_graphs` en `check_templates.py`).
+  - **Nivel A:** máximo 1 plantilla con `graph` por competencia; al menos 1 parámetro clave debe vivir exclusivamente en la gráfica (anti-decorativo).
+  - **Nivel B:** **5–6 opciones** visuales distintas (prohibido 7), etiquetas `value` breves y neutras (`<= 72c`), activado **solo por criterio semántico** (sin cuota automática en `MS`).
+- **Plataforma (`7c800e8`):** `CoordinatePlane.tsx` y `types.ts` extendidos con `x_min`/`x_max` y estilo `'dotted'`.
+- **Cursos en plataforma tras purga:** `bcrp_dg_cap02_datos` (768), `solow_v17_m20` (570) y `atlas_graficos_curado` (11, en revisión). Se eliminaron `estadistica_3_facts_concepts`, `gavilano_cournot_sweezy_pilot_4` y `mateco_k3_todo_o_nada`.
+- **Acciones de optimización detectadas al auditar `atlas_graficos_curado.json`:**
+  - `0` errores en `graph_checks.py`, pero `Q-C05-179` presenta delimitadores/variables LaTeX perdidas (`=0.35$, =0.65$ y capital total $`), `Q-ATL-RAMSEY` y `Q-ATL-SLUTSKY` declaran `multiple_choice_7_options` con 6 opciones, y los 11 ítems carecen de `explanation`/`solution`.
+  - Pendiente: endurecer detección de LaTeX truncado y consistencia `interaction_type` vs. `len(options)` en los validadores deterministas.
+  - Ver handoff completo para Trello (*Lo avanzado*) en [`HANDOFF_VISUAL_ATLAS_V2.md`](file:///d:/Augusto/personal_portfolio/Tops_academy/docs/future_milestones/HANDOFF_VISUAL_ATLAS_V2.md).

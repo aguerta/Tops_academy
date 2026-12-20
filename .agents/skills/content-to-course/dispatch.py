@@ -1728,7 +1728,12 @@ def _build_author_skeleton(comp_entries: List[Dict[str, Any]], eff_tpl_per_mod: 
                     vis_b_tagged = True
                     vis_note = vis_b_comment
                 fn_lines.append(f"def gen_{g_idx}(rng): raise NotImplementedError('TODO')  # Balance MS: len(true)~=len(false) (0.85x-1.15x); cada distractor con @var@ en rationale{vis_note}")
-                ver_hint = f"# return c2c_ver.m20_guard(r, RATS, 'MS', expected_correct_count={exp_cnt})  # 7 opciones, 2..5 correctas (Nivel B visual con 'graph': 5-6 opciones)"
+                ms_opt_note = (
+                    "texto: 7 opciones (2..5 correctas) | visual Nivel B con 'graph': 5-6 opciones"
+                    if vis_note
+                    else "7 opciones, 2..5 correctas"
+                )
+                ver_hint = f"# return c2c_ver.m20_guard(r, RATS, 'MS', expected_correct_count={exp_cnt})  # {ms_opt_note}"
                 fn_lines.append(f"def ver_{g_idx}(r): raise NotImplementedError('TODO')  {ver_hint}")
             elif qt == "adversarial_break":
                 adv_pos = adv_pos_cycle[adv_slot_idx % len(adv_pos_cycle)]
