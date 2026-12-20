@@ -2226,7 +2226,7 @@
       "interaction_type": "multiple_select",
       "type": "multiple_select",
       "context_application": "Evaluación conceptual y procedimental para C-05",
-      "stem": "Compare los siguientes grafos de transición con =0.35$, =0.65$ y capital total $. Seleccione las representaciones consistentes con la ruina del jugador:",
+      "stem": "Compare los siguientes grafos de transición con $p=0.35$, $q=0.65$ y capital total $N=3$. Seleccione las representaciones consistentes con la ruina del jugador:",
       "hints": [
         "Compruebe primero que los nodos $0$ y $3$ solo tengan lazos propios de probabilidad $1$.",
         "Verifique que la flecha hacia la derecha lleve peso $p=0.35$ y la flecha hacia la izquierda lleve peso $q=0.65$.",
@@ -2246,7 +2246,7 @@
         {
           "id": "opt_a",
           "option_id": "A",
-          "content": "Diagrama de estados con fronteras $ y $.",
+          "content": "Diagrama de estados con fronteras $0$ y $3$.",
           "is_correct": false,
           "error_rationale": "Agrega un empate sin ajustar $p=0.35$ y $q=0.65$ hacia $3$, haciendo que la fila sume $1+0.35>1$.",
           "distractor_id": "D-C05-04",
@@ -2420,7 +2420,7 @@
         {
           "id": "opt_d",
           "option_id": "D",
-          "content": "Estructura de transiciones con capital $.",
+          "content": "Estructura de transiciones con capital $N=3$.",
           "is_correct": false,
           "error_rationale": "Invierte los pesos $p=0.35$ y $q=0.65$ en la caminata hacia $0$ y $3$, contradiciendo $u_k=p u_{k+1}+q u_{k-1}$.",
           "distractor_id": "D-C05-02",
@@ -2974,6 +2974,13 @@
           "content": "$\\dot{k} < 0$ y $\\dot{c} = 0$ (consumo constante).",
           "is_correct": false,
           "error_rationale": "La Región II está a la derecha de la vertical ċ=0."
+        },
+        {
+          "id": "opt_g",
+          "option_id": "G",
+          "content": "$\\dot{k} = 0$ y $\\dot{c} = 0$ (estado estacionario).",
+          "is_correct": false,
+          "error_rationale": "El estado estacionario se ubica únicamente en la intersección $(k^*, c^*)$ de ambas isoclinas, no en el interior de la Región II."
         }
       ],
       "hints": [
@@ -3086,6 +3093,13 @@
           "content": "El efecto renta siempre compensa exactamente al efecto sustitución cuando el bien es normal.",
           "is_correct": false,
           "error_rationale": "Para un bien normal, tras un alza de precio ambos efectos reducen x1 (se refuerzan, no se compensan)."
+        },
+        {
+          "id": "opt_g",
+          "option_id": "G",
+          "content": "La recta compensada de Slutsky es tangente a la nueva curva de indiferencia $U_1$ en $B$.",
+          "is_correct": false,
+          "error_rationale": "La recta compensada pivota en $A$ preservando su poder adquisitivo; no define la nueva restricción final asociada a $U_1$."
         }
       ],
       "id": "Q-ATL-SLUTSKY",
