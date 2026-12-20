@@ -197,6 +197,49 @@ def _check_stem_variant_parity(template: Dict[str, Any]) -> List[Tuple[str, List
     return violations
 
 
+_FUNC_EQ_RE = re.compile(
+    r"(?:\\(?:phi|psi|Phi|Psi|dot\{[^}]+\})\s*(?:\([^)]*\))?|[A-Za-z](?:_[A-Za-z0-9{}]+)?\s*\([^)]*\)|[YVFf]\s*)\s*="
+)
+_TRIVIAL_SCALAR_RHS_RE = re.compile(
+    r"^(?:@[A-Za-z_]\w*@|-?\d+(?:\.\d+)?|[A-Za-z](?:_[A-Za-z0-9{}]+)?)$"
+)
+_NONTRIVIAL_RHS_OP_RE = re.compile(
+    r"[+\-*/^]|\\(?:frac|dfrac|tfrac|sqrt|sum|int|cdot|left|prod)\b|\([^)]+\)"
+)
+
+
+def _has_nontrivial_rhs(text: str, eq_end_pos: int) -> bool:
+    """Return True if the RHS immediately following '=' is a formula rather than a scalar binding."""
+    tail = text[eq_end_pos : eq_end_pos + 80]
+    m_delim = re.search(r"[$=]|[,;]|\.(?:\s|$)", tail)
+    rhs = tail[: m_delim.start()] if m_delim else tail
+    rhs = re.sub(r"(?:\s*(?:\\ge|\\le|\\geq|\\leq|[<>])\s*[^\s,;.$]+)+\s*$", "", rhs).strip()
+    if not rhs:
+        return False
+    if _TRIVIAL_SCALAR_RHS_RE.fullmatch(rhs):
+        return False
+    if _NONTRIVIAL_RHS_OP_RE.search(rhs):
+        return True
+    # Two or more distinct math tokens (e.g., "@s@ Q" or "kL")
+    tokens = re.findall(r"@[A-Za-z_]\w*@|\\[A-Za-z]+|\d+(?:\.\d+)?|[A-Za-z]", rhs)
+    return len(tokens) >= 2
+
+
+def _variant_has_defining_equation(sv: str) -> bool:
+    """Return True if a stem variant defines a non-trivial equation (or contains a derivative)."""
+    if r"\frac{d" in sv:
+        return True
+    for m in _FUNC_EQ_RE.finditer(sv):
+        if _has_nontrivial_rhs(sv, m.end()):
+            return True
+    for math_m in re.finditer(r"\$([^$]+)\$", sv):
+        block = math_m.group(1)
+        for eq_m in re.finditer(r"=", block):
+            if _has_nontrivial_rhs(block, eq_m.end()):
+                return True
+    return False
+
+
 def _check_stem_equation_parity(template: Dict[str, Any]) -> List[str]:
     """Detect stem_variants that omit a defining functional equation present in >= 50% of variants."""
     itype = str(template.get("interaction_type", "")).strip().lower()
@@ -205,13 +248,14 @@ def _check_stem_equation_parity(template: Dict[str, Any]) -> List[str]:
     raw_variants = template.get("stem_variants")
     if not isinstance(raw_variants, list) or len(raw_variants) < 2:
         return []
-    func_eq_re = re.compile(
-        r"(?:\\(?:phi|psi|Phi|Psi|dot\{[^}]+\})\s*(?:\([^)]*\))?|[A-Za-z](?:_[A-Za-z0-9{}]+)?\s*\([^)]*\)|[YVFf]\s*)\s*="
-    )
     valid_variants = [(idx, sv) for idx, sv in enumerate(raw_variants) if isinstance(sv, str) and sv.strip()]
     if len(valid_variants) < 2:
         return []
-    eq_indices = [idx for idx, sv in valid_variants if func_eq_re.search(sv)]
+    eq_indices = [
+        idx
+        for idx, sv in valid_variants
+        if any(_has_nontrivial_rhs(sv, m.end()) for m in _FUNC_EQ_RE.finditer(sv))
+    ]
     if not eq_indices:
         return []
     threshold = max(1, (len(valid_variants) + 1) // 2)
@@ -220,30 +264,27 @@ def _check_stem_equation_parity(template: Dict[str, Any]) -> List[str]:
     return [
         f"stem_variants[{idx}]"
         for idx, sv in valid_variants
-        if not func_eq_re.search(sv) and r"\frac{d" not in sv
+        if not _variant_has_defining_equation(sv)
     ]
 
 
 def _extract_reference_equation_excerpt(template: Dict[str, Any]) -> str:
-    """Extract a concise defining equation excerpt from the first stem_variant matching func_eq_re."""
+    """Extract a concise defining equation excerpt from the first stem_variant matching a non-trivial equation."""
     raw_variants = template.get("stem_variants")
     if not isinstance(raw_variants, list):
         return ""
-    func_eq_re = re.compile(
-        r"(?:\\(?:phi|psi|Phi|Psi|dot\{[^}]+\})\s*(?:\([^)]*\))?|[A-Za-z](?:_[A-Za-z0-9{}]+)?\s*\([^)]*\)|[YVFf]\s*)\s*="
-    )
     for sv in raw_variants:
         if not isinstance(sv, str) or not sv.strip():
             continue
-        m = func_eq_re.search(sv)
-        if not m:
-            continue
-        for math_m in re.finditer(r"\$[^$]+\$", sv):
-            if math_m.start() <= m.start() < math_m.end():
-                return math_m.group(0)[:120]
-        start = max(0, m.start() - 10)
-        end = min(len(sv), m.end() + 50)
-        return sv[start:end].strip()[:120]
+        for m in _FUNC_EQ_RE.finditer(sv):
+            if not _has_nontrivial_rhs(sv, m.end()):
+                continue
+            for math_m in re.finditer(r"\$[^$]+\$", sv):
+                if math_m.start() <= m.start() < math_m.end():
+                    return math_m.group(0)[:120]
+            start = max(0, m.start() - 10)
+            end = min(len(sv), m.end() + 50)
+            return sv[start:end].strip()[:120]
     return ""
 
 

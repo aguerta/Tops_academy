@@ -387,7 +387,7 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
               x={anchor === 'end' ? lx - 4 : lx}
               y={ly}
               fill={color}
-              fontSize={compact ? 9.5 : 11}
+              fontSize={compact ? 11 : 12}
               fontStyle="italic"
               fontWeight="700"
               textAnchor={anchor}
@@ -415,7 +415,7 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
           graph.title ||
           `Plano cartesiano ${graph.x_label || 'x'} en [${xMin}, ${xMax}], ${graph.y_label || 'y'} en [${yMin}, ${yMax}]`
         }
-        className={`coordinate-plane block w-full h-auto mx-auto ${compact ? 'max-w-[300px]' : 'max-w-[400px]'}`}
+        className={`coordinate-plane block w-full h-auto mx-auto ${compact ? 'max-w-[440px]' : 'max-w-[540px]'}`}
         viewBox={`0 0 ${width} ${height}`}
       >
         <defs>
@@ -666,7 +666,7 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
                 key={`sec-tx-${x}`}
                 x={toSvgX(x)}
                 y={padTop - 5}
-                fontSize={compact ? 8 : 9.5}
+                fontSize={compact ? 9.5 : 10.5}
                 fill="#0f766e"
                 textAnchor="middle"
               >
@@ -678,7 +678,7 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
                 key={`sec-ty-${y}`}
                 x={width - padRight + 5}
                 y={toSvgY(y) + 3}
-                fontSize={compact ? 8 : 9.5}
+                fontSize={compact ? 9.5 : 10.5}
                 fill="#0f766e"
                 textAnchor="start"
               >
@@ -692,7 +692,7 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
         <text
           x={hasSecondary ? padLeft + plotW / 2 : width - padRight + 10}
           y={hasSecondary ? height - 6 : originY + 4}
-          fontSize={compact ? 10.5 : 11.5}
+          fontSize={compact ? 12 : 13}
           fontStyle="italic"
           fontWeight="bold"
           fill="#21242c"
@@ -704,7 +704,7 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
         <text
           x={originX}
           y={hasSecondary ? Math.max(12, padTop - 20) : Math.max(12, padTop - 11)}
-          fontSize={compact ? 10.5 : 11.5}
+          fontSize={compact ? 12 : 13}
           fontStyle="italic"
           fontWeight="bold"
           fill="#21242c"
@@ -722,7 +722,7 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
               key={`tick-x-${x}`}
               x={toSvgX(x)}
               y={height - padBottom + 14}
-              fontSize={compact ? 9 : 10.5}
+              fontSize={compact ? 10.5 : 11.5}
               fill="#59606d"
               textAnchor="middle"
             >
@@ -738,7 +738,7 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
               key={`tick-y-${y}`}
               x={padLeft - 6}
               y={toSvgY(y) + 3.5}
-              fontSize={compact ? 9 : 10.5}
+              fontSize={compact ? 10.5 : 11.5}
               fill="#59606d"
               textAnchor="end"
             >
@@ -751,7 +751,7 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
           const cx = toSvgX(pt.x);
           const cy = toSvgY(pt.y);
           const color = pt.color || '#1865f2';
-          const r = compact ? 4 : 5;
+          const r = compact ? 4.5 : 5.5;
           return (
             <g key={`pt-${idx}`}>
               {pt.type === 'open' ? (
@@ -767,7 +767,7 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
                     x={nearRight ? cx - 8 : cx + 7}
                     y={nearTop ? cy + 14 : cy - 6}
                     fill="#0f172a"
-                    fontSize={compact ? 9.5 : 10.5}
+                    fontSize={compact ? 11 : 12}
                     fontWeight="700"
                     textAnchor={nearRight ? 'end' : 'start'}
                     style={SVG_HALO_STYLE}
@@ -787,7 +787,7 @@ const SingleCoordinatePanel: React.FC<SinglePanelProps> = ({ graph, compact = fa
             x={Math.min(width - padRight - 6, Math.max(padLeft + 6, toSvgX(ann.x)))}
             y={toSvgY(ann.y)}
             fill={ann.color || '#334155'}
-            fontSize={compact ? 9.5 : 10.5}
+            fontSize={compact ? 11 : 12}
             fontWeight="700"
             textAnchor={ann.align || 'middle'}
             style={SVG_HALO_STYLE}
@@ -807,11 +807,6 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
   const uid = useId().replace(/:/g, '');
   const nodes = graph.nodes || [];
   const edges = graph.edges || [];
-  const width = graph.width || (compact ? 290 : 400);
-  const height = graph.height || (compact ? 210 : 280);
-  const pad = compact ? 38 : 48;
-  const nodeR = compact ? 14 : 18;
-
   if (nodes.length === 0) return null;
 
   const xs = nodes.map((n) => n.x);
@@ -822,11 +817,36 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
   const maxY = Math.max(...ys);
   const spanX = maxX - minX;
   const spanY = maxY - minY;
-  const innerW = Math.max(1, width - 2 * pad);
-  const innerH = Math.max(1, height - 2 * pad);
+  const isFlatRow = spanY < 1e-6;
+  const hasTopLoop = edges.some(
+    (e) => (e.self_loop || e.from === e.to) && (e.self_loop === 'top' || !e.self_loop)
+  );
+  const hasBottomLoop = edges.some((e) => (e.self_loop || e.from === e.to) && e.self_loop === 'bottom');
+  const hasBidirectional = edges.some((e) => edges.some((o) => o.from === e.to && o.to === e.from && o.from !== o.to));
 
-  const toSvgX = (x: number) => (spanX < 1e-6 ? width / 2 : pad + ((x - minX) / spanX) * innerW);
-  const toSvgY = (y: number) => (spanY < 1e-6 ? height / 2 : pad + ((maxY - y) / spanY) * innerH);
+  const width = graph.width || (compact ? 340 : 440);
+  const flatHeight = hasTopLoop || hasBottomLoop
+    ? (hasTopLoop && hasBottomLoop ? (compact ? 175 : 200) : (compact ? 145 : 165))
+    : hasBidirectional
+      ? (compact ? 130 : 145)
+      : (compact ? 110 : 125);
+  const height = graph.height || (isFlatRow ? flatHeight : (compact ? 210 : 280));
+  const padX = compact ? 38 : 48;
+  const padY = isFlatRow ? (compact ? 22 : 26) : (compact ? 38 : 48);
+  const nodeR = compact ? 17 : 20;
+  const innerW = Math.max(1, width - 2 * padX);
+  const innerH = Math.max(1, height - 2 * padY);
+
+  const flatBaselineY = isFlatRow
+    ? hasTopLoop && !hasBottomLoop
+      ? height * 0.62
+      : hasBottomLoop && !hasTopLoop
+        ? height * 0.38
+        : height / 2
+    : height / 2;
+
+  const toSvgX = (x: number) => (spanX < 1e-6 ? width / 2 : padX + ((x - minX) / spanX) * innerW);
+  const toSvgY = (y: number) => (isFlatRow ? flatBaselineY : padY + ((maxY - y) / spanY) * innerH);
 
   const nodePos = new Map(nodes.map((n) => [n.id, { x: toSvgX(n.x), y: toSvgY(n.y), node: n }]));
   const directedPairs = new Set(edges.map((e) => `${e.from}->${e.to}`));
@@ -846,7 +866,7 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
         data-testid="state-graph"
         role="img"
         aria-label={graph.title || `Grafo dirigido de estados con ${nodes.length} nodos`}
-        className={`coordinate-plane block w-full h-auto mx-auto ${compact ? 'max-w-[300px]' : 'max-w-[420px]'}`}
+        className={`coordinate-plane block w-full h-auto mx-auto ${compact ? 'max-w-[440px]' : 'max-w-[560px]'}`}
         viewBox={`0 0 ${width} ${height}`}
       >
         <defs>
@@ -888,16 +908,16 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
             let ly = fromP.y;
             if (side === 'top') {
               d = `M ${fromP.x - nodeR * 0.5} ${fromP.y - nodeR * 0.85} C ${fromP.x - loopR} ${fromP.y - nodeR - loopR}, ${fromP.x + loopR} ${fromP.y - nodeR - loopR}, ${fromP.x + nodeR * 0.55} ${fromP.y - nodeR * 0.92}`;
-              ly = fromP.y - nodeR - loopR * 0.86;
+              ly = fromP.y - nodeR - loopR * 0.96 - 4;
             } else if (side === 'bottom') {
               d = `M ${fromP.x - nodeR * 0.5} ${fromP.y + nodeR * 0.85} C ${fromP.x - loopR} ${fromP.y + nodeR + loopR}, ${fromP.x + loopR} ${fromP.y + nodeR + loopR}, ${fromP.x + nodeR * 0.55} ${fromP.y + nodeR * 0.92}`;
-              ly = fromP.y + nodeR + loopR * 0.92;
+              ly = fromP.y + nodeR + loopR * 1.05 + 4;
             } else if (side === 'left') {
               d = `M ${fromP.x - nodeR * 0.85} ${fromP.y - nodeR * 0.5} C ${fromP.x - nodeR - loopR} ${fromP.y - loopR}, ${fromP.x - nodeR - loopR} ${fromP.y + loopR}, ${fromP.x - nodeR * 0.92} ${fromP.y + nodeR * 0.55}`;
-              lx = fromP.x - nodeR - loopR * 0.95;
+              lx = fromP.x - nodeR - loopR * 1.02 - 4;
             } else {
               d = `M ${fromP.x + nodeR * 0.85} ${fromP.y - nodeR * 0.5} C ${fromP.x + nodeR + loopR} ${fromP.y - loopR}, ${fromP.x + nodeR + loopR} ${fromP.y + loopR}, ${fromP.x + nodeR * 0.92} ${fromP.y + nodeR * 0.55}`;
-              lx = fromP.x + nodeR + loopR * 0.95;
+              lx = fromP.x + nodeR + loopR * 1.02 + 4;
             }
             return (
               <g key={`e-${idx}`}>
@@ -907,7 +927,7 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
                     x={lx}
                     y={ly + 3}
                     textAnchor="middle"
-                    fontSize={compact ? 9.5 : 11}
+                    fontSize={compact ? 11.5 : 13}
                     fontWeight="700"
                     fill={color}
                     style={SVG_HALO_STYLE}
@@ -948,8 +968,8 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
           const ex = toP.x - (edx / eDist) * (nodeR + 4.5);
           const ey = toP.y - (edy / eDist) * (nodeR + 4.5);
 
-          const lx = 0.25 * sx + 0.5 * cx + 0.25 * ex + (Math.abs(curve) < 1e-3 ? nx * 11 : 0);
-          const ly = 0.25 * sy + 0.5 * cy + 0.25 * ey + (Math.abs(curve) < 1e-3 ? ny * 11 : 0);
+          const lx = 0.25 * sx + 0.5 * cx + 0.25 * ex + (Math.abs(curve) < 1e-3 ? nx * 13 : 0);
+          const ly = 0.25 * sy + 0.5 * cy + 0.25 * ey + (Math.abs(curve) < 1e-3 ? ny * 13 : 0);
 
           return (
             <g key={`e-${idx}`}>
@@ -967,7 +987,7 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
                   x={lx}
                   y={ly + 3}
                   textAnchor="middle"
-                  fontSize={compact ? 9.5 : 11}
+                  fontSize={compact ? 11.5 : 13}
                   fontWeight="700"
                   fill={color}
                   style={SVG_HALO_STYLE}
@@ -1006,9 +1026,9 @@ const StateGraphPanel: React.FC<{ graph: GraphSpec; compact?: boolean }> = ({
               )}
               <text
                 x={p.x}
-                y={p.y + (compact ? 3.5 : 4)}
+                y={p.y + (compact ? 4 : 4.5)}
                 textAnchor="middle"
-                fontSize={compact ? 10 : 12}
+                fontSize={compact ? 12.5 : 14}
                 fontWeight="700"
                 fill="#0f172a"
               >

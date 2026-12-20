@@ -805,6 +805,10 @@ def plan_shards(
     if not competencies:
         raise ValueError("cta.json contains zero competencies.")
 
+    # Isomorphic 1:1 sharding for medium/large courses (>= 8 competencies) to prevent 2-in-1 stragglers
+    if max_comps is None and k is None and len(competencies) >= 8:
+        eff_max_comps = 1
+
     for c in competencies:
         if isinstance(c, dict):
             c.setdefault("assumptions", [])

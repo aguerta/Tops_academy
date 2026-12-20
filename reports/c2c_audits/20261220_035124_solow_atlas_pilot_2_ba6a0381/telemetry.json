@@ -1,0 +1,2968 @@
+{
+  "meta": {
+    "audit_timestamp": "2026-12-20T08:51:24.554418+00:00",
+    "orchestrator_conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+    "course_id": "solow_atlas_pilot_2",
+    "course_title": "Solow Atlas Pilot 2",
+    "work_dir_resolved": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\solow_atlas_pilot_2\\work",
+    "telemetry_v3_snapshots_used": 9
+  },
+  "summary": {
+    "wall_clock_seconds": 456.0,
+    "wall_clock_minutes": 7.6,
+    "agent_compute_seconds": 1081.0,
+    "agent_compute_minutes": 18.02,
+    "parallel_speedup_factor": 2.37,
+    "total_tokens": 1815877,
+    "total_active_tokens": 654087,
+    "total_input_tokens": 516732,
+    "total_output_tokens": 137355,
+    "total_cache_read_tokens": 1161790,
+    "total_thinking_tokens": 9176,
+    "total_thinking_turns": 16,
+    "total_thinking_chars": 36724,
+    "total_turns": 49,
+    "total_subagents_spawned": 9,
+    "tool_calls_total": 53,
+    "tool_errors_total": 4,
+    "pricing_model": "gemini-4-helium",
+    "pricing_label": "Gemini 4 Helium",
+    "pricing_rates_per_1m": {
+      "input_usd_per_1m": 1.5,
+      "cache_read_usd_per_1m": 0.075,
+      "output_usd_per_1m": 7.5
+    },
+    "total_cost_usd": 1.89,
+    "cost_breakdown_usd": {
+      "input_usd": 0.78,
+      "output_usd": 1.03,
+      "cache_read_usd": 0.09,
+      "total_usd": 1.89
+    },
+    "stage_costs_usd": {
+      "stage_1a_vision": 0.0,
+      "stage_1b_cta": 0.16,
+      "stage_3_authors": 1.01,
+      "stage_3b_repairs": 0.0,
+      "stage_5_judges": 0.49,
+      "orchestrator": 0.22,
+      "other_subagents": 0.0,
+      "total_usd": 1.89
+    }
+  },
+  "workload": {
+    "source_files": [
+      {
+        "name": "05_15_07_El_modelo_de_crecimiento_de_Solow.pdf",
+        "size_bytes": 981980,
+        "pages": 5,
+        "ext": ".pdf"
+      }
+    ],
+    "total_input_bytes": 981980,
+    "total_input_mb": 0.94,
+    "total_pages_or_slides": 5,
+    "pages_needing_vision": 0,
+    "total_handouts": 0,
+    "corpus_chars": 0,
+    "corpus_words": 0,
+    "competencies_count": 5,
+    "shards_count": 4,
+    "shards_competencies_map": {
+      "shard_01": {
+        "competency_ids": [
+          "Hab-01"
+        ],
+        "count": 1
+      },
+      "shard_02": {
+        "competency_ids": [
+          "Hab-02"
+        ],
+        "count": 1
+      },
+      "shard_03": {
+        "competency_ids": [
+          "H-01",
+          "C-01"
+        ],
+        "count": 2
+      },
+      "shard_04": {
+        "competency_ids": [
+          "C-02"
+        ],
+        "count": 1
+      }
+    },
+    "questions_count": 120,
+    "templates_compiled_count": 5,
+    "cta_mode": "mapreduce",
+    "course_id": "solow_atlas_pilot_2",
+    "course_title": "Solow Atlas Pilot 2",
+    "run_status": "COMPLETED",
+    "work_dir": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\solow_atlas_pilot_2\\work",
+    "work_dir_resolved": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\solow_atlas_pilot_2\\work",
+    "work_dir_conversation_match": true,
+    "pipeline_status": "completed"
+  },
+  "unit_economics": {
+    "tokens_per_page": 363175.4,
+    "active_tokens_per_page": 130817.4,
+    "tokens_per_input_kb": 1893.6,
+    "tokens_per_competency": 363175.4,
+    "active_tokens_per_competency": 130817.4,
+    "author_tokens_per_competency": 63271.8,
+    "tokens_per_question": 15132.3,
+    "active_tokens_per_question": 5450.7,
+    "seconds_per_page": 91.2,
+    "seconds_per_question": 3.8,
+    "questions_per_minute": 15.79,
+    "agent_seconds_per_question": 9.01,
+    "output_tokens_per_question": 1144.6,
+    "usd_per_question": 0.02,
+    "usd_per_competency": 0.38,
+    "usd_per_page": 0.38
+  },
+  "stage_telemetry_v3": [
+    {
+      "stage_idx": "00",
+      "stage_name": "prepare",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:41:58.271446+00:00",
+      "duration_seconds": 0.02,
+      "subagents_count": 0,
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "collector_overhead_ms": 9.72,
+      "metadata": {
+        "duration_seconds": 0.01661992073059082
+      }
+    },
+    {
+      "stage_idx": "00b",
+      "stage_name": "bootstrap",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:41:58.333445+00:00",
+      "duration_seconds": 0.08,
+      "subagents_count": 0,
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "collector_overhead_ms": 5.38,
+      "metadata": {
+        "duration_seconds": 0.07912969589233398,
+        "lock_file": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\solow_atlas_pilot_2\\work\\.c2c_subagent_lock.json"
+      }
+    },
+    {
+      "stage_idx": "01",
+      "stage_name": "cta",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:43:31.274299+00:00",
+      "duration_seconds": 0.34,
+      "subagents_count": 0,
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "collector_overhead_ms": 7.51,
+      "metadata": {
+        "duration_seconds": 0.34168028831481934,
+        "competencies": 5
+      }
+    },
+    {
+      "stage_idx": "02",
+      "stage_name": "shard",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:43:32.998397+00:00",
+      "duration_seconds": 0.01,
+      "subagents_count": 0,
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "collector_overhead_ms": 6.41,
+      "metadata": {
+        "duration_seconds": 0.013446807861328125,
+        "shards": 4
+      }
+    },
+    {
+      "stage_idx": "03",
+      "stage_name": "templates",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:47:07.634604+00:00",
+      "duration_seconds": 0.13,
+      "subagents_count": 0,
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "collector_overhead_ms": 4.66,
+      "metadata": {
+        "duration_seconds": 0.12940382957458496,
+        "count": 5
+      }
+    },
+    {
+      "stage_idx": "04",
+      "stage_name": "build",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:47:11.099734+00:00",
+      "duration_seconds": 3.44,
+      "subagents_count": 0,
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "collector_overhead_ms": 6.11,
+      "metadata": {
+        "duration_seconds": 3.4379751682281494,
+        "total_questions": 120
+      }
+    },
+    {
+      "stage_idx": "05",
+      "stage_name": "verify",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:47:11.444460+00:00",
+      "duration_seconds": 0.31,
+      "subagents_count": 0,
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "collector_overhead_ms": 10.21,
+      "metadata": {
+        "duration_seconds": 0.3140566349029541,
+        "verified_course_path": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\solow_atlas_pilot_2\\work\\course_verified.json"
+      }
+    },
+    {
+      "stage_idx": "05b",
+      "stage_name": "judge_compare",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:46:55.285640+00:00",
+      "duration_seconds": 0.09,
+      "subagents_count": 0,
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "collector_overhead_ms": 6.08,
+      "metadata": {
+        "duration_seconds": 0.09473013877868652,
+        "passed": true
+      }
+    },
+    {
+      "stage_idx": "06",
+      "stage_name": "publish",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:47:12.488562+00:00",
+      "duration_seconds": 0.96,
+      "subagents_count": 0,
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "collector_overhead_ms": 6.44,
+      "metadata": {
+        "duration_seconds": 0.958662748336792,
+        "published_json": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\solow_atlas_pilot_2.json"
+      }
+    }
+  ],
+  "stage_deep_dives": {
+    "stage_1a_vision": {
+      "agents_count": 0,
+      "agents": [],
+      "individual_durations": [],
+      "max_wall_time_seconds": 0.0,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0,
+      "total_active_tokens": 0,
+      "total_cache_tokens": 0,
+      "cost_usd": 0.0,
+      "cost_breakdown_usd": {
+        "input_usd": 0.0,
+        "output_usd": 0.0,
+        "cache_read_usd": 0.0,
+        "total_usd": 0.0
+      },
+      "critical_path_agent": "N/A"
+    },
+    "stage_1b_cta": {
+      "agents_count": 2,
+      "mappers_count": 1,
+      "mappers": [
+        {
+          "conversation_id": "340307ef-d314-4671-89ae-53821c0ee117",
+          "label": "Cognitive Task Analysis Architect part_01",
+          "start_time": "2026-12-20T08:42:03+00:00",
+          "end_time": "2026-12-20T08:43:04+00:00",
+          "start_iso": "2026-12-20T08:42:03+00:00",
+          "end_iso": "2026-12-20T08:43:04+00:00",
+          "duration_seconds": 61.0,
+          "duration_minutes": 1.02,
+          "turns_count": 4,
+          "input_tokens": 30537,
+          "output_tokens": 8936,
+          "cache_read_tokens": 58936,
+          "thinking_tokens": 607,
+          "active_tokens": 39473,
+          "total_tokens": 98409,
+          "cost_usd": 0.12,
+          "cost_breakdown_usd": {
+            "input_usd": 0.05,
+            "output_usd": 0.07,
+            "cache_read_usd": 0.0,
+            "total_usd": 0.12
+          },
+          "thinking_chars": 2430,
+          "thinking_turns_count": 1,
+          "error_thinking_traces": [],
+          "tool_calls_count": 4,
+          "tool_calls_by_name": {
+            "read_file": 1,
+            "write_file": 1,
+            "run_command": 1,
+            "finish": 1
+          },
+          "tool_errors_count": 0,
+          "failed_commands": [],
+          "steps": [
+            {
+              "step_index": 1,
+              "created_at": "2026-12-20T08:42:04Z",
+              "input_tokens": 13235,
+              "output_tokens": 274,
+              "cache_read_tokens": 0,
+              "tools": [
+                "read_file"
+              ]
+            },
+            {
+              "step_index": 3,
+              "created_at": "2026-12-20T08:42:09Z",
+              "input_tokens": 6531,
+              "output_tokens": 8194,
+              "cache_read_tokens": 13236,
+              "tools": [
+                "write_file"
+              ]
+            },
+            {
+              "step_index": 5,
+              "created_at": "2026-12-20T08:42:45Z",
+              "input_tokens": 8219,
+              "output_tokens": 258,
+              "cache_read_tokens": 19765,
+              "tools": [
+                "run_command"
+              ]
+            },
+            {
+              "step_index": 7,
+              "created_at": "2026-12-20T08:42:56Z",
+              "input_tokens": 2552,
+              "output_tokens": 210,
+              "cache_read_tokens": 25935,
+              "tools": [
+                "finish"
+              ]
+            }
+          ],
+          "from_v3_telemetry_snapshot": false,
+          "terminal_status": "DONE",
+          "blocked_reason": "",
+          "compile_attempts_count": 0,
+          "compile_first_passed": null,
+          "first_compile_rules": [],
+          "category": "cta_mapper",
+          "shard_id": null,
+          "spawn_step": 11,
+          "spawn_time": "2026-12-20T08:47:01Z",
+          "model": "inherit",
+          "competencies": [],
+          "competencies_count": 0,
+          "tokens_per_competency": 0.0
+        }
+      ],
+      "mappers_max_wall_time": 61.0,
+      "harmonizer": {
+        "conversation_id": "5aa89a09-2530-4a2b-8c6b-d2f195a4dfd3",
+        "label": "CTA Harmonizer",
+        "start_time": "2026-12-20T08:43:05+00:00",
+        "end_time": "2026-12-20T08:43:29+00:00",
+        "start_iso": "2026-12-20T08:43:05+00:00",
+        "end_iso": "2026-12-20T08:43:29+00:00",
+        "duration_seconds": 24.0,
+        "duration_minutes": 0.4,
+        "turns_count": 4,
+        "input_tokens": 21774,
+        "output_tokens": 1332,
+        "cache_read_tokens": 42243,
+        "thinking_tokens": 71,
+        "active_tokens": 23106,
+        "total_tokens": 65349,
+        "cost_usd": 0.05,
+        "cost_breakdown_usd": {
+          "input_usd": 0.03,
+          "output_usd": 0.01,
+          "cache_read_usd": 0.0,
+          "total_usd": 0.05
+        },
+        "thinking_chars": 284,
+        "thinking_turns_count": 1,
+        "error_thinking_traces": [],
+        "tool_calls_count": 5,
+        "tool_calls_by_name": {
+          "read_file": 2,
+          "write_file": 1,
+          "run_command": 1,
+          "finish": 1
+        },
+        "tool_errors_count": 0,
+        "failed_commands": [],
+        "steps": [
+          {
+            "step_index": 1,
+            "created_at": "2026-12-20T08:43:05Z",
+            "input_tokens": 12313,
+            "output_tokens": 239,
+            "cache_read_tokens": 0,
+            "tools": [
+              "read_file",
+              "read_file"
+            ]
+          },
+          {
+            "step_index": 4,
+            "created_at": "2026-12-20T08:43:10Z",
+            "input_tokens": 4300,
+            "output_tokens": 776,
+            "cache_read_tokens": 12314,
+            "tools": [
+              "write_file"
+            ]
+          },
+          {
+            "step_index": 6,
+            "created_at": "2026-12-20T08:43:18Z",
+            "input_tokens": 2848,
+            "output_tokens": 199,
+            "cache_read_tokens": 14565,
+            "tools": [
+              "run_command"
+            ]
+          },
+          {
+            "step_index": 8,
+            "created_at": "2026-12-20T08:43:25Z",
+            "input_tokens": 2313,
+            "output_tokens": 118,
+            "cache_read_tokens": 15364,
+            "tools": [
+              "finish"
+            ]
+          }
+        ],
+        "from_v3_telemetry_snapshot": false,
+        "terminal_status": "DONE",
+        "blocked_reason": "",
+        "compile_attempts_count": 0,
+        "compile_first_passed": null,
+        "first_compile_rules": [],
+        "category": "cta_harmonizer",
+        "shard_id": null,
+        "spawn_step": 11,
+        "spawn_time": "2026-12-20T08:47:01Z",
+        "model": "inherit",
+        "competencies": [],
+        "competencies_count": 0,
+        "tokens_per_competency": 0.0
+      },
+      "harmonizers": [
+        {
+          "conversation_id": "5aa89a09-2530-4a2b-8c6b-d2f195a4dfd3",
+          "label": "CTA Harmonizer",
+          "start_time": "2026-12-20T08:43:05+00:00",
+          "end_time": "2026-12-20T08:43:29+00:00",
+          "start_iso": "2026-12-20T08:43:05+00:00",
+          "end_iso": "2026-12-20T08:43:29+00:00",
+          "duration_seconds": 24.0,
+          "duration_minutes": 0.4,
+          "turns_count": 4,
+          "input_tokens": 21774,
+          "output_tokens": 1332,
+          "cache_read_tokens": 42243,
+          "thinking_tokens": 71,
+          "active_tokens": 23106,
+          "total_tokens": 65349,
+          "cost_usd": 0.05,
+          "cost_breakdown_usd": {
+            "input_usd": 0.03,
+            "output_usd": 0.01,
+            "cache_read_usd": 0.0,
+            "total_usd": 0.05
+          },
+          "thinking_chars": 284,
+          "thinking_turns_count": 1,
+          "error_thinking_traces": [],
+          "tool_calls_count": 5,
+          "tool_calls_by_name": {
+            "read_file": 2,
+            "write_file": 1,
+            "run_command": 1,
+            "finish": 1
+          },
+          "tool_errors_count": 0,
+          "failed_commands": [],
+          "steps": [
+            {
+              "step_index": 1,
+              "created_at": "2026-12-20T08:43:05Z",
+              "input_tokens": 12313,
+              "output_tokens": 239,
+              "cache_read_tokens": 0,
+              "tools": [
+                "read_file",
+                "read_file"
+              ]
+            },
+            {
+              "step_index": 4,
+              "created_at": "2026-12-20T08:43:10Z",
+              "input_tokens": 4300,
+              "output_tokens": 776,
+              "cache_read_tokens": 12314,
+              "tools": [
+                "write_file"
+              ]
+            },
+            {
+              "step_index": 6,
+              "created_at": "2026-12-20T08:43:18Z",
+              "input_tokens": 2848,
+              "output_tokens": 199,
+              "cache_read_tokens": 14565,
+              "tools": [
+                "run_command"
+              ]
+            },
+            {
+              "step_index": 8,
+              "created_at": "2026-12-20T08:43:25Z",
+              "input_tokens": 2313,
+              "output_tokens": 118,
+              "cache_read_tokens": 15364,
+              "tools": [
+                "finish"
+              ]
+            }
+          ],
+          "from_v3_telemetry_snapshot": false,
+          "terminal_status": "DONE",
+          "blocked_reason": "",
+          "compile_attempts_count": 0,
+          "compile_first_passed": null,
+          "first_compile_rules": [],
+          "category": "cta_harmonizer",
+          "shard_id": null,
+          "spawn_step": 11,
+          "spawn_time": "2026-12-20T08:47:01Z",
+          "model": "inherit",
+          "competencies": [],
+          "competencies_count": 0,
+          "tokens_per_competency": 0.0
+        }
+      ],
+      "harmonizer_duration": 24.0,
+      "total_stage_wall_time": 85.0,
+      "total_input_tokens": 52311,
+      "total_output_tokens": 10268,
+      "total_cache_tokens": 101179,
+      "total_active_tokens": 62579,
+      "cost_usd": 0.16,
+      "cost_breakdown_usd": {
+        "input_usd": 0.08,
+        "output_usd": 0.08,
+        "cache_read_usd": 0.01,
+        "total_usd": 0.16
+      },
+      "critical_mapper": "Cognitive Task Analysis Architect part_01"
+    },
+    "stage_3_authors": {
+      "shards_count": 4,
+      "shards": [
+        {
+          "conversation_id": "c3c622fe-19b1-464d-bcd0-7ecec1c4a689",
+          "label": "Shard Author shard_03",
+          "start_time": "2026-12-20T08:43:34+00:00",
+          "end_time": "2026-12-20T08:45:35+00:00",
+          "start_iso": "2026-12-20T08:43:34+00:00",
+          "end_iso": "2026-12-20T08:45:35+00:00",
+          "duration_seconds": 121.0,
+          "duration_minutes": 2.02,
+          "turns_count": 6,
+          "input_tokens": 67250,
+          "output_tokens": 25534,
+          "cache_read_tokens": 237353,
+          "thinking_tokens": 960,
+          "active_tokens": 92784,
+          "total_tokens": 330137,
+          "cost_usd": 0.31,
+          "cost_breakdown_usd": {
+            "input_usd": 0.1,
+            "output_usd": 0.19,
+            "cache_read_usd": 0.02,
+            "total_usd": 0.31
+          },
+          "thinking_chars": 3841,
+          "thinking_turns_count": 1,
+          "error_thinking_traces": [
+            {
+              "step_index": 6,
+              "created_at": "2026-12-20T08:45:09Z",
+              "thinking_snippet": "irming local asymptotic stability. Fallacy generation requires inverting this sign to posit positive feedback loops and monotonic divergence. Formulating the symbolic input mode for fundamental accumulation dynamics requires standardizing the independent variable to align with parsing constraints."
+            }
+          ],
+          "tool_calls_count": 6,
+          "tool_calls_by_name": {
+            "read_file": 1,
+            "write_file": 1,
+            "run_command": 2,
+            "edit_file": 1,
+            "finish": 1
+          },
+          "tool_errors_count": 1,
+          "failed_commands": [
+            {
+              "step_index": 6,
+              "snippet": "Created At: 2026-12-20T03:45:09-05:00\nCompleted At: 2026-12-20T03:45:17-05:00\nCommand exited with code 1.\n\nCommand output:\n[COMPILE 1/10] Compilando shard 'shard_03'...\r\nINFO: [AUTO-FIXED] [TPL-ORPHAN"
+            }
+          ],
+          "steps": [
+            {
+              "step_index": 1,
+              "created_at": "2026-12-20T08:43:34Z",
+              "input_tokens": 28149,
+              "output_tokens": 117,
+              "cache_read_tokens": 0,
+              "tools": [
+                "read_file"
+              ]
+            },
+            {
+              "step_index": 3,
+              "created_at": "2026-12-20T08:43:38Z",
+              "input_tokens": 6459,
+              "output_tokens": 24560,
+              "cache_read_tokens": 28150,
+              "tools": [
+                "write_file"
+              ]
+            },
+            {
+              "step_index": 5,
+              "created_at": "2026-12-20T08:45:02Z",
+              "input_tokens": 24585,
+              "output_tokens": 193,
+              "cache_read_tokens": 34607,
+              "tools": [
+                "run_command"
+              ]
+            },
+            {
+              "step_index": 7,
+              "created_at": "2026-12-20T08:45:17Z",
+              "input_tokens": 3169,
+              "output_tokens": 362,
+              "cache_read_tokens": 57143,
+              "tools": [
+                "edit_file"
+              ]
+            },
+            {
+              "step_index": 9,
+              "created_at": "2026-12-20T08:45:22Z",
+              "input_tokens": 2483,
+              "output_tokens": 184,
+              "cache_read_tokens": 58263,
+              "tools": [
+                "run_command"
+              ]
+            },
+            {
+              "step_index": 11,
+              "created_at": "2026-12-20T08:45:34Z",
+              "input_tokens": 2405,
+              "output_tokens": 118,
+              "cache_read_tokens": 59190,
+              "tools": [
+                "finish"
+              ]
+            }
+          ],
+          "from_v3_telemetry_snapshot": false,
+          "terminal_status": "DONE",
+          "blocked_reason": "",
+          "compile_attempts_count": 2,
+          "compile_first_passed": false,
+          "first_compile_rules": [
+            "TPL-DYNAMIC-RATIONALE"
+          ],
+          "category": "author",
+          "shard_id": "shard_03",
+          "spawn_step": 11,
+          "spawn_time": "2026-12-20T08:47:01Z",
+          "model": "inherit",
+          "competencies": [
+            "H-01",
+            "C-01"
+          ],
+          "competencies_count": 2,
+          "tokens_per_competency": 46392.0,
+          "input_tokens_per_competency": 33625.0,
+          "output_tokens_per_competency": 12767.0
+        },
+        {
+          "conversation_id": "016cfd87-51db-40b4-9f11-e9561abc1ed3",
+          "label": "Shard Author shard_01",
+          "start_time": "2026-12-20T08:43:34+00:00",
+          "end_time": "2026-12-20T08:45:09+00:00",
+          "start_iso": "2026-12-20T08:43:34+00:00",
+          "end_iso": "2026-12-20T08:45:09+00:00",
+          "duration_seconds": 95.0,
+          "duration_minutes": 1.58,
+          "turns_count": 6,
+          "input_tokens": 60730,
+          "output_tokens": 19699,
+          "cache_read_tokens": 210553,
+          "thinking_tokens": 1111,
+          "active_tokens": 80429,
+          "total_tokens": 290982,
+          "cost_usd": 0.25,
+          "cost_breakdown_usd": {
+            "input_usd": 0.09,
+            "output_usd": 0.15,
+            "cache_read_usd": 0.02,
+            "total_usd": 0.25
+          },
+          "thinking_chars": 4449,
+          "thinking_turns_count": 2,
+          "error_thinking_traces": [
+            {
+              "step_index": 6,
+              "created_at": "2026-12-20T08:44:43Z",
+              "thinking_snippet": "e sixth proof graph verifies backward recovery of original dynamics. Mapping specific fallacies to distractor nodes ensures distinct algebraic errors across the rationale set. Verifying rationale length constraints and masking parameters guarantees compliance with structural uniqueness thresholds."
+            }
+          ],
+          "tool_calls_count": 6,
+          "tool_calls_by_name": {
+            "read_file": 1,
+            "write_file": 1,
+            "run_command": 2,
+            "edit_file": 1,
+            "finish": 1
+          },
+          "tool_errors_count": 1,
+          "failed_commands": [
+            {
+              "step_index": 6,
+              "snippet": "Created At: 2026-12-20T03:44:43-05:00\nCompleted At: 2026-12-20T03:44:48-05:00\nCommand exited with code 1.\n\nCommand output:\n[COMPILE 1/10] Compilando shard 'shard_01'...\r\n[!] Warning: Se detectó rf\"..."
+            }
+          ],
+          "steps": [
+            {
+              "step_index": 1,
+              "created_at": "2026-12-20T08:43:34Z",
+              "input_tokens": 28148,
+              "output_tokens": 140,
+              "cache_read_tokens": 0,
+              "tools": [
+                "read_file"
+              ]
+            },
+            {
+              "step_index": 3,
+              "created_at": "2026-12-20T08:43:38Z",
+              "input_tokens": 4370,
+              "output_tokens": 18026,
+              "cache_read_tokens": 28149,
+              "tools": [
+                "write_file"
+              ]
+            },
+            {
+              "step_index": 5,
+              "created_at": "2026-12-20T08:44:39Z",
+              "input_tokens": 18051,
+              "output_tokens": 206,
+              "cache_read_tokens": 32517,
+              "tools": [
+                "run_command"
+              ]
+            },
+            {
+              "step_index": 7,
+              "created_at": "2026-12-20T08:44:48Z",
+              "input_tokens": 3704,
+              "output_tokens": 948,
+              "cache_read_tokens": 48519,
+              "tools": [
+                "edit_file"
+              ]
+            },
+            {
+              "step_index": 9,
+              "created_at": "2026-12-20T08:44:56Z",
+              "input_tokens": 3069,
+              "output_tokens": 198,
+              "cache_read_tokens": 50174,
+              "tools": [
+                "run_command"
+              ]
+            },
+            {
+              "step_index": 11,
+              "created_at": "2026-12-20T08:45:05Z",
+              "input_tokens": 3388,
+              "output_tokens": 181,
+              "cache_read_tokens": 51194,
+              "tools": [
+                "finish"
+              ]
+            }
+          ],
+          "from_v3_telemetry_snapshot": false,
+          "terminal_status": "DONE",
+          "blocked_reason": "",
+          "compile_attempts_count": 2,
+          "compile_first_passed": false,
+          "first_compile_rules": [
+            "TPL-STEM-EQUATION-PARITY"
+          ],
+          "category": "author",
+          "shard_id": "shard_01",
+          "spawn_step": 11,
+          "spawn_time": "2026-12-20T08:47:01Z",
+          "model": "inherit",
+          "competencies": [
+            "Hab-01"
+          ],
+          "competencies_count": 1,
+          "tokens_per_competency": 80429.0,
+          "input_tokens_per_competency": 60730.0,
+          "output_tokens_per_competency": 19699.0
+        },
+        {
+          "conversation_id": "aa751383-fc6d-4d03-b2e5-87f81c04b17e",
+          "label": "Shard Author shard_02",
+          "start_time": "2026-12-20T08:43:34+00:00",
+          "end_time": "2026-12-20T08:45:16+00:00",
+          "start_iso": "2026-12-20T08:43:34+00:00",
+          "end_iso": "2026-12-20T08:45:16+00:00",
+          "duration_seconds": 102.0,
+          "duration_minutes": 1.7,
+          "turns_count": 6,
+          "input_tokens": 60987,
+          "output_tokens": 21548,
+          "cache_read_tokens": 212937,
+          "thinking_tokens": 1093,
+          "active_tokens": 82535,
+          "total_tokens": 295472,
+          "cost_usd": 0.27,
+          "cost_breakdown_usd": {
+            "input_usd": 0.09,
+            "output_usd": 0.16,
+            "cache_read_usd": 0.02,
+            "total_usd": 0.27
+          },
+          "thinking_chars": 4375,
+          "thinking_turns_count": 2,
+          "error_thinking_traces": [
+            {
+              "step_index": 6,
+              "created_at": "2026-12-20T08:44:50Z",
+              "thinking_snippet": "Structuring assumption validation checks with targeted derivative signs ensures correct differentiation between positive marginal effects and inverted ratio fallacies. Finalizing the symbolic formulation and validating diagnostic distractors guarantees full coverage of required error identifiers."
+            }
+          ],
+          "tool_calls_count": 6,
+          "tool_calls_by_name": {
+            "read_file": 1,
+            "write_file": 1,
+            "run_command": 2,
+            "edit_file": 1,
+            "finish": 1
+          },
+          "tool_errors_count": 1,
+          "failed_commands": [
+            {
+              "step_index": 6,
+              "snippet": "Created At: 2026-12-20T03:44:50-05:00\nCompleted At: 2026-12-20T03:44:54-05:00\nCommand exited with code 1.\n\nCommand output:\n[COMPILE 1/10] Compilando shard 'shard_02'...\r\n[!] Warning: Se detectó rf\"..."
+            }
+          ],
+          "steps": [
+            {
+              "step_index": 1,
+              "created_at": "2026-12-20T08:43:34Z",
+              "input_tokens": 28155,
+              "output_tokens": 112,
+              "cache_read_tokens": 0,
+              "tools": [
+                "read_file"
+              ]
+            },
+            {
+              "step_index": 3,
+              "created_at": "2026-12-20T08:43:39Z",
+              "input_tokens": 4086,
+              "output_tokens": 19277,
+              "cache_read_tokens": 28156,
+              "tools": [
+                "write_file"
+              ]
+            },
+            {
+              "step_index": 5,
+              "created_at": "2026-12-20T08:44:45Z",
+              "input_tokens": 19302,
+              "output_tokens": 193,
+              "cache_read_tokens": 32240,
+              "tools": [
+                "run_command"
+              ]
+            },
+            {
+              "step_index": 7,
+              "created_at": "2026-12-20T08:44:54Z",
+              "input_tokens": 3196,
+              "output_tokens": 1696,
+              "cache_read_tokens": 49493,
+              "tools": [
+                "edit_file"
+              ]
+            },
+            {
+              "step_index": 9,
+              "created_at": "2026-12-20T08:45:03Z",
+              "input_tokens": 3817,
+              "output_tokens": 181,
+              "cache_read_tokens": 50640,
+              "tools": [
+                "run_command"
+              ]
+            },
+            {
+              "step_index": 11,
+              "created_at": "2026-12-20T08:45:12Z",
+              "input_tokens": 2431,
+              "output_tokens": 89,
+              "cache_read_tokens": 52408,
+              "tools": [
+                "finish"
+              ]
+            }
+          ],
+          "from_v3_telemetry_snapshot": false,
+          "terminal_status": "DONE",
+          "blocked_reason": "",
+          "compile_attempts_count": 2,
+          "compile_first_passed": false,
+          "first_compile_rules": [
+            "VERIFIER-TAUTOLOGY-DETECTED",
+            "TPL-STEM-EQUATION-PARITY",
+            "TPL-D4"
+          ],
+          "category": "author",
+          "shard_id": "shard_02",
+          "spawn_step": 11,
+          "spawn_time": "2026-12-20T08:47:01Z",
+          "model": "inherit",
+          "competencies": [
+            "Hab-02"
+          ],
+          "competencies_count": 1,
+          "tokens_per_competency": 82535.0,
+          "input_tokens_per_competency": 60987.0,
+          "output_tokens_per_competency": 21548.0
+        },
+        {
+          "conversation_id": "b0532992-0569-4e29-ab30-729832274b9d",
+          "label": "Shard Author shard_04",
+          "start_time": "2026-12-20T08:43:34+00:00",
+          "end_time": "2026-12-20T08:44:37+00:00",
+          "start_iso": "2026-12-20T08:43:34+00:00",
+          "end_iso": "2026-12-20T08:44:37+00:00",
+          "duration_seconds": 63.0,
+          "duration_minutes": 1.05,
+          "turns_count": 4,
+          "input_tokens": 47294,
+          "output_tokens": 13317,
+          "cache_read_tokens": 102539,
+          "thinking_tokens": 748,
+          "active_tokens": 60611,
+          "total_tokens": 163150,
+          "cost_usd": 0.18,
+          "cost_breakdown_usd": {
+            "input_usd": 0.07,
+            "output_usd": 0.1,
+            "cache_read_usd": 0.01,
+            "total_usd": 0.18
+          },
+          "thinking_chars": 2992,
+          "thinking_turns_count": 1,
+          "error_thinking_traces": [],
+          "tool_calls_count": 4,
+          "tool_calls_by_name": {
+            "read_file": 1,
+            "write_file": 1,
+            "run_command": 1,
+            "finish": 1
+          },
+          "tool_errors_count": 0,
+          "failed_commands": [],
+          "steps": [
+            {
+              "step_index": 1,
+              "created_at": "2026-12-20T08:43:34Z",
+              "input_tokens": 28157,
+              "output_tokens": 77,
+              "cache_read_tokens": 0,
+              "tools": [
+                "read_file"
+              ]
+            },
+            {
+              "step_index": 3,
+              "created_at": "2026-12-20T08:43:39Z",
+              "input_tokens": 3584,
+              "output_tokens": 12925,
+              "cache_read_tokens": 28158,
+              "tools": [
+                "write_file"
+              ]
+            },
+            {
+              "step_index": 5,
+              "created_at": "2026-12-20T08:44:23Z",
+              "input_tokens": 12950,
+              "output_tokens": 192,
+              "cache_read_tokens": 31740,
+              "tools": [
+                "run_command"
+              ]
+            },
+            {
+              "step_index": 7,
+              "created_at": "2026-12-20T08:44:32Z",
+              "input_tokens": 2603,
+              "output_tokens": 123,
+              "cache_read_tokens": 42641,
+              "tools": [
+                "finish"
+              ]
+            }
+          ],
+          "from_v3_telemetry_snapshot": false,
+          "terminal_status": "DONE",
+          "blocked_reason": "",
+          "compile_attempts_count": 1,
+          "compile_first_passed": true,
+          "first_compile_rules": [],
+          "category": "author",
+          "shard_id": "shard_04",
+          "spawn_step": 11,
+          "spawn_time": "2026-12-20T08:47:01Z",
+          "model": "inherit",
+          "competencies": [
+            "C-02"
+          ],
+          "competencies_count": 1,
+          "tokens_per_competency": 60611.0,
+          "input_tokens_per_competency": 47294.0,
+          "output_tokens_per_competency": 13317.0
+        }
+      ],
+      "min_duration_seconds": 63.0,
+      "median_duration_seconds": 102.0,
+      "max_duration_seconds": 121.0,
+      "straggler_shard": "Shard Author shard_03",
+      "straggler_delay_vs_median": 19.0,
+      "total_input_tokens": 236261,
+      "total_output_tokens": 80098,
+      "total_author_active_tokens": 316359,
+      "total_author_cache_tokens": 763382,
+      "cost_usd": 1.01,
+      "cost_breakdown_usd": {
+        "input_usd": 0.35,
+        "output_usd": 0.6,
+        "cache_read_usd": 0.06,
+        "total_usd": 1.01
+      },
+      "avg_tokens_per_competency": 63271.8,
+      "first_compile_passed_count": 1,
+      "first_compile_total": 4,
+      "first_compile_pass_rate": 25.0,
+      "first_compile_top_rules": [
+        [
+          "TPL-STEM-EQUATION-PARITY",
+          2
+        ],
+        [
+          "TPL-DYNAMIC-RATIONALE",
+          1
+        ],
+        [
+          "VERIFIER-TAUTOLOGY-DETECTED",
+          1
+        ],
+        [
+          "TPL-D4",
+          1
+        ]
+      ]
+    },
+    "stage_3b_repairs": {
+      "repairs_count": 0,
+      "repairs": [],
+      "total_repair_rounds": 0,
+      "repair_rounds": [],
+      "blocked_repairs_count": 0,
+      "done_repairs_count": 0,
+      "min_duration_seconds": 0.0,
+      "median_duration_seconds": 0.0,
+      "max_duration_seconds": 0.0,
+      "total_input_tokens": 0,
+      "total_output_tokens": 0,
+      "total_active_tokens": 0,
+      "total_cache_tokens": 0,
+      "cost_usd": 0.0,
+      "cost_breakdown_usd": {
+        "input_usd": 0.0,
+        "output_usd": 0.0,
+        "cache_read_usd": 0.0,
+        "total_usd": 0.0
+      },
+      "slowest_repair": "N/A"
+    },
+    "stage_5_judges": {
+      "judges_count": 3,
+      "judge_waves_count": 1,
+      "judges": [
+        {
+          "conversation_id": "562b1c73-310f-4558-8f40-262eb42b946a",
+          "label": "Blind Judge 01",
+          "start_time": "2026-12-20T08:45:51+00:00",
+          "end_time": "2026-12-20T08:46:53+00:00",
+          "start_iso": "2026-12-20T08:45:51+00:00",
+          "end_iso": "2026-12-20T08:46:53+00:00",
+          "duration_seconds": 62.0,
+          "duration_minutes": 1.03,
+          "turns_count": 4,
+          "input_tokens": 43051,
+          "output_tokens": 15427,
+          "cache_read_tokens": 61535,
+          "thinking_tokens": 1487,
+          "active_tokens": 58478,
+          "total_tokens": 120013,
+          "cost_usd": 0.18,
+          "cost_breakdown_usd": {
+            "input_usd": 0.06,
+            "output_usd": 0.12,
+            "cache_read_usd": 0.0,
+            "total_usd": 0.18
+          },
+          "thinking_chars": 5950,
+          "thinking_turns_count": 1,
+          "error_thinking_traces": [],
+          "tool_calls_count": 4,
+          "tool_calls_by_name": {
+            "read_file": 2,
+            "write_file": 1,
+            "finish": 1
+          },
+          "tool_errors_count": 0,
+          "failed_commands": [],
+          "steps": [
+            {
+              "step_index": 1,
+              "created_at": "2026-12-20T08:45:51Z",
+              "input_tokens": 12213,
+              "output_tokens": 239,
+              "cache_read_tokens": 0,
+              "tools": [
+                "read_file"
+              ]
+            },
+            {
+              "step_index": 3,
+              "created_at": "2026-12-20T08:45:58Z",
+              "input_tokens": 13191,
+              "output_tokens": 98,
+              "cache_read_tokens": 12214,
+              "tools": [
+                "read_file"
+              ]
+            },
+            {
+              "step_index": 5,
+              "created_at": "2026-12-20T08:46:04Z",
+              "input_tokens": 2611,
+              "output_tokens": 15011,
+              "cache_read_tokens": 23356,
+              "tools": [
+                "write_file"
+              ]
+            },
+            {
+              "step_index": 7,
+              "created_at": "2026-12-20T08:46:49Z",
+              "input_tokens": 15036,
+              "output_tokens": 79,
+              "cache_read_tokens": 25965,
+              "tools": [
+                "finish"
+              ]
+            }
+          ],
+          "from_v3_telemetry_snapshot": false,
+          "terminal_status": "DONE",
+          "blocked_reason": "",
+          "compile_attempts_count": 0,
+          "compile_first_passed": null,
+          "first_compile_rules": [],
+          "category": "judge",
+          "shard_id": null,
+          "spawn_step": 11,
+          "spawn_time": "2026-12-20T08:47:01Z",
+          "model": "inherit",
+          "competencies": [],
+          "competencies_count": 0,
+          "tokens_per_competency": 0.0
+        },
+        {
+          "conversation_id": "ba59921f-1965-4a54-90f7-91d5aaf9bf1e",
+          "label": "Blind Judge 02",
+          "start_time": "2026-12-20T08:45:51+00:00",
+          "end_time": "2026-12-20T08:46:38+00:00",
+          "start_iso": "2026-12-20T08:45:51+00:00",
+          "end_iso": "2026-12-20T08:46:38+00:00",
+          "duration_seconds": 47.0,
+          "duration_minutes": 0.78,
+          "turns_count": 3,
+          "input_tokens": 36028,
+          "output_tokens": 12162,
+          "cache_read_tokens": 36299,
+          "thinking_tokens": 1287,
+          "active_tokens": 48190,
+          "total_tokens": 84489,
+          "cost_usd": 0.15,
+          "cost_breakdown_usd": {
+            "input_usd": 0.05,
+            "output_usd": 0.09,
+            "cache_read_usd": 0.0,
+            "total_usd": 0.15
+          },
+          "thinking_chars": 5149,
+          "thinking_turns_count": 1,
+          "error_thinking_traces": [],
+          "tool_calls_count": 3,
+          "tool_calls_by_name": {
+            "read_file": 1,
+            "write_file": 1,
+            "finish": 1
+          },
+          "tool_errors_count": 0,
+          "failed_commands": [],
+          "steps": [
+            {
+              "step_index": 1,
+              "created_at": "2026-12-20T08:45:51Z",
+              "input_tokens": 12206,
+              "output_tokens": 167,
+              "cache_read_tokens": 0,
+              "tools": [
+                "read_file"
+              ]
+            },
+            {
+              "step_index": 3,
+              "created_at": "2026-12-20T08:45:57Z",
+              "input_tokens": 11887,
+              "output_tokens": 11910,
+              "cache_read_tokens": 12207,
+              "tools": [
+                "write_file"
+              ]
+            },
+            {
+              "step_index": 5,
+              "created_at": "2026-12-20T08:46:34Z",
+              "input_tokens": 11935,
+              "output_tokens": 85,
+              "cache_read_tokens": 24092,
+              "tools": [
+                "finish"
+              ]
+            }
+          ],
+          "from_v3_telemetry_snapshot": false,
+          "terminal_status": "DONE",
+          "blocked_reason": "",
+          "compile_attempts_count": 0,
+          "compile_first_passed": null,
+          "first_compile_rules": [],
+          "category": "judge",
+          "shard_id": null,
+          "spawn_step": 11,
+          "spawn_time": "2026-12-20T08:47:01Z",
+          "model": "inherit",
+          "competencies": [],
+          "competencies_count": 0,
+          "tokens_per_competency": 0.0
+        },
+        {
+          "conversation_id": "812d70c1-f631-49b0-bd41-13d701f40c0b",
+          "label": "Blind Judge 03",
+          "start_time": "2026-12-20T08:45:51+00:00",
+          "end_time": "2026-12-20T08:46:41+00:00",
+          "start_iso": "2026-12-20T08:45:51+00:00",
+          "end_iso": "2026-12-20T08:46:41+00:00",
+          "duration_seconds": 50.0,
+          "duration_minutes": 0.83,
+          "turns_count": 3,
+          "input_tokens": 38049,
+          "output_tokens": 13229,
+          "cache_read_tokens": 37342,
+          "thinking_tokens": 1465,
+          "active_tokens": 51278,
+          "total_tokens": 88620,
+          "cost_usd": 0.16,
+          "cost_breakdown_usd": {
+            "input_usd": 0.06,
+            "output_usd": 0.1,
+            "cache_read_usd": 0.0,
+            "total_usd": 0.16
+          },
+          "thinking_chars": 5862,
+          "thinking_turns_count": 1,
+          "error_thinking_traces": [],
+          "tool_calls_count": 3,
+          "tool_calls_by_name": {
+            "read_file": 1,
+            "write_file": 1,
+            "finish": 1
+          },
+          "tool_errors_count": 0,
+          "failed_commands": [],
+          "steps": [
+            {
+              "step_index": 1,
+              "created_at": "2026-12-20T08:45:51Z",
+              "input_tokens": 12213,
+              "output_tokens": 238,
+              "cache_read_tokens": 0,
+              "tools": [
+                "read_file"
+              ]
+            },
+            {
+              "step_index": 3,
+              "created_at": "2026-12-20T08:45:54Z",
+              "input_tokens": 12916,
+              "output_tokens": 12895,
+              "cache_read_tokens": 12214,
+              "tools": [
+                "write_file"
+              ]
+            },
+            {
+              "step_index": 5,
+              "created_at": "2026-12-20T08:46:33Z",
+              "input_tokens": 12920,
+              "output_tokens": 96,
+              "cache_read_tokens": 25128,
+              "tools": [
+                "finish"
+              ]
+            }
+          ],
+          "from_v3_telemetry_snapshot": false,
+          "terminal_status": "DONE",
+          "blocked_reason": "",
+          "compile_attempts_count": 0,
+          "compile_first_passed": null,
+          "first_compile_rules": [],
+          "category": "judge",
+          "shard_id": null,
+          "spawn_step": 11,
+          "spawn_time": "2026-12-20T08:47:01Z",
+          "model": "inherit",
+          "competencies": [],
+          "competencies_count": 0,
+          "tokens_per_competency": 0.0
+        }
+      ],
+      "max_judge_duration": 62.0,
+      "total_input_tokens": 117128,
+      "total_output_tokens": 40818,
+      "total_active_tokens": 157946,
+      "total_cache_tokens": 135176,
+      "cost_usd": 0.49,
+      "cost_breakdown_usd": {
+        "input_usd": 0.18,
+        "output_usd": 0.31,
+        "cache_read_usd": 0.01,
+        "total_usd": 0.49
+      },
+      "repairs_count": 0,
+      "repairs": [],
+      "passed_first_attempt": true,
+      "has_rejudge": false,
+      "round_1_passed": true,
+      "round_1_discrepancies_count": 0,
+      "round_1_flaw_detected_count": 0,
+      "round_1_kernel_override_count": 0,
+      "round_1_agreement_rate": null,
+      "final_passed": true,
+      "rounds_history": [
+        {
+          "round": 1,
+          "timestamp": "2026-12-20T08:46:55.274380+00:00",
+          "passed": true,
+          "failed": 0,
+          "failed_shards": [],
+          "rejudged_shards": []
+        }
+      ],
+      "agreement_rate": 1.0,
+      "discrepancies_count": 0,
+      "badge": "✅ 100% ACUERDO AL PRIMER INTENTO (52/52 REACTIVOS)",
+      "batch_items_count": 52,
+      "initial_errors_count": 0,
+      "repair_iterations": 0,
+      "supervisor_interventions_count": 0,
+      "infra_interventions_count": 0,
+      "summary_desc": "Los 3 Blind Judges evaluaron el lote estratificado de 52 reactivos en 1 turno de razonamiento puro cada uno (0 búsquedas web, 100% aislamiento epistémico), logrando un acuerdo psicométrico del 100.0% (52/52) con 0 discrepancias frente al ground truth.",
+      "actions_taken": [
+        "1. **Arbitraje Ciego (`05b_judge_compare.json`)**: 52/52 acuerdos (`100.0% agreement rate`, `0 discrepancias`)."
+      ]
+    }
+  },
+  "orchestrator_audit": {
+    "metrics": {
+      "conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+      "label": "Director (Orchestrator)",
+      "start_time": "2026-12-20T08:39:37+00:00",
+      "end_time": "2026-12-20T08:47:13+00:00",
+      "start_iso": "2026-12-20T08:39:37+00:00",
+      "end_iso": "2026-12-20T08:47:13+00:00",
+      "duration_seconds": 456.0,
+      "duration_minutes": 7.6,
+      "turns_count": 9,
+      "input_tokens": 111032,
+      "output_tokens": 6171,
+      "cache_read_tokens": 162053,
+      "thinking_tokens": 347,
+      "active_tokens": 117203,
+      "total_tokens": 279256,
+      "cost_usd": 0.22,
+      "cost_breakdown_usd": {
+        "input_usd": 0.17,
+        "output_usd": 0.05,
+        "cache_read_usd": 0.01,
+        "total_usd": 0.22
+      },
+      "thinking_chars": 1392,
+      "thinking_turns_count": 5,
+      "error_thinking_traces": [
+        {
+          "step_index": 6,
+          "created_at": "2026-12-20T08:39:47Z",
+          "thinking_snippet": "e bootstrap stage immediately. Initial hypothesis pointed toward a standard multi-stage run, but directives require strictly restricting the first turn to the bootstrap flag alongside the specified course identifier, title, source document path, mapreduce mode, and standard granularity parameters."
+        }
+      ],
+      "tool_calls_count": 12,
+      "tool_calls_by_name": {
+        "update_focus": 6,
+        "read_file": 2,
+        "run_command": 3,
+        "run_workflow": 1
+      },
+      "tool_errors_count": 1,
+      "failed_commands": [
+        {
+          "step_index": 6,
+          "snippet": "Created At: 2026-12-20T03:39:47-05:00\nCompleted At: 2026-12-20T03:39:49-05:00\nCommand exited with code 1.\n\nCommand output:\n\r\n[FATAL ERROR] Pipeline terminated:\r\n{\r\n  \"status\": \"failed\",\r\n  \"stage\": \"b"
+        }
+      ],
+      "steps": [
+        {
+          "step_index": 1,
+          "created_at": "2026-12-20T08:39:37Z",
+          "input_tokens": 18357,
+          "output_tokens": 237,
+          "cache_read_tokens": 0,
+          "tools": [
+            "update_focus",
+            "read_file"
+          ]
+        },
+        {
+          "step_index": 4,
+          "created_at": "2026-12-20T08:39:41Z",
+          "input_tokens": 13078,
+          "output_tokens": 455,
+          "cache_read_tokens": 18358,
+          "tools": [
+            "update_focus",
+            "run_command"
+          ]
+        },
+        {
+          "step_index": 7,
+          "created_at": "2026-12-20T08:39:49Z",
+          "input_tokens": 2744,
+          "output_tokens": 369,
+          "cache_read_tokens": 29387,
+          "tools": []
+        },
+        {
+          "step_index": 1,
+          "created_at": "2026-12-20T08:41:44Z",
+          "input_tokens": 18359,
+          "output_tokens": 282,
+          "cache_read_tokens": 0,
+          "tools": [
+            "update_focus",
+            "read_file"
+          ]
+        },
+        {
+          "step_index": 4,
+          "created_at": "2026-12-20T08:41:49Z",
+          "input_tokens": 13123,
+          "output_tokens": 644,
+          "cache_read_tokens": 18360,
+          "tools": [
+            "update_focus",
+            "run_command"
+          ]
+        },
+        {
+          "step_index": 7,
+          "created_at": "2026-12-20T08:41:58Z",
+          "input_tokens": 3208,
+          "output_tokens": 514,
+          "cache_read_tokens": 29434,
+          "tools": [
+            "update_focus",
+            "run_workflow"
+          ]
+        },
+        {
+          "step_index": 10,
+          "created_at": "2026-12-20T08:42:03Z",
+          "input_tokens": 2720,
+          "output_tokens": 202,
+          "cache_read_tokens": 30593,
+          "tools": []
+        },
+        {
+          "step_index": 12,
+          "created_at": "2026-12-20T08:47:01Z",
+          "input_tokens": 35920,
+          "output_tokens": 319,
+          "cache_read_tokens": 0,
+          "tools": [
+            "update_focus",
+            "run_command"
+          ]
+        },
+        {
+          "step_index": 15,
+          "created_at": "2026-12-20T08:47:13Z",
+          "input_tokens": 3523,
+          "output_tokens": 3149,
+          "cache_read_tokens": 35921,
+          "tools": []
+        }
+      ],
+      "from_v3_telemetry_snapshot": false,
+      "terminal_status": "UNKNOWN",
+      "blocked_reason": "",
+      "compile_attempts_count": 0,
+      "compile_first_passed": null,
+      "first_compile_rules": []
+    },
+    "time_decomposition": {
+      "cli_execution_seconds": 14.0,
+      "cli_execution_minutes": 0.23,
+      "supervisor_repair_seconds": 0.0,
+      "supervisor_repair_minutes": 0.0,
+      "barrier_wait_seconds": 298.0,
+      "barrier_wait_minutes": 4.97,
+      "model_thinking_seconds": 29.0,
+      "model_thinking_minutes": 0.48,
+      "total_tracked_seconds": 341.0
+    },
+    "interventions_count": 0,
+    "interventions": [],
+    "frictions": {
+      "hook_denials_count": 0,
+      "hook_denials": [],
+      "malformed_tool_calls_count": 0,
+      "malformed_tool_calls": [],
+      "run_workflow_count": 1,
+      "legacy_invoke_subagent_count": 0,
+      "legacy_manage_kill_count": 0,
+      "is_hybrid_workflow_fallback": false
+    }
+  },
+  "bottlenecks": [],
+  "subagents": [
+    {
+      "conversation_id": "340307ef-d314-4671-89ae-53821c0ee117",
+      "label": "Cognitive Task Analysis Architect part_01",
+      "start_time": "2026-12-20T08:42:03+00:00",
+      "end_time": "2026-12-20T08:43:04+00:00",
+      "start_iso": "2026-12-20T08:42:03+00:00",
+      "end_iso": "2026-12-20T08:43:04+00:00",
+      "duration_seconds": 61.0,
+      "duration_minutes": 1.02,
+      "turns_count": 4,
+      "input_tokens": 30537,
+      "output_tokens": 8936,
+      "cache_read_tokens": 58936,
+      "thinking_tokens": 607,
+      "active_tokens": 39473,
+      "total_tokens": 98409,
+      "cost_usd": 0.12,
+      "cost_breakdown_usd": {
+        "input_usd": 0.05,
+        "output_usd": 0.07,
+        "cache_read_usd": 0.0,
+        "total_usd": 0.12
+      },
+      "thinking_chars": 2430,
+      "thinking_turns_count": 1,
+      "error_thinking_traces": [],
+      "tool_calls_count": 4,
+      "tool_calls_by_name": {
+        "read_file": 1,
+        "write_file": 1,
+        "run_command": 1,
+        "finish": 1
+      },
+      "tool_errors_count": 0,
+      "failed_commands": [],
+      "steps": [
+        {
+          "step_index": 1,
+          "created_at": "2026-12-20T08:42:04Z",
+          "input_tokens": 13235,
+          "output_tokens": 274,
+          "cache_read_tokens": 0,
+          "tools": [
+            "read_file"
+          ]
+        },
+        {
+          "step_index": 3,
+          "created_at": "2026-12-20T08:42:09Z",
+          "input_tokens": 6531,
+          "output_tokens": 8194,
+          "cache_read_tokens": 13236,
+          "tools": [
+            "write_file"
+          ]
+        },
+        {
+          "step_index": 5,
+          "created_at": "2026-12-20T08:42:45Z",
+          "input_tokens": 8219,
+          "output_tokens": 258,
+          "cache_read_tokens": 19765,
+          "tools": [
+            "run_command"
+          ]
+        },
+        {
+          "step_index": 7,
+          "created_at": "2026-12-20T08:42:56Z",
+          "input_tokens": 2552,
+          "output_tokens": 210,
+          "cache_read_tokens": 25935,
+          "tools": [
+            "finish"
+          ]
+        }
+      ],
+      "from_v3_telemetry_snapshot": false,
+      "terminal_status": "DONE",
+      "blocked_reason": "",
+      "compile_attempts_count": 0,
+      "compile_first_passed": null,
+      "first_compile_rules": [],
+      "category": "cta_mapper",
+      "shard_id": null,
+      "spawn_step": 11,
+      "spawn_time": "2026-12-20T08:47:01Z",
+      "model": "inherit",
+      "competencies": [],
+      "competencies_count": 0,
+      "tokens_per_competency": 0.0
+    },
+    {
+      "conversation_id": "5aa89a09-2530-4a2b-8c6b-d2f195a4dfd3",
+      "label": "CTA Harmonizer",
+      "start_time": "2026-12-20T08:43:05+00:00",
+      "end_time": "2026-12-20T08:43:29+00:00",
+      "start_iso": "2026-12-20T08:43:05+00:00",
+      "end_iso": "2026-12-20T08:43:29+00:00",
+      "duration_seconds": 24.0,
+      "duration_minutes": 0.4,
+      "turns_count": 4,
+      "input_tokens": 21774,
+      "output_tokens": 1332,
+      "cache_read_tokens": 42243,
+      "thinking_tokens": 71,
+      "active_tokens": 23106,
+      "total_tokens": 65349,
+      "cost_usd": 0.05,
+      "cost_breakdown_usd": {
+        "input_usd": 0.03,
+        "output_usd": 0.01,
+        "cache_read_usd": 0.0,
+        "total_usd": 0.05
+      },
+      "thinking_chars": 284,
+      "thinking_turns_count": 1,
+      "error_thinking_traces": [],
+      "tool_calls_count": 5,
+      "tool_calls_by_name": {
+        "read_file": 2,
+        "write_file": 1,
+        "run_command": 1,
+        "finish": 1
+      },
+      "tool_errors_count": 0,
+      "failed_commands": [],
+      "steps": [
+        {
+          "step_index": 1,
+          "created_at": "2026-12-20T08:43:05Z",
+          "input_tokens": 12313,
+          "output_tokens": 239,
+          "cache_read_tokens": 0,
+          "tools": [
+            "read_file",
+            "read_file"
+          ]
+        },
+        {
+          "step_index": 4,
+          "created_at": "2026-12-20T08:43:10Z",
+          "input_tokens": 4300,
+          "output_tokens": 776,
+          "cache_read_tokens": 12314,
+          "tools": [
+            "write_file"
+          ]
+        },
+        {
+          "step_index": 6,
+          "created_at": "2026-12-20T08:43:18Z",
+          "input_tokens": 2848,
+          "output_tokens": 199,
+          "cache_read_tokens": 14565,
+          "tools": [
+            "run_command"
+          ]
+        },
+        {
+          "step_index": 8,
+          "created_at": "2026-12-20T08:43:25Z",
+          "input_tokens": 2313,
+          "output_tokens": 118,
+          "cache_read_tokens": 15364,
+          "tools": [
+            "finish"
+          ]
+        }
+      ],
+      "from_v3_telemetry_snapshot": false,
+      "terminal_status": "DONE",
+      "blocked_reason": "",
+      "compile_attempts_count": 0,
+      "compile_first_passed": null,
+      "first_compile_rules": [],
+      "category": "cta_harmonizer",
+      "shard_id": null,
+      "spawn_step": 11,
+      "spawn_time": "2026-12-20T08:47:01Z",
+      "model": "inherit",
+      "competencies": [],
+      "competencies_count": 0,
+      "tokens_per_competency": 0.0
+    },
+    {
+      "conversation_id": "c3c622fe-19b1-464d-bcd0-7ecec1c4a689",
+      "label": "Shard Author shard_03",
+      "start_time": "2026-12-20T08:43:34+00:00",
+      "end_time": "2026-12-20T08:45:35+00:00",
+      "start_iso": "2026-12-20T08:43:34+00:00",
+      "end_iso": "2026-12-20T08:45:35+00:00",
+      "duration_seconds": 121.0,
+      "duration_minutes": 2.02,
+      "turns_count": 6,
+      "input_tokens": 67250,
+      "output_tokens": 25534,
+      "cache_read_tokens": 237353,
+      "thinking_tokens": 960,
+      "active_tokens": 92784,
+      "total_tokens": 330137,
+      "cost_usd": 0.31,
+      "cost_breakdown_usd": {
+        "input_usd": 0.1,
+        "output_usd": 0.19,
+        "cache_read_usd": 0.02,
+        "total_usd": 0.31
+      },
+      "thinking_chars": 3841,
+      "thinking_turns_count": 1,
+      "error_thinking_traces": [
+        {
+          "step_index": 6,
+          "created_at": "2026-12-20T08:45:09Z",
+          "thinking_snippet": "irming local asymptotic stability. Fallacy generation requires inverting this sign to posit positive feedback loops and monotonic divergence. Formulating the symbolic input mode for fundamental accumulation dynamics requires standardizing the independent variable to align with parsing constraints."
+        }
+      ],
+      "tool_calls_count": 6,
+      "tool_calls_by_name": {
+        "read_file": 1,
+        "write_file": 1,
+        "run_command": 2,
+        "edit_file": 1,
+        "finish": 1
+      },
+      "tool_errors_count": 1,
+      "failed_commands": [
+        {
+          "step_index": 6,
+          "snippet": "Created At: 2026-12-20T03:45:09-05:00\nCompleted At: 2026-12-20T03:45:17-05:00\nCommand exited with code 1.\n\nCommand output:\n[COMPILE 1/10] Compilando shard 'shard_03'...\r\nINFO: [AUTO-FIXED] [TPL-ORPHAN"
+        }
+      ],
+      "steps": [
+        {
+          "step_index": 1,
+          "created_at": "2026-12-20T08:43:34Z",
+          "input_tokens": 28149,
+          "output_tokens": 117,
+          "cache_read_tokens": 0,
+          "tools": [
+            "read_file"
+          ]
+        },
+        {
+          "step_index": 3,
+          "created_at": "2026-12-20T08:43:38Z",
+          "input_tokens": 6459,
+          "output_tokens": 24560,
+          "cache_read_tokens": 28150,
+          "tools": [
+            "write_file"
+          ]
+        },
+        {
+          "step_index": 5,
+          "created_at": "2026-12-20T08:45:02Z",
+          "input_tokens": 24585,
+          "output_tokens": 193,
+          "cache_read_tokens": 34607,
+          "tools": [
+            "run_command"
+          ]
+        },
+        {
+          "step_index": 7,
+          "created_at": "2026-12-20T08:45:17Z",
+          "input_tokens": 3169,
+          "output_tokens": 362,
+          "cache_read_tokens": 57143,
+          "tools": [
+            "edit_file"
+          ]
+        },
+        {
+          "step_index": 9,
+          "created_at": "2026-12-20T08:45:22Z",
+          "input_tokens": 2483,
+          "output_tokens": 184,
+          "cache_read_tokens": 58263,
+          "tools": [
+            "run_command"
+          ]
+        },
+        {
+          "step_index": 11,
+          "created_at": "2026-12-20T08:45:34Z",
+          "input_tokens": 2405,
+          "output_tokens": 118,
+          "cache_read_tokens": 59190,
+          "tools": [
+            "finish"
+          ]
+        }
+      ],
+      "from_v3_telemetry_snapshot": false,
+      "terminal_status": "DONE",
+      "blocked_reason": "",
+      "compile_attempts_count": 2,
+      "compile_first_passed": false,
+      "first_compile_rules": [
+        "TPL-DYNAMIC-RATIONALE"
+      ],
+      "category": "author",
+      "shard_id": "shard_03",
+      "spawn_step": 11,
+      "spawn_time": "2026-12-20T08:47:01Z",
+      "model": "inherit",
+      "competencies": [
+        "H-01",
+        "C-01"
+      ],
+      "competencies_count": 2,
+      "tokens_per_competency": 46392.0,
+      "input_tokens_per_competency": 33625.0,
+      "output_tokens_per_competency": 12767.0
+    },
+    {
+      "conversation_id": "016cfd87-51db-40b4-9f11-e9561abc1ed3",
+      "label": "Shard Author shard_01",
+      "start_time": "2026-12-20T08:43:34+00:00",
+      "end_time": "2026-12-20T08:45:09+00:00",
+      "start_iso": "2026-12-20T08:43:34+00:00",
+      "end_iso": "2026-12-20T08:45:09+00:00",
+      "duration_seconds": 95.0,
+      "duration_minutes": 1.58,
+      "turns_count": 6,
+      "input_tokens": 60730,
+      "output_tokens": 19699,
+      "cache_read_tokens": 210553,
+      "thinking_tokens": 1111,
+      "active_tokens": 80429,
+      "total_tokens": 290982,
+      "cost_usd": 0.25,
+      "cost_breakdown_usd": {
+        "input_usd": 0.09,
+        "output_usd": 0.15,
+        "cache_read_usd": 0.02,
+        "total_usd": 0.25
+      },
+      "thinking_chars": 4449,
+      "thinking_turns_count": 2,
+      "error_thinking_traces": [
+        {
+          "step_index": 6,
+          "created_at": "2026-12-20T08:44:43Z",
+          "thinking_snippet": "e sixth proof graph verifies backward recovery of original dynamics. Mapping specific fallacies to distractor nodes ensures distinct algebraic errors across the rationale set. Verifying rationale length constraints and masking parameters guarantees compliance with structural uniqueness thresholds."
+        }
+      ],
+      "tool_calls_count": 6,
+      "tool_calls_by_name": {
+        "read_file": 1,
+        "write_file": 1,
+        "run_command": 2,
+        "edit_file": 1,
+        "finish": 1
+      },
+      "tool_errors_count": 1,
+      "failed_commands": [
+        {
+          "step_index": 6,
+          "snippet": "Created At: 2026-12-20T03:44:43-05:00\nCompleted At: 2026-12-20T03:44:48-05:00\nCommand exited with code 1.\n\nCommand output:\n[COMPILE 1/10] Compilando shard 'shard_01'...\r\n[!] Warning: Se detectó rf\"..."
+        }
+      ],
+      "steps": [
+        {
+          "step_index": 1,
+          "created_at": "2026-12-20T08:43:34Z",
+          "input_tokens": 28148,
+          "output_tokens": 140,
+          "cache_read_tokens": 0,
+          "tools": [
+            "read_file"
+          ]
+        },
+        {
+          "step_index": 3,
+          "created_at": "2026-12-20T08:43:38Z",
+          "input_tokens": 4370,
+          "output_tokens": 18026,
+          "cache_read_tokens": 28149,
+          "tools": [
+            "write_file"
+          ]
+        },
+        {
+          "step_index": 5,
+          "created_at": "2026-12-20T08:44:39Z",
+          "input_tokens": 18051,
+          "output_tokens": 206,
+          "cache_read_tokens": 32517,
+          "tools": [
+            "run_command"
+          ]
+        },
+        {
+          "step_index": 7,
+          "created_at": "2026-12-20T08:44:48Z",
+          "input_tokens": 3704,
+          "output_tokens": 948,
+          "cache_read_tokens": 48519,
+          "tools": [
+            "edit_file"
+          ]
+        },
+        {
+          "step_index": 9,
+          "created_at": "2026-12-20T08:44:56Z",
+          "input_tokens": 3069,
+          "output_tokens": 198,
+          "cache_read_tokens": 50174,
+          "tools": [
+            "run_command"
+          ]
+        },
+        {
+          "step_index": 11,
+          "created_at": "2026-12-20T08:45:05Z",
+          "input_tokens": 3388,
+          "output_tokens": 181,
+          "cache_read_tokens": 51194,
+          "tools": [
+            "finish"
+          ]
+        }
+      ],
+      "from_v3_telemetry_snapshot": false,
+      "terminal_status": "DONE",
+      "blocked_reason": "",
+      "compile_attempts_count": 2,
+      "compile_first_passed": false,
+      "first_compile_rules": [
+        "TPL-STEM-EQUATION-PARITY"
+      ],
+      "category": "author",
+      "shard_id": "shard_01",
+      "spawn_step": 11,
+      "spawn_time": "2026-12-20T08:47:01Z",
+      "model": "inherit",
+      "competencies": [
+        "Hab-01"
+      ],
+      "competencies_count": 1,
+      "tokens_per_competency": 80429.0,
+      "input_tokens_per_competency": 60730.0,
+      "output_tokens_per_competency": 19699.0
+    },
+    {
+      "conversation_id": "aa751383-fc6d-4d03-b2e5-87f81c04b17e",
+      "label": "Shard Author shard_02",
+      "start_time": "2026-12-20T08:43:34+00:00",
+      "end_time": "2026-12-20T08:45:16+00:00",
+      "start_iso": "2026-12-20T08:43:34+00:00",
+      "end_iso": "2026-12-20T08:45:16+00:00",
+      "duration_seconds": 102.0,
+      "duration_minutes": 1.7,
+      "turns_count": 6,
+      "input_tokens": 60987,
+      "output_tokens": 21548,
+      "cache_read_tokens": 212937,
+      "thinking_tokens": 1093,
+      "active_tokens": 82535,
+      "total_tokens": 295472,
+      "cost_usd": 0.27,
+      "cost_breakdown_usd": {
+        "input_usd": 0.09,
+        "output_usd": 0.16,
+        "cache_read_usd": 0.02,
+        "total_usd": 0.27
+      },
+      "thinking_chars": 4375,
+      "thinking_turns_count": 2,
+      "error_thinking_traces": [
+        {
+          "step_index": 6,
+          "created_at": "2026-12-20T08:44:50Z",
+          "thinking_snippet": "Structuring assumption validation checks with targeted derivative signs ensures correct differentiation between positive marginal effects and inverted ratio fallacies. Finalizing the symbolic formulation and validating diagnostic distractors guarantees full coverage of required error identifiers."
+        }
+      ],
+      "tool_calls_count": 6,
+      "tool_calls_by_name": {
+        "read_file": 1,
+        "write_file": 1,
+        "run_command": 2,
+        "edit_file": 1,
+        "finish": 1
+      },
+      "tool_errors_count": 1,
+      "failed_commands": [
+        {
+          "step_index": 6,
+          "snippet": "Created At: 2026-12-20T03:44:50-05:00\nCompleted At: 2026-12-20T03:44:54-05:00\nCommand exited with code 1.\n\nCommand output:\n[COMPILE 1/10] Compilando shard 'shard_02'...\r\n[!] Warning: Se detectó rf\"..."
+        }
+      ],
+      "steps": [
+        {
+          "step_index": 1,
+          "created_at": "2026-12-20T08:43:34Z",
+          "input_tokens": 28155,
+          "output_tokens": 112,
+          "cache_read_tokens": 0,
+          "tools": [
+            "read_file"
+          ]
+        },
+        {
+          "step_index": 3,
+          "created_at": "2026-12-20T08:43:39Z",
+          "input_tokens": 4086,
+          "output_tokens": 19277,
+          "cache_read_tokens": 28156,
+          "tools": [
+            "write_file"
+          ]
+        },
+        {
+          "step_index": 5,
+          "created_at": "2026-12-20T08:44:45Z",
+          "input_tokens": 19302,
+          "output_tokens": 193,
+          "cache_read_tokens": 32240,
+          "tools": [
+            "run_command"
+          ]
+        },
+        {
+          "step_index": 7,
+          "created_at": "2026-12-20T08:44:54Z",
+          "input_tokens": 3196,
+          "output_tokens": 1696,
+          "cache_read_tokens": 49493,
+          "tools": [
+            "edit_file"
+          ]
+        },
+        {
+          "step_index": 9,
+          "created_at": "2026-12-20T08:45:03Z",
+          "input_tokens": 3817,
+          "output_tokens": 181,
+          "cache_read_tokens": 50640,
+          "tools": [
+            "run_command"
+          ]
+        },
+        {
+          "step_index": 11,
+          "created_at": "2026-12-20T08:45:12Z",
+          "input_tokens": 2431,
+          "output_tokens": 89,
+          "cache_read_tokens": 52408,
+          "tools": [
+            "finish"
+          ]
+        }
+      ],
+      "from_v3_telemetry_snapshot": false,
+      "terminal_status": "DONE",
+      "blocked_reason": "",
+      "compile_attempts_count": 2,
+      "compile_first_passed": false,
+      "first_compile_rules": [
+        "VERIFIER-TAUTOLOGY-DETECTED",
+        "TPL-STEM-EQUATION-PARITY",
+        "TPL-D4"
+      ],
+      "category": "author",
+      "shard_id": "shard_02",
+      "spawn_step": 11,
+      "spawn_time": "2026-12-20T08:47:01Z",
+      "model": "inherit",
+      "competencies": [
+        "Hab-02"
+      ],
+      "competencies_count": 1,
+      "tokens_per_competency": 82535.0,
+      "input_tokens_per_competency": 60987.0,
+      "output_tokens_per_competency": 21548.0
+    },
+    {
+      "conversation_id": "b0532992-0569-4e29-ab30-729832274b9d",
+      "label": "Shard Author shard_04",
+      "start_time": "2026-12-20T08:43:34+00:00",
+      "end_time": "2026-12-20T08:44:37+00:00",
+      "start_iso": "2026-12-20T08:43:34+00:00",
+      "end_iso": "2026-12-20T08:44:37+00:00",
+      "duration_seconds": 63.0,
+      "duration_minutes": 1.05,
+      "turns_count": 4,
+      "input_tokens": 47294,
+      "output_tokens": 13317,
+      "cache_read_tokens": 102539,
+      "thinking_tokens": 748,
+      "active_tokens": 60611,
+      "total_tokens": 163150,
+      "cost_usd": 0.18,
+      "cost_breakdown_usd": {
+        "input_usd": 0.07,
+        "output_usd": 0.1,
+        "cache_read_usd": 0.01,
+        "total_usd": 0.18
+      },
+      "thinking_chars": 2992,
+      "thinking_turns_count": 1,
+      "error_thinking_traces": [],
+      "tool_calls_count": 4,
+      "tool_calls_by_name": {
+        "read_file": 1,
+        "write_file": 1,
+        "run_command": 1,
+        "finish": 1
+      },
+      "tool_errors_count": 0,
+      "failed_commands": [],
+      "steps": [
+        {
+          "step_index": 1,
+          "created_at": "2026-12-20T08:43:34Z",
+          "input_tokens": 28157,
+          "output_tokens": 77,
+          "cache_read_tokens": 0,
+          "tools": [
+            "read_file"
+          ]
+        },
+        {
+          "step_index": 3,
+          "created_at": "2026-12-20T08:43:39Z",
+          "input_tokens": 3584,
+          "output_tokens": 12925,
+          "cache_read_tokens": 28158,
+          "tools": [
+            "write_file"
+          ]
+        },
+        {
+          "step_index": 5,
+          "created_at": "2026-12-20T08:44:23Z",
+          "input_tokens": 12950,
+          "output_tokens": 192,
+          "cache_read_tokens": 31740,
+          "tools": [
+            "run_command"
+          ]
+        },
+        {
+          "step_index": 7,
+          "created_at": "2026-12-20T08:44:32Z",
+          "input_tokens": 2603,
+          "output_tokens": 123,
+          "cache_read_tokens": 42641,
+          "tools": [
+            "finish"
+          ]
+        }
+      ],
+      "from_v3_telemetry_snapshot": false,
+      "terminal_status": "DONE",
+      "blocked_reason": "",
+      "compile_attempts_count": 1,
+      "compile_first_passed": true,
+      "first_compile_rules": [],
+      "category": "author",
+      "shard_id": "shard_04",
+      "spawn_step": 11,
+      "spawn_time": "2026-12-20T08:47:01Z",
+      "model": "inherit",
+      "competencies": [
+        "C-02"
+      ],
+      "competencies_count": 1,
+      "tokens_per_competency": 60611.0,
+      "input_tokens_per_competency": 47294.0,
+      "output_tokens_per_competency": 13317.0
+    },
+    {
+      "conversation_id": "562b1c73-310f-4558-8f40-262eb42b946a",
+      "label": "Blind Judge 01",
+      "start_time": "2026-12-20T08:45:51+00:00",
+      "end_time": "2026-12-20T08:46:53+00:00",
+      "start_iso": "2026-12-20T08:45:51+00:00",
+      "end_iso": "2026-12-20T08:46:53+00:00",
+      "duration_seconds": 62.0,
+      "duration_minutes": 1.03,
+      "turns_count": 4,
+      "input_tokens": 43051,
+      "output_tokens": 15427,
+      "cache_read_tokens": 61535,
+      "thinking_tokens": 1487,
+      "active_tokens": 58478,
+      "total_tokens": 120013,
+      "cost_usd": 0.18,
+      "cost_breakdown_usd": {
+        "input_usd": 0.06,
+        "output_usd": 0.12,
+        "cache_read_usd": 0.0,
+        "total_usd": 0.18
+      },
+      "thinking_chars": 5950,
+      "thinking_turns_count": 1,
+      "error_thinking_traces": [],
+      "tool_calls_count": 4,
+      "tool_calls_by_name": {
+        "read_file": 2,
+        "write_file": 1,
+        "finish": 1
+      },
+      "tool_errors_count": 0,
+      "failed_commands": [],
+      "steps": [
+        {
+          "step_index": 1,
+          "created_at": "2026-12-20T08:45:51Z",
+          "input_tokens": 12213,
+          "output_tokens": 239,
+          "cache_read_tokens": 0,
+          "tools": [
+            "read_file"
+          ]
+        },
+        {
+          "step_index": 3,
+          "created_at": "2026-12-20T08:45:58Z",
+          "input_tokens": 13191,
+          "output_tokens": 98,
+          "cache_read_tokens": 12214,
+          "tools": [
+            "read_file"
+          ]
+        },
+        {
+          "step_index": 5,
+          "created_at": "2026-12-20T08:46:04Z",
+          "input_tokens": 2611,
+          "output_tokens": 15011,
+          "cache_read_tokens": 23356,
+          "tools": [
+            "write_file"
+          ]
+        },
+        {
+          "step_index": 7,
+          "created_at": "2026-12-20T08:46:49Z",
+          "input_tokens": 15036,
+          "output_tokens": 79,
+          "cache_read_tokens": 25965,
+          "tools": [
+            "finish"
+          ]
+        }
+      ],
+      "from_v3_telemetry_snapshot": false,
+      "terminal_status": "DONE",
+      "blocked_reason": "",
+      "compile_attempts_count": 0,
+      "compile_first_passed": null,
+      "first_compile_rules": [],
+      "category": "judge",
+      "shard_id": null,
+      "spawn_step": 11,
+      "spawn_time": "2026-12-20T08:47:01Z",
+      "model": "inherit",
+      "competencies": [],
+      "competencies_count": 0,
+      "tokens_per_competency": 0.0
+    },
+    {
+      "conversation_id": "ba59921f-1965-4a54-90f7-91d5aaf9bf1e",
+      "label": "Blind Judge 02",
+      "start_time": "2026-12-20T08:45:51+00:00",
+      "end_time": "2026-12-20T08:46:38+00:00",
+      "start_iso": "2026-12-20T08:45:51+00:00",
+      "end_iso": "2026-12-20T08:46:38+00:00",
+      "duration_seconds": 47.0,
+      "duration_minutes": 0.78,
+      "turns_count": 3,
+      "input_tokens": 36028,
+      "output_tokens": 12162,
+      "cache_read_tokens": 36299,
+      "thinking_tokens": 1287,
+      "active_tokens": 48190,
+      "total_tokens": 84489,
+      "cost_usd": 0.15,
+      "cost_breakdown_usd": {
+        "input_usd": 0.05,
+        "output_usd": 0.09,
+        "cache_read_usd": 0.0,
+        "total_usd": 0.15
+      },
+      "thinking_chars": 5149,
+      "thinking_turns_count": 1,
+      "error_thinking_traces": [],
+      "tool_calls_count": 3,
+      "tool_calls_by_name": {
+        "read_file": 1,
+        "write_file": 1,
+        "finish": 1
+      },
+      "tool_errors_count": 0,
+      "failed_commands": [],
+      "steps": [
+        {
+          "step_index": 1,
+          "created_at": "2026-12-20T08:45:51Z",
+          "input_tokens": 12206,
+          "output_tokens": 167,
+          "cache_read_tokens": 0,
+          "tools": [
+            "read_file"
+          ]
+        },
+        {
+          "step_index": 3,
+          "created_at": "2026-12-20T08:45:57Z",
+          "input_tokens": 11887,
+          "output_tokens": 11910,
+          "cache_read_tokens": 12207,
+          "tools": [
+            "write_file"
+          ]
+        },
+        {
+          "step_index": 5,
+          "created_at": "2026-12-20T08:46:34Z",
+          "input_tokens": 11935,
+          "output_tokens": 85,
+          "cache_read_tokens": 24092,
+          "tools": [
+            "finish"
+          ]
+        }
+      ],
+      "from_v3_telemetry_snapshot": false,
+      "terminal_status": "DONE",
+      "blocked_reason": "",
+      "compile_attempts_count": 0,
+      "compile_first_passed": null,
+      "first_compile_rules": [],
+      "category": "judge",
+      "shard_id": null,
+      "spawn_step": 11,
+      "spawn_time": "2026-12-20T08:47:01Z",
+      "model": "inherit",
+      "competencies": [],
+      "competencies_count": 0,
+      "tokens_per_competency": 0.0
+    },
+    {
+      "conversation_id": "812d70c1-f631-49b0-bd41-13d701f40c0b",
+      "label": "Blind Judge 03",
+      "start_time": "2026-12-20T08:45:51+00:00",
+      "end_time": "2026-12-20T08:46:41+00:00",
+      "start_iso": "2026-12-20T08:45:51+00:00",
+      "end_iso": "2026-12-20T08:46:41+00:00",
+      "duration_seconds": 50.0,
+      "duration_minutes": 0.83,
+      "turns_count": 3,
+      "input_tokens": 38049,
+      "output_tokens": 13229,
+      "cache_read_tokens": 37342,
+      "thinking_tokens": 1465,
+      "active_tokens": 51278,
+      "total_tokens": 88620,
+      "cost_usd": 0.16,
+      "cost_breakdown_usd": {
+        "input_usd": 0.06,
+        "output_usd": 0.1,
+        "cache_read_usd": 0.0,
+        "total_usd": 0.16
+      },
+      "thinking_chars": 5862,
+      "thinking_turns_count": 1,
+      "error_thinking_traces": [],
+      "tool_calls_count": 3,
+      "tool_calls_by_name": {
+        "read_file": 1,
+        "write_file": 1,
+        "finish": 1
+      },
+      "tool_errors_count": 0,
+      "failed_commands": [],
+      "steps": [
+        {
+          "step_index": 1,
+          "created_at": "2026-12-20T08:45:51Z",
+          "input_tokens": 12213,
+          "output_tokens": 238,
+          "cache_read_tokens": 0,
+          "tools": [
+            "read_file"
+          ]
+        },
+        {
+          "step_index": 3,
+          "created_at": "2026-12-20T08:45:54Z",
+          "input_tokens": 12916,
+          "output_tokens": 12895,
+          "cache_read_tokens": 12214,
+          "tools": [
+            "write_file"
+          ]
+        },
+        {
+          "step_index": 5,
+          "created_at": "2026-12-20T08:46:33Z",
+          "input_tokens": 12920,
+          "output_tokens": 96,
+          "cache_read_tokens": 25128,
+          "tools": [
+            "finish"
+          ]
+        }
+      ],
+      "from_v3_telemetry_snapshot": false,
+      "terminal_status": "DONE",
+      "blocked_reason": "",
+      "compile_attempts_count": 0,
+      "compile_first_passed": null,
+      "first_compile_rules": [],
+      "category": "judge",
+      "shard_id": null,
+      "spawn_step": 11,
+      "spawn_time": "2026-12-20T08:47:01Z",
+      "model": "inherit",
+      "competencies": [],
+      "competencies_count": 0,
+      "tokens_per_competency": 0.0
+    }
+  ],
+  "pipeline_state": {
+    "course_id": "solow_atlas_pilot_2",
+    "conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+    "started_at": "2026-12-20T08:41:58.282799+00:00",
+    "updated_at": "2026-12-20T08:47:12.495663+00:00",
+    "last_stage": "06_publish",
+    "status": "completed",
+    "stages": {
+      "00_prepare": {
+        "stage_idx": "00",
+        "stage_name": "prepare",
+        "status": "completed",
+        "recorded_at": "2026-12-20T08:41:58.271446+00:00",
+        "duration_seconds": 0.02,
+        "subagents_count": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cached": 0,
+          "thinking": 0,
+          "total": 0
+        }
+      },
+      "00b_bootstrap": {
+        "stage_idx": "00b",
+        "stage_name": "bootstrap",
+        "status": "completed",
+        "recorded_at": "2026-12-20T08:41:58.333445+00:00",
+        "duration_seconds": 0.08,
+        "subagents_count": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cached": 0,
+          "thinking": 0,
+          "total": 0
+        }
+      },
+      "01_cta": {
+        "stage_idx": "01",
+        "stage_name": "cta",
+        "status": "completed",
+        "recorded_at": "2026-12-20T08:43:31.274299+00:00",
+        "duration_seconds": 0.34,
+        "subagents_count": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cached": 0,
+          "thinking": 0,
+          "total": 0
+        }
+      },
+      "02_shard": {
+        "stage_idx": "02",
+        "stage_name": "shard",
+        "status": "completed",
+        "recorded_at": "2026-12-20T08:43:32.998397+00:00",
+        "duration_seconds": 0.01,
+        "subagents_count": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cached": 0,
+          "thinking": 0,
+          "total": 0
+        }
+      },
+      "03_templates": {
+        "stage_idx": "03",
+        "stage_name": "templates",
+        "status": "completed",
+        "recorded_at": "2026-12-20T08:47:07.634604+00:00",
+        "duration_seconds": 0.13,
+        "subagents_count": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cached": 0,
+          "thinking": 0,
+          "total": 0
+        }
+      },
+      "04_build": {
+        "stage_idx": "04",
+        "stage_name": "build",
+        "status": "completed",
+        "recorded_at": "2026-12-20T08:47:11.099734+00:00",
+        "duration_seconds": 3.44,
+        "subagents_count": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cached": 0,
+          "thinking": 0,
+          "total": 0
+        }
+      },
+      "05b_judge_compare": {
+        "stage_idx": "05b",
+        "stage_name": "judge_compare",
+        "status": "completed",
+        "recorded_at": "2026-12-20T08:46:55.285640+00:00",
+        "duration_seconds": 0.09,
+        "subagents_count": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cached": 0,
+          "thinking": 0,
+          "total": 0
+        }
+      },
+      "05_verify": {
+        "stage_idx": "05",
+        "stage_name": "verify",
+        "status": "completed",
+        "recorded_at": "2026-12-20T08:47:11.444460+00:00",
+        "duration_seconds": 0.31,
+        "subagents_count": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cached": 0,
+          "thinking": 0,
+          "total": 0
+        }
+      },
+      "06_publish": {
+        "stage_idx": "06",
+        "stage_name": "publish",
+        "status": "completed",
+        "recorded_at": "2026-12-20T08:47:12.488562+00:00",
+        "duration_seconds": 0.96,
+        "subagents_count": 0,
+        "tokens": {
+          "input": 0,
+          "output": 0,
+          "cached": 0,
+          "thinking": 0,
+          "total": 0
+        }
+      }
+    },
+    "artifact_counts": {
+      "pages": 5,
+      "competencies": 5,
+      "shards": 4,
+      "templates_compiled": 5,
+      "questions_built": 120
+    },
+    "tokens_total": {
+      "input": 0,
+      "output": 0,
+      "cached": 0,
+      "thinking": 0,
+      "total": 0
+    },
+    "subagents_summary": [],
+    "cohorts_summary": {},
+    "thinking_traces_summary": {
+      "total_thinking_turns": 0,
+      "total_thinking_chars": 0,
+      "total_thinking_tokens": 0,
+      "subagents_with_thinking": 0
+    }
+  },
+  "telemetry_snapshots": [
+    {
+      "stage_idx": "00",
+      "stage_name": "prepare",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:41:58.271446+00:00",
+      "duration_seconds": 0.02,
+      "conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "subagents": [],
+      "cohorts_summary": {},
+      "metadata": {
+        "duration_seconds": 0.01661992073059082
+      },
+      "collector_overhead_ms": 9.72
+    },
+    {
+      "stage_idx": "00b",
+      "stage_name": "bootstrap",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:41:58.333445+00:00",
+      "duration_seconds": 0.08,
+      "conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "subagents": [],
+      "cohorts_summary": {},
+      "metadata": {
+        "duration_seconds": 0.07912969589233398,
+        "lock_file": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\solow_atlas_pilot_2\\work\\.c2c_subagent_lock.json"
+      },
+      "collector_overhead_ms": 5.38
+    },
+    {
+      "stage_idx": "01",
+      "stage_name": "cta",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:43:31.274299+00:00",
+      "duration_seconds": 0.34,
+      "conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "subagents": [],
+      "cohorts_summary": {},
+      "metadata": {
+        "duration_seconds": 0.34168028831481934,
+        "competencies": 5
+      },
+      "collector_overhead_ms": 7.51
+    },
+    {
+      "stage_idx": "02",
+      "stage_name": "shard",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:43:32.998397+00:00",
+      "duration_seconds": 0.01,
+      "conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "subagents": [],
+      "cohorts_summary": {},
+      "metadata": {
+        "duration_seconds": 0.013446807861328125,
+        "shards": 4
+      },
+      "collector_overhead_ms": 6.41
+    },
+    {
+      "stage_idx": "03",
+      "stage_name": "templates",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:47:07.634604+00:00",
+      "duration_seconds": 0.13,
+      "conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "subagents": [],
+      "cohorts_summary": {},
+      "metadata": {
+        "duration_seconds": 0.12940382957458496,
+        "count": 5
+      },
+      "collector_overhead_ms": 4.66
+    },
+    {
+      "stage_idx": "04",
+      "stage_name": "build",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:47:11.099734+00:00",
+      "duration_seconds": 3.44,
+      "conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "subagents": [],
+      "cohorts_summary": {},
+      "metadata": {
+        "duration_seconds": 3.4379751682281494,
+        "total_questions": 120
+      },
+      "collector_overhead_ms": 6.11
+    },
+    {
+      "stage_idx": "05",
+      "stage_name": "verify",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:47:11.444460+00:00",
+      "duration_seconds": 0.31,
+      "conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "subagents": [],
+      "cohorts_summary": {},
+      "metadata": {
+        "duration_seconds": 0.3140566349029541,
+        "verified_course_path": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\solow_atlas_pilot_2\\work\\course_verified.json"
+      },
+      "collector_overhead_ms": 10.21
+    },
+    {
+      "stage_idx": "05b",
+      "stage_name": "judge_compare",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:46:55.285640+00:00",
+      "duration_seconds": 0.09,
+      "conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "subagents": [],
+      "cohorts_summary": {},
+      "metadata": {
+        "duration_seconds": 0.09473013877868652,
+        "passed": true
+      },
+      "collector_overhead_ms": 6.08
+    },
+    {
+      "stage_idx": "06",
+      "stage_name": "publish",
+      "status": "completed",
+      "recorded_at": "2026-12-20T08:47:12.488562+00:00",
+      "duration_seconds": 0.96,
+      "conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+      "stage_tokens": {
+        "input": 0,
+        "output": 0,
+        "cached": 0,
+        "thinking": 0,
+        "total": 0
+      },
+      "subagents": [],
+      "cohorts_summary": {},
+      "metadata": {
+        "duration_seconds": 0.958662748336792,
+        "published_json": "D:\\Augusto\\personal_portfolio\\Tops_academy\\courses\\solow_atlas_pilot_2.json"
+      },
+      "collector_overhead_ms": 6.44
+    }
+  ],
+  "thinking_traces_summary": {
+    "total_thinking_turns": 16,
+    "total_thinking_chars": 36724,
+    "total_thinking_tokens": 9176,
+    "orchestrator_thinking_turns": 5,
+    "orchestrator_thinking_chars": 1392,
+    "subagents_thinking_turns": 11,
+    "subagents_thinking_chars": 35332,
+    "stage_snapshots": {
+      "total_thinking_turns": 0,
+      "total_thinking_chars": 0,
+      "total_thinking_tokens": 0,
+      "subagents_with_thinking": 0
+    }
+  }
+}

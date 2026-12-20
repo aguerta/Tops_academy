@@ -1345,6 +1345,50 @@ def placeholder_leaks_answer(
     return False
 
 
+_ADV_SELF_CONTRAST_RE = re.compile(
+    r"(-?\d+(?:\.\d+)?)\s*(?:\(\s*)?"
+    r"(?:frente\s+a(?:l\s+valor\s+err[oó]neo)?|en\s+lugar\s+de|en\s+vez\s+de|versus|vs\.?|contra)"
+    r"\s*[^0-9\n]{0,30}\1(?![0-9.])",
+    re.IGNORECASE,
+)
+
+
+def _check_adversarial_nondegenerate(stem: str, steps: List[Any], errors: List[str], kind: str) -> None:
+    """Detect degenerate parameter regimes where a fallacy yields the exact same value/step as truth."""
+    texts_to_check: List[str] = []
+    if isinstance(stem, str) and stem.strip():
+        texts_to_check.append(stem)
+    valid_contents: Set[str] = set()
+    fallacy_contents: List[Tuple[int, str]] = []
+    for s_idx, st in enumerate(steps or []):
+        if not isinstance(st, dict):
+            continue
+        raw_c = str(st.get("content") or "").strip()
+        if not raw_c:
+            continue
+        texts_to_check.append(raw_c)
+        norm_c = re.sub(r"\s+", "", raw_c)
+        if st.get("is_fallacy"):
+            fallacy_contents.append((s_idx, norm_c))
+        else:
+            valid_contents.add(norm_c)
+    for txt in texts_to_check:
+        clean_txt = txt.replace("$", "")
+        m = _ADV_SELF_CONTRAST_RE.search(clean_txt)
+        if m:
+            errors.append(
+                f"[TPL-ADV-NONDEGENERATE] {kind} contrasts identical numeric value '{m.group(1)}' "
+                f"against itself (degenerate parameter regime where fallacy equals true value)."
+            )
+            break
+    for s_idx, f_norm in fallacy_contents:
+        if f_norm and f_norm in valid_contents:
+            errors.append(
+                f"[TPL-ADV-NONDEGENERATE] {kind} fallacy step[{s_idx}] has identical content to a valid step."
+            )
+            break
+
+
 def check_instance_invariants(
     instance: Dict[str, Any],
     interaction_type: str,
@@ -1483,7 +1527,13 @@ def check_instance_invariants(
         if not isinstance(options, list):
             errors.append(f"MC7 requires a list of options (found {type(options).__name__}).")
         else:
-            if len(options) != 7:
+            has_visual_opts = bool(options) and all(
+                isinstance(o, dict) and isinstance(o.get("graph"), dict) for o in options
+            )
+            if has_visual_opts:
+                if not (5 <= len(options) <= 7):
+                    errors.append(f"MC7 visual (Nivel B) requires 5 to 7 options (found {len(options)}).")
+            elif len(options) != 7:
                 errors.append(f"MC7 requires exactly 7 options (found {len(options)}).")
 
             correct_count = 0
@@ -1669,7 +1719,13 @@ def check_instance_invariants(
         if not isinstance(options, list):
             errors.append(f"MS requires a list of options (found {type(options).__name__}).")
         else:
-            if len(options) != 7:
+            has_visual_opts = bool(options) and all(
+                isinstance(o, dict) and isinstance(o.get("graph"), dict) for o in options
+            )
+            if has_visual_opts:
+                if not (5 <= len(options) <= 7):
+                    errors.append(f"MS visual (Nivel B) requires 5 to 7 options (found {len(options)}).")
+            elif len(options) != 7:
                 errors.append(f"MS requires exactly 7 options (found {len(options)}).")
 
             correct_count = 0
@@ -1810,6 +1866,7 @@ def check_instance_invariants(
                         errors.append(f"proof_dag.edges[{e_idx}] must be a 2-element pair.")
                     elif str(edge[0]) not in valid_ids or str(edge[1]) not in valid_ids:
                         errors.append(f"proof_dag.edges[{e_idx}] references invalid/fallacy step {edge}.")
+                _check_adversarial_nondegenerate(stem if isinstance(stem, str) else "", steps, errors, "proof_dag")
 
     # 5. Adversarial Break
     elif interaction_type == "adversarial_break":
@@ -1848,6 +1905,7 @@ def check_instance_invariants(
                             if any(rc == prev or _expressions_collide(rc, prev) for prev in seen_ro):
                                 errors.append(f"Duplicate option content detected in adversarial_break.reason_options: '{rc}'")
                             seen_ro.append(rc)
+                _check_adversarial_nondegenerate(stem if isinstance(stem, str) else "", steps, errors, "adversarial_break")
             elif mode == "counterexample":
                 if not isinstance(adv.get("inputs"), list) or not adv["inputs"]:
                     errors.append("adversarial_break counterexample requires non-empty 'inputs'.")

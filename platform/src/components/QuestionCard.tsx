@@ -155,11 +155,16 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   };
 
   const optionsCount = Array.isArray(question.options) ? question.options.length : 0;
+  const hasVisualOptions = Array.isArray(question.options) && question.options.some((o) => Boolean(o.graph));
+  const hasStemGraph = Boolean(question.graph);
   const mcqRowCount = Math.max(1, Math.ceil(optionsCount / 2));
   const multiRowCount = Math.max(1, Math.ceil(optionsCount / 2));
 
   return (
-    <div data-testid="question-card" className="qc-root max-w-3xl mx-auto py-1.5 sm:py-2.5 px-3 sm:px-4">
+    <div
+      data-testid="question-card"
+      className={`qc-root ${hasVisualOptions ? 'max-w-5xl' : hasStemGraph ? 'max-w-4xl' : 'max-w-3xl'} mx-auto py-1.5 sm:py-2.5 px-3 sm:px-4`}
+    >
       {/* Question Stem */}
       <h2
         className="qc-stem max-w-none text-base sm:text-lg font-medium text-ka-text-primary leading-snug sm:leading-relaxed"
@@ -170,8 +175,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
 
       {/* Optional Coordinate Plane Graph */}
       {question.graph && (
-        <div className="my-2 sm:my-3 text-center">
-          <CoordinatePlane graph={question.graph} />
+        <div className="my-2 sm:my-3 flex justify-center">
+          <CoordinatePlane graph={question.graph} className="w-full max-w-[600px]" />
         </div>
       )}
 
@@ -223,13 +228,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
             {question.type === 'concept_matching' && 'Asocia cada premisa con su consecuencia correcta:'}
           </div>
 
-      {/* Type 1: MCQ with options (supports Nivel B visual graph grid: 2x2 for <=4, 3x2 for 5-6) */}
+      {/* Type 1: MCQ with options (supports Nivel B visual graph grid: 2 columns for readability) */}
       {question.type === 'multiple_choice_7_options' && (() => {
         const hasVisualOptions = question.options.some((o) => Boolean(o.graph));
-        const visualGridClass =
-          question.options.length >= 5
-            ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5'
-            : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+        const visualGridClass = 'grid grid-cols-1 md:grid-cols-2 gap-3.5';
         return (
         <div className="qc-options-scroll">
           <div
@@ -289,7 +291,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                   disabled={(isChecked && isCorrect === true) || isExhausted}
                   onClick={() => onSelectOption(opt.id)}
                   className={`option-item answer-option qc-option-item w-full min-w-0 text-left rounded-lg flex ${
-                    opt.graph ? 'flex-col items-stretch p-2.5 gap-2' : 'items-center'
+                    opt.graph ? 'flex-col items-stretch p-3 gap-2.5' : 'items-center'
                   } transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ka-blue ${containerClasses} ${
                     isExhausted ? 'cursor-not-allowed opacity-75' : ''
                   }`}
@@ -304,7 +306,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 >
                   {opt.graph ? (
                     <>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-start gap-2.5">
                         <div
                           className={`qc-badge rounded-full flex items-center justify-center text-xs flex-shrink-0 transition-all ${badgeClasses}`}
                           style={{ width: 26, height: 26, minWidth: 26, minHeight: 26 }}
@@ -320,7 +322,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                       <CoordinatePlane
                         graph={opt.graph}
                         compact
-                        className="w-full my-0 border-0 shadow-none p-0 bg-transparent"
+                        className="block w-full my-0 border-0 shadow-none p-0 bg-transparent"
                       />
                     </>
                   ) : (
@@ -352,13 +354,10 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         );
       })()}
 
-      {/* Type 2: Multiple Select (supports Nivel B visual graph grid: 2x2 for <=4, 3x2 for 5-6) */}
+      {/* Type 2: Multiple Select (supports Nivel B visual graph grid: 2 columns for readability) */}
       {question.type === 'multiple_select' && (() => {
         const hasVisualOptions = question.options.some((o) => Boolean(o.graph));
-        const visualGridClass =
-          question.options.length >= 5
-            ? 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5'
-            : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+        const visualGridClass = 'grid grid-cols-1 md:grid-cols-2 gap-3.5';
         return (
         <div className="qc-options-scroll">
           <div
@@ -396,7 +395,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                   key={opt.id}
                   data-testid={`option-${opt.id}`}
                   className={`option-item answer-option qc-option-item w-full min-w-0 text-left rounded-lg border flex ${
-                    opt.graph ? 'flex-col items-stretch p-2.5 gap-2' : 'items-center'
+                    opt.graph ? 'flex-col items-stretch p-3 gap-2.5' : 'items-center'
                   } transition-all focus-within:ring-2 focus-within:ring-ka-blue ${
                     isExhausted ? 'cursor-not-allowed opacity-75' : 'cursor-pointer'
                   } ${borderClass}`}
@@ -411,18 +410,18 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                 >
                   {opt.graph ? (
                     <>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-start gap-2.5">
                         <input
                           type="checkbox"
                           data-testid="multiselect-option"
                           checked={isSelected}
                           disabled={(isChecked && isCorrect === true) || isExhausted}
                           onChange={() => onToggleMultiOption(opt.id)}
-                          className={`w-4 h-4 sm:w-5 sm:h-5 rounded border-slate-300 text-ka-blue focus:ring-ka-blue ${
+                          className={`mt-0.5 w-4 h-4 sm:w-5 sm:h-5 rounded border-slate-300 text-ka-blue focus:ring-ka-blue ${
                             isExhausted ? 'cursor-not-allowed' : 'cursor-pointer'
                           }`}
                         />
-                        <span className="w-5 text-xs font-bold text-slate-500 flex-shrink-0">{letter}</span>
+                        <span className="mt-0.5 w-5 text-xs font-bold text-slate-500 flex-shrink-0">{letter}</span>
                         {opt.content && (
                           <div className="flex-1 min-w-0 text-xs sm:text-sm break-words leading-snug text-ka-text-primary">
                             <MathText text={opt.content} inline />
@@ -432,7 +431,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                       <CoordinatePlane
                         graph={opt.graph}
                         compact
-                        className="w-full my-0 border-0 shadow-none p-0 bg-transparent"
+                        className="block w-full my-0 border-0 shadow-none p-0 bg-transparent"
                       />
                     </>
                   ) : (

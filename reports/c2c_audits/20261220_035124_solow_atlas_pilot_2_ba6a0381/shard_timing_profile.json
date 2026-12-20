@@ -1,0 +1,340 @@
+{
+  "course_id": "solow_atlas_pilot_2",
+  "conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+  "run_dir": "reports\\c2c_audits\\20261220_035124_solow_atlas_pilot_2_ba6a0381",
+  "total_shards": 4,
+  "total_repairs": 0,
+  "median_wall_time_s": 102.0,
+  "median_repair_wall_time_s": 0.0,
+  "gold_standard_cleanroom": {
+    "shard_id": "shard_04",
+    "label": "Shard Author shard_04",
+    "conversation_id": "b0532992-0569-4e29-ab30-729832274b9d",
+    "wall_time_s": 63.0,
+    "pre_1st_compile_s": 49.0,
+    "post_1st_compile_s": 14.0,
+    "compile_runs": 1,
+    "compile_fails": 0,
+    "edits_count": 0,
+    "turns_count": 4,
+    "active_tokens": 60611,
+    "thinking_tokens": 748,
+    "competencies_count": 1,
+    "error_codes": [],
+    "error_snippets": [],
+    "has_micro_loop": false,
+    "micro_loop_reason": "",
+    "cross_course_explorations": [],
+    "first_thinking_snippet": ""
+  },
+  "top_5_stragglers": [
+    {
+      "shard_id": "shard_03",
+      "label": "Shard Author shard_03",
+      "conversation_id": "c3c622fe-19b1-464d-bcd0-7ecec1c4a689",
+      "wall_time_s": 121.0,
+      "pre_1st_compile_s": 88.0,
+      "post_1st_compile_s": 33.0,
+      "compile_runs": 2,
+      "compile_fails": 1,
+      "edits_count": 1,
+      "turns_count": 6,
+      "active_tokens": 92784,
+      "thinking_tokens": 960,
+      "competencies_count": 2,
+      "error_codes": [
+        "[TPL-ORPHAN-VARS]",
+        "[TPL-DYNAMIC-RATIONALE]"
+      ],
+      "error_snippets": [
+        "⚠️ USA edit_file (NO uses write_file con Overwrite=True o el hook bloqueará tu turno)"
+      ],
+      "has_micro_loop": false,
+      "micro_loop_reason": "",
+      "cross_course_explorations": [],
+      "first_thinking_snippet": ""
+    },
+    {
+      "shard_id": "shard_02",
+      "label": "Shard Author shard_02",
+      "conversation_id": "aa751383-fc6d-4d03-b2e5-87f81c04b17e",
+      "wall_time_s": 102.0,
+      "pre_1st_compile_s": 71.0,
+      "post_1st_compile_s": 31.0,
+      "compile_runs": 2,
+      "compile_fails": 1,
+      "edits_count": 1,
+      "turns_count": 6,
+      "active_tokens": 82535,
+      "thinking_tokens": 1093,
+      "competencies_count": 1,
+      "error_codes": [
+        "[TPL-ORPHAN-VARS]",
+        "[VERIFIER-TAUTOLOGY-DETECTED]",
+        "[TPL-STEM-EQUATION-PARITY]",
+        "[TPL-D4]"
+      ],
+      "error_snippets": [
+        "⚠️ USA edit_file (NO uses write_file con Overwrite=True o el hook bloqueará tu turno)"
+      ],
+      "has_micro_loop": false,
+      "micro_loop_reason": "",
+      "cross_course_explorations": [],
+      "first_thinking_snippet": ""
+    },
+    {
+      "shard_id": "shard_01",
+      "label": "Shard Author shard_01",
+      "conversation_id": "016cfd87-51db-40b4-9f11-e9561abc1ed3",
+      "wall_time_s": 95.0,
+      "pre_1st_compile_s": 65.0,
+      "post_1st_compile_s": 30.0,
+      "compile_runs": 2,
+      "compile_fails": 1,
+      "edits_count": 1,
+      "turns_count": 6,
+      "active_tokens": 80429,
+      "thinking_tokens": 1111,
+      "competencies_count": 1,
+      "error_codes": [
+        "[TPL-ORPHAN-VARS]",
+        "[TPL-STEM-EQUATION-PARITY]"
+      ],
+      "error_snippets": [
+        "⚠️ USA edit_file (NO uses write_file con Overwrite=True o el hook bloqueará tu turno)"
+      ],
+      "has_micro_loop": false,
+      "micro_loop_reason": "",
+      "cross_course_explorations": [],
+      "first_thinking_snippet": ""
+    },
+    {
+      "shard_id": "shard_04",
+      "label": "Shard Author shard_04",
+      "conversation_id": "b0532992-0569-4e29-ab30-729832274b9d",
+      "wall_time_s": 63.0,
+      "pre_1st_compile_s": 49.0,
+      "post_1st_compile_s": 14.0,
+      "compile_runs": 1,
+      "compile_fails": 0,
+      "edits_count": 0,
+      "turns_count": 4,
+      "active_tokens": 60611,
+      "thinking_tokens": 748,
+      "competencies_count": 1,
+      "error_codes": [],
+      "error_snippets": [],
+      "has_micro_loop": false,
+      "micro_loop_reason": "",
+      "cross_course_explorations": [],
+      "first_thinking_snippet": ""
+    }
+  ],
+  "top_5_fastest": [
+    {
+      "shard_id": "shard_04",
+      "label": "Shard Author shard_04",
+      "conversation_id": "b0532992-0569-4e29-ab30-729832274b9d",
+      "wall_time_s": 63.0,
+      "pre_1st_compile_s": 49.0,
+      "post_1st_compile_s": 14.0,
+      "compile_runs": 1,
+      "compile_fails": 0,
+      "edits_count": 0,
+      "turns_count": 4,
+      "active_tokens": 60611,
+      "thinking_tokens": 748,
+      "competencies_count": 1,
+      "error_codes": [],
+      "error_snippets": [],
+      "has_micro_loop": false,
+      "micro_loop_reason": "",
+      "cross_course_explorations": [],
+      "first_thinking_snippet": ""
+    },
+    {
+      "shard_id": "shard_01",
+      "label": "Shard Author shard_01",
+      "conversation_id": "016cfd87-51db-40b4-9f11-e9561abc1ed3",
+      "wall_time_s": 95.0,
+      "pre_1st_compile_s": 65.0,
+      "post_1st_compile_s": 30.0,
+      "compile_runs": 2,
+      "compile_fails": 1,
+      "edits_count": 1,
+      "turns_count": 6,
+      "active_tokens": 80429,
+      "thinking_tokens": 1111,
+      "competencies_count": 1,
+      "error_codes": [
+        "[TPL-ORPHAN-VARS]",
+        "[TPL-STEM-EQUATION-PARITY]"
+      ],
+      "error_snippets": [
+        "⚠️ USA edit_file (NO uses write_file con Overwrite=True o el hook bloqueará tu turno)"
+      ],
+      "has_micro_loop": false,
+      "micro_loop_reason": "",
+      "cross_course_explorations": [],
+      "first_thinking_snippet": ""
+    },
+    {
+      "shard_id": "shard_02",
+      "label": "Shard Author shard_02",
+      "conversation_id": "aa751383-fc6d-4d03-b2e5-87f81c04b17e",
+      "wall_time_s": 102.0,
+      "pre_1st_compile_s": 71.0,
+      "post_1st_compile_s": 31.0,
+      "compile_runs": 2,
+      "compile_fails": 1,
+      "edits_count": 1,
+      "turns_count": 6,
+      "active_tokens": 82535,
+      "thinking_tokens": 1093,
+      "competencies_count": 1,
+      "error_codes": [
+        "[TPL-ORPHAN-VARS]",
+        "[VERIFIER-TAUTOLOGY-DETECTED]",
+        "[TPL-STEM-EQUATION-PARITY]",
+        "[TPL-D4]"
+      ],
+      "error_snippets": [
+        "⚠️ USA edit_file (NO uses write_file con Overwrite=True o el hook bloqueará tu turno)"
+      ],
+      "has_micro_loop": false,
+      "micro_loop_reason": "",
+      "cross_course_explorations": [],
+      "first_thinking_snippet": ""
+    },
+    {
+      "shard_id": "shard_03",
+      "label": "Shard Author shard_03",
+      "conversation_id": "c3c622fe-19b1-464d-bcd0-7ecec1c4a689",
+      "wall_time_s": 121.0,
+      "pre_1st_compile_s": 88.0,
+      "post_1st_compile_s": 33.0,
+      "compile_runs": 2,
+      "compile_fails": 1,
+      "edits_count": 1,
+      "turns_count": 6,
+      "active_tokens": 92784,
+      "thinking_tokens": 960,
+      "competencies_count": 2,
+      "error_codes": [
+        "[TPL-ORPHAN-VARS]",
+        "[TPL-DYNAMIC-RATIONALE]"
+      ],
+      "error_snippets": [
+        "⚠️ USA edit_file (NO uses write_file con Overwrite=True o el hook bloqueará tu turno)"
+      ],
+      "has_micro_loop": false,
+      "micro_loop_reason": "",
+      "cross_course_explorations": [],
+      "first_thinking_snippet": ""
+    }
+  ],
+  "all_shards": [
+    {
+      "shard_id": "shard_03",
+      "label": "Shard Author shard_03",
+      "conversation_id": "c3c622fe-19b1-464d-bcd0-7ecec1c4a689",
+      "wall_time_s": 121.0,
+      "pre_1st_compile_s": 88.0,
+      "post_1st_compile_s": 33.0,
+      "compile_runs": 2,
+      "compile_fails": 1,
+      "edits_count": 1,
+      "turns_count": 6,
+      "active_tokens": 92784,
+      "thinking_tokens": 960,
+      "competencies_count": 2,
+      "error_codes": [
+        "[TPL-ORPHAN-VARS]",
+        "[TPL-DYNAMIC-RATIONALE]"
+      ],
+      "error_snippets": [
+        "⚠️ USA edit_file (NO uses write_file con Overwrite=True o el hook bloqueará tu turno)"
+      ],
+      "has_micro_loop": false,
+      "micro_loop_reason": "",
+      "cross_course_explorations": [],
+      "first_thinking_snippet": ""
+    },
+    {
+      "shard_id": "shard_02",
+      "label": "Shard Author shard_02",
+      "conversation_id": "aa751383-fc6d-4d03-b2e5-87f81c04b17e",
+      "wall_time_s": 102.0,
+      "pre_1st_compile_s": 71.0,
+      "post_1st_compile_s": 31.0,
+      "compile_runs": 2,
+      "compile_fails": 1,
+      "edits_count": 1,
+      "turns_count": 6,
+      "active_tokens": 82535,
+      "thinking_tokens": 1093,
+      "competencies_count": 1,
+      "error_codes": [
+        "[TPL-ORPHAN-VARS]",
+        "[VERIFIER-TAUTOLOGY-DETECTED]",
+        "[TPL-STEM-EQUATION-PARITY]",
+        "[TPL-D4]"
+      ],
+      "error_snippets": [
+        "⚠️ USA edit_file (NO uses write_file con Overwrite=True o el hook bloqueará tu turno)"
+      ],
+      "has_micro_loop": false,
+      "micro_loop_reason": "",
+      "cross_course_explorations": [],
+      "first_thinking_snippet": ""
+    },
+    {
+      "shard_id": "shard_01",
+      "label": "Shard Author shard_01",
+      "conversation_id": "016cfd87-51db-40b4-9f11-e9561abc1ed3",
+      "wall_time_s": 95.0,
+      "pre_1st_compile_s": 65.0,
+      "post_1st_compile_s": 30.0,
+      "compile_runs": 2,
+      "compile_fails": 1,
+      "edits_count": 1,
+      "turns_count": 6,
+      "active_tokens": 80429,
+      "thinking_tokens": 1111,
+      "competencies_count": 1,
+      "error_codes": [
+        "[TPL-ORPHAN-VARS]",
+        "[TPL-STEM-EQUATION-PARITY]"
+      ],
+      "error_snippets": [
+        "⚠️ USA edit_file (NO uses write_file con Overwrite=True o el hook bloqueará tu turno)"
+      ],
+      "has_micro_loop": false,
+      "micro_loop_reason": "",
+      "cross_course_explorations": [],
+      "first_thinking_snippet": ""
+    },
+    {
+      "shard_id": "shard_04",
+      "label": "Shard Author shard_04",
+      "conversation_id": "b0532992-0569-4e29-ab30-729832274b9d",
+      "wall_time_s": 63.0,
+      "pre_1st_compile_s": 49.0,
+      "post_1st_compile_s": 14.0,
+      "compile_runs": 1,
+      "compile_fails": 0,
+      "edits_count": 0,
+      "turns_count": 4,
+      "active_tokens": 60611,
+      "thinking_tokens": 748,
+      "competencies_count": 1,
+      "error_codes": [],
+      "error_snippets": [],
+      "has_micro_loop": false,
+      "micro_loop_reason": "",
+      "cross_course_explorations": [],
+      "first_thinking_snippet": ""
+    }
+  ],
+  "repairs": []
+}

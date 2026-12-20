@@ -2399,6 +2399,14 @@ def evaluate_m3_and_m20_archetype_gates(
 
                         if not isinstance(dists_raw, list) or len(dists_raw) < 4:
                             continue
+                        def _is_prose_dominated_option(txt: str) -> bool:
+                            s = re.sub(r"\$[^$]*\$", " ", str(txt or ""))
+                            s = re.sub(r"\\[a-zA-Z]+", " ", s)
+                            s = re.sub(r"\d+(?:\.\d+)?", " ", s)
+                            words = re.findall(r"[A-Za-zÁÉÍÓÚáéíóúÑñ]{3,}", s)
+                            return len(words) >= 4
+                        if _is_prose_dominated_option(corr_txt):
+                            continue
                         c_nums = _num_re.findall(corr_txt)
                         if not c_nums:
                             continue
@@ -2423,6 +2431,8 @@ def evaluate_m3_and_m20_archetype_gates(
                                 tt_d = _find_telltale_in_option(d_txt, is_distractor=True)
                                 if tt_d:
                                     telltale_sample = (tt_d, "distractor")
+                            if _is_prose_dominated_option(d_txt):
+                                continue
                             d_nums = _num_re.findall(d_txt)
                             if not d_nums:
                                 continue

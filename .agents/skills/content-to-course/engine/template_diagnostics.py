@@ -57,6 +57,23 @@ class DiagnosticError(str):
         return obj
 
 
+def _summarize_item_ids(item_id: Union[str, List[str]]) -> str:
+    """Compactly summarize a list of item/seed IDs for diagnostic messages."""
+    if isinstance(item_id, list):
+        if not item_id:
+            return "N/A"
+        if len(item_id) > 5 and all(str(x).startswith("seed=") for x in item_id):
+            seed_ints = sorted(int(str(x).split("=")[1]) for x in item_id if "=" in str(x))
+            return f"semillas {seed_ints[0]}..{seed_ints[-1]} ({len(item_id)} semillas)"
+        if len(item_id) > 6:
+            return f"{item_id[0]}, {item_id[1]}, ... {item_id[-1]} ({len(item_id)} reactivos)"
+        if len(item_id) > 1:
+            return ", ".join(str(x) for x in item_id)
+        if len(item_id) == 1:
+            return str(item_id[0])
+    return str(item_id)
+
+
 def format_diagnostic_error(
     rule_tag: str,
     competency: str,
@@ -70,27 +87,10 @@ def format_diagnostic_error(
     file_path: Optional[str] = None,
 ) -> DiagnosticError:
     """Format validation error with enriched surgical and prescriptive diagnostics."""
-    if isinstance(item_id, list):
-        if not item_id:
-            items_str = "N/A"
-        elif len(item_id) > 5 and all(str(x).startswith("seed=") for x in item_id):
-            seed_ints = sorted(int(str(x).split("=")[1]) for x in item_id if "=" in str(x))
-            items_str = f"semillas {seed_ints[0]}..{seed_ints[-1]} ({len(item_id)} semillas)"
-        elif len(item_id) > 6:
-            items_str = f"{item_id[0]}, {item_id[1]}, ... {item_id[-1]} ({len(item_id)} reactivos)"
-        elif len(item_id) > 1:
-            items_str = ", ".join(str(x) for x in item_id)
-        elif len(item_id) == 1:
-            items_str = str(item_id[0])
-        else:
-            items_str = str(item_id)
-
-        if len(item_id) > 1 or "semillas" in items_str or "reactivos" in items_str:
-            reactivo_label = "Reactivos"
-        else:
-            reactivo_label = "Reactivo"
+    items_str = _summarize_item_ids(item_id)
+    if isinstance(item_id, list) and (len(item_id) > 1 or "semillas" in items_str or "reactivos" in items_str):
+        reactivo_label = "Reactivos"
     else:
-        items_str = str(item_id)
         reactivo_label = "Reactivo"
 
     if lines:
@@ -1259,6 +1259,23 @@ def format_invariant_error_diagnostic(
         ]
         return format_diagnostic_error("TPL-TAUTOLOGICAL-IDENTITY: IDENTIDAD TAUTOLÓGICA", cid, tpl_id, q_id, "solution / hints", inv_clean, cause, actions)
 
+    # Case A-pre9: Degenerate adversarial/proof_dag fallacy ([TPL-ADV-NONDEGENERATE])
+    if "[TPL-ADV-NONDEGENERATE]" in inv_clean:
+        cause = f"Falacia o contraste numérico degenerado en '{tpl_id}' ({_summarize_item_ids(q_id)}): {inv_clean}"
+        actions = [
+            "Asegura en generate_py que el régimen de parámetros garantice wrong_val != true_val (ej. p < q cuando la falacia confunde |p-q| con p-q) para que el error sea observable.",
+            "Evita que el enunciado contraste un número consigo mismo (ej. '0.8 frente a 0.8') o que un paso falaz coincida textualmente con un paso válido.",
+        ]
+        return format_diagnostic_error("TPL-ADV-NONDEGENERATE: FALACIA O RÉGIMEN DEGENERADO", cid, tpl_id, q_id, "stem / steps", inv_clean, cause, actions)
+
+    # Case A-pre10: MS option count mismatch
+    if "MS requires exactly 7 options" in inv_clean or "MS visual (Nivel B) requires" in inv_clean:
+        cause = f"Cantidad inválida de opciones en MS '{tpl_id}' ({_summarize_item_ids(q_id)}): {inv_clean}"
+        actions = [
+            "En MS texto genera exactamente 7 opciones (2..5 correctas + resto falsas con error_rationale); en MS visual Nivel B (todas las opciones con 'graph') genera 5..7 opciones.",
+        ]
+        return format_diagnostic_error("MS-OPTIONS-COUNT: CANTIDAD DE OPCIONES EN MS", cid, tpl_id, q_id, "options", inv_clean, cause, actions)
+
     # Fallback Invariant
     return format_diagnostic_error(
         rule_tag="INVARIANT: invariant violation",
@@ -1267,7 +1284,7 @@ def format_invariant_error_diagnostic(
         item_id=q_id,
         field_name="instance",
         snippet=inv_clean,
-        cause=f"Template '{tpl_id}' invariant violation ({q_id}): {inv_clean}",
+        cause=f"Template '{tpl_id}' invariant violation ({_summarize_item_ids(q_id)}): {inv_clean}",
         actions=[
             "Revisar la salida de generate_py para cumplir con los requerimientos estructurales del reactivo.",
             "Asegurar que todos los campos requeridos estén presentes y sean del tipo esperado.",

@@ -768,6 +768,21 @@ def normalize_orphan_math(text: str, wrap_bare_equations: bool = True) -> str:
                 c,
             )
         )
+    else:
+        # Narrow auto-wrap for braced LaTeX subscripts/superscripts (e.g. u_{k+1}-u_k, x_{i+1}, a^{n-1})
+        # even when wrap_bare_equations=False (such as omitted_step).
+        text = _apply_outside_math(
+            text,
+            lambda c: re.sub(
+                r"(?<!\$)\b("
+                r"(?:[a-zA-Z][a-zA-Z0-9]*(?:[_^](?:\{[^{}]+\}|[a-zA-Z0-9]+))*\s*[-+*/=]\s*)*"
+                r"[a-zA-Z][a-zA-Z0-9]*[_^]\{[^{}]+\}"
+                r"(?:\s*[-+*/=]\s*[a-zA-Z0-9]+(?:[_^](?:\{[^{}]+\}|[a-zA-Z0-9]+))*)*"
+                r")(?!\$)",
+                r"$\1$",
+                c,
+            )
+        )
 
     return auto_balance_math_delimiters(text)
 

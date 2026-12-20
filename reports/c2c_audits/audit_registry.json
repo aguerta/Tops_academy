@@ -7208,5 +7208,171 @@
       "usd_per_page": 0.22
     },
     "bottlenecks_count": 2
+  },
+  {
+    "run_id": "20261220_035123_gavilano_cournot_sweezy_pilot_2_66f70f98",
+    "timestamp": "2026-12-20T08:51:23.817884+00:00",
+    "course_id": "gavilano_cournot_sweezy_pilot_2",
+    "course_title": "Gavilano Cournot Sweezy Pilot 2",
+    "conversation_id": "66f70f98-8176-41b5-8275-accc7d8006b1",
+    "workload": {
+      "source_files_count": 2,
+      "pages_or_slides": 42,
+      "input_mb": 0.94,
+      "competencies": 20,
+      "questions": 480,
+      "handouts": 0
+    },
+    "metrics": {
+      "wall_clock_seconds": 638.0,
+      "agent_compute_seconds": 2859.0,
+      "speedup": 4.48,
+      "total_tokens": 6032704,
+      "total_active_tokens": 2141668,
+      "input_tokens": 1523603,
+      "output_tokens": 492850,
+      "total_input_tokens": 1642319,
+      "total_output_tokens": 499349,
+      "cache_read_tokens": 3891036,
+      "pricing_model": "gemini-4-helium",
+      "total_cost_usd": 6.5,
+      "cost_breakdown_usd": {
+        "input_usd": 2.46,
+        "output_usd": 3.75,
+        "cache_read_usd": 0.29,
+        "total_usd": 6.5
+      },
+      "stage_costs_usd": {
+        "stage_1a_vision": 0.0,
+        "stage_1b_cta": 0.44,
+        "stage_3_authors": 4.53,
+        "stage_3b_repairs": 0.0,
+        "stage_5_judges": 1.29,
+        "orchestrator": 0.24,
+        "other_subagents": 0.0,
+        "total_usd": 6.5
+      },
+      "total_turns": 150,
+      "subagents_count": 32,
+      "tool_errors": 9,
+      "stage_1a_max_wall": 0.0,
+      "stage_1b_total_wall": 106.0,
+      "stage_3_max_wall": 104.0,
+      "orchestrator_interventions": 0,
+      "blind_judges": {
+        "passed_first_attempt": true,
+        "badge": "✅ 100% ACUERDO AL PRIMER INTENTO (143/143 REACTIVOS)",
+        "batch_items_count": 143,
+        "initial_errors_count": 0,
+        "repair_iterations": 0,
+        "supervisor_interventions_count": 0,
+        "summary_desc": "Los 9 Blind Judges evaluaron el lote estratificado de 143 reactivos en 1 turno de razonamiento puro cada uno (0 búsquedas web, 100% aislamiento epistémico), logrando un acuerdo psicométrico del 100.0% (143/143) con 0 discrepancias frente al ground truth.",
+        "actions_taken": [
+          "1. **Arbitraje Ciego (`05b_judge_compare.json`)**: 143/143 acuerdos (`100.0% agreement rate`, `0 discrepancias`)."
+        ]
+      }
+    },
+    "unit_economics": {
+      "tokens_per_page": 143635.8,
+      "active_tokens_per_page": 50992.1,
+      "tokens_per_input_kb": 6299.3,
+      "tokens_per_competency": 301635.2,
+      "active_tokens_per_competency": 107083.4,
+      "author_tokens_per_competency": 71834.9,
+      "tokens_per_question": 12568.1,
+      "active_tokens_per_question": 4461.8,
+      "seconds_per_page": 15.19,
+      "seconds_per_question": 1.33,
+      "questions_per_minute": 45.14,
+      "agent_seconds_per_question": 5.96,
+      "output_tokens_per_question": 1040.3,
+      "usd_per_question": 0.01,
+      "usd_per_competency": 0.33,
+      "usd_per_page": 0.15
+    },
+    "bottlenecks_count": 0
+  },
+  {
+    "run_id": "20261220_035124_solow_atlas_pilot_2_ba6a0381",
+    "timestamp": "2026-12-20T08:51:24.554418+00:00",
+    "course_id": "solow_atlas_pilot_2",
+    "course_title": "Solow Atlas Pilot 2",
+    "conversation_id": "ba6a0381-30e9-4041-9403-2635ed76d875",
+    "workload": {
+      "source_files_count": 1,
+      "pages_or_slides": 5,
+      "input_mb": 0.94,
+      "competencies": 5,
+      "questions": 120,
+      "handouts": 0
+    },
+    "metrics": {
+      "wall_clock_seconds": 456.0,
+      "agent_compute_seconds": 1081.0,
+      "speedup": 2.37,
+      "total_tokens": 1815877,
+      "total_active_tokens": 654087,
+      "input_tokens": 405700,
+      "output_tokens": 131184,
+      "total_input_tokens": 516732,
+      "total_output_tokens": 137355,
+      "cache_read_tokens": 1161790,
+      "pricing_model": "gemini-4-helium",
+      "total_cost_usd": 1.89,
+      "cost_breakdown_usd": {
+        "input_usd": 0.78,
+        "output_usd": 1.03,
+        "cache_read_usd": 0.09,
+        "total_usd": 1.89
+      },
+      "stage_costs_usd": {
+        "stage_1a_vision": 0.0,
+        "stage_1b_cta": 0.16,
+        "stage_3_authors": 1.01,
+        "stage_3b_repairs": 0.0,
+        "stage_5_judges": 0.49,
+        "orchestrator": 0.22,
+        "other_subagents": 0.0,
+        "total_usd": 1.89
+      },
+      "total_turns": 49,
+      "subagents_count": 9,
+      "tool_errors": 4,
+      "stage_1a_max_wall": 0.0,
+      "stage_1b_total_wall": 85.0,
+      "stage_3_max_wall": 121.0,
+      "orchestrator_interventions": 0,
+      "blind_judges": {
+        "passed_first_attempt": true,
+        "badge": "✅ 100% ACUERDO AL PRIMER INTENTO (52/52 REACTIVOS)",
+        "batch_items_count": 52,
+        "initial_errors_count": 0,
+        "repair_iterations": 0,
+        "supervisor_interventions_count": 0,
+        "summary_desc": "Los 3 Blind Judges evaluaron el lote estratificado de 52 reactivos en 1 turno de razonamiento puro cada uno (0 búsquedas web, 100% aislamiento epistémico), logrando un acuerdo psicométrico del 100.0% (52/52) con 0 discrepancias frente al ground truth.",
+        "actions_taken": [
+          "1. **Arbitraje Ciego (`05b_judge_compare.json`)**: 52/52 acuerdos (`100.0% agreement rate`, `0 discrepancias`)."
+        ]
+      }
+    },
+    "unit_economics": {
+      "tokens_per_page": 363175.4,
+      "active_tokens_per_page": 130817.4,
+      "tokens_per_input_kb": 1893.6,
+      "tokens_per_competency": 363175.4,
+      "active_tokens_per_competency": 130817.4,
+      "author_tokens_per_competency": 63271.8,
+      "tokens_per_question": 15132.3,
+      "active_tokens_per_question": 5450.7,
+      "seconds_per_page": 91.2,
+      "seconds_per_question": 3.8,
+      "questions_per_minute": 15.79,
+      "agent_seconds_per_question": 9.01,
+      "output_tokens_per_question": 1144.6,
+      "usd_per_question": 0.02,
+      "usd_per_competency": 0.38,
+      "usd_per_page": 0.38
+    },
+    "bottlenecks_count": 0
   }
 ]

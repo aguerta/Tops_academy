@@ -262,7 +262,7 @@ class TestWeightedShardingEdgeCases:
         manifest = plan_shards(cta_path, shards_dir, max_wave_size=10)
 
         assert manifest["total_competencies"] == 45
-        assert manifest["total_waves"] == 3
+        assert manifest["total_waves"] == 5
         assert manifest["max_wave_size"] == 10
 
         # 15 skills -> 15 1:1 skill shards sit at the front of Wave 1 and Wave 2 (heaviest-first)
@@ -665,7 +665,7 @@ class TestCliMainInvocation:
 
         captured = capsys.readouterr()
         assert "Successfully partitioned 32 competencies" in captured.out
-        assert "total waves: 3" in captured.out
+        assert "total waves: 4" in captured.out
         assert "(wave 1)" in captured.out
 
 

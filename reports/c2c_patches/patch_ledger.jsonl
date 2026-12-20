@@ -1877,3 +1877,8 @@
 {"timestamp": "2026-12-20T06:34:15.503555+00:00", "course_id": "micro_course", "total_patches": 2, "healed": 2, "snapped": 0, "degraded": 0, "degraded_pct": 0.0, "alert": false, "by_rule": {"NORMALIZE_ORPHAN_MATH": 2}}
 {"timestamp": "2026-12-20T07:53:52.150305+00:00", "course_id": "micro_course", "total_patches": 2, "healed": 2, "snapped": 0, "degraded": 0, "degraded_pct": 0.0, "alert": false, "by_rule": {"NORMALIZE_ORPHAN_MATH": 2}}
 {"timestamp": "2026-12-20T07:56:51.668167+00:00", "course_id": "micro_course", "total_patches": 2, "healed": 2, "snapped": 0, "degraded": 0, "degraded_pct": 0.0, "alert": false, "by_rule": {"NORMALIZE_ORPHAN_MATH": 2}}
+{"timestamp": "2026-12-20T08:23:38.755353+00:00", "course_id": "macro_solow", "total_patches": 13, "healed": 13, "snapped": 0, "degraded": 0, "degraded_pct": 0.0, "alert": false, "by_rule": {"NORMALIZE_ORPHAN_MATH": 13}}
+{"timestamp": "2026-12-20T08:24:04.626071+00:00", "course_id": "macro_solow", "total_patches": 13, "healed": 13, "snapped": 0, "degraded": 0, "degraded_pct": 0.0, "alert": false, "by_rule": {"NORMALIZE_ORPHAN_MATH": 13}}
+{"timestamp": "2026-12-20T08:24:22.919736+00:00", "course_id": "macro_solow", "total_patches": 13, "healed": 13, "snapped": 0, "degraded": 0, "degraded_pct": 0.0, "alert": false, "by_rule": {"NORMALIZE_ORPHAN_MATH": 13}}
+{"timestamp": "2026-12-20T08:35:11.004186+00:00", "course_id": "micro_course", "total_patches": 2, "healed": 2, "snapped": 0, "degraded": 0, "degraded_pct": 0.0, "alert": false, "by_rule": {"NORMALIZE_ORPHAN_MATH": 2}}
+{"timestamp": "2026-12-20T08:52:40.696486+00:00", "course_id": "micro_course", "total_patches": 2, "healed": 2, "snapped": 0, "degraded": 0, "degraded_pct": 0.0, "alert": false, "by_rule": {"NORMALIZE_ORPHAN_MATH": 2}}

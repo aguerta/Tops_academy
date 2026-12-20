@@ -883,6 +883,23 @@ class PipelineRunner:
 
         shards_dir = self.work_dir / "shards"
         shards_dir.mkdir(parents=True, exist_ok=True)
+        if not self.append and shards_dir.is_dir():
+            # Clean stale shard scripts/JSONs from prior aborted runs so Stage 2 starts hygienically
+            existing_shard_files = list(shards_dir.glob("shard_*.json")) + list(shards_dir.glob("shard_*_data.py"))
+            manifest_missing = not (shards_dir / "pre_shard_manifest.json").is_file()
+            cta_mtime = cta_file.stat().st_mtime if cta_file.is_file() else 0.0
+            for sf in existing_shard_files:
+                try:
+                    sf.unlink(missing_ok=True)
+                except Exception:
+                    pass
+            templates_dir = self.work_dir / "templates"
+            if templates_dir.is_dir() and (manifest_missing or any(tf.stat().st_mtime < cta_mtime for tf in templates_dir.glob("*.json"))):
+                for tf in templates_dir.glob("*.json"):
+                    try:
+                        tf.unlink(missing_ok=True)
+                    except Exception:
+                        pass
         eff_shards_k = self.shards_k
         eff_comps_per_shard = self.comps_per_shard
         eff_tpl_per_mod = self.templates_per_modality
@@ -3333,12 +3350,22 @@ class PipelineRunner:
         # Collision guard: prevent silently overwriting or reusing an existing course_id.
         if not self.append:
             published_json = self.output_dir / f"{self.course_id}.json"
-            existing_work_entries = list(self.work_dir.iterdir()) if self.work_dir.is_dir() else []
-            # Ignore a freshly created empty logs/ dir if bootstrap already ran mkdir above.
-            non_empty_work = [
-                p for p in existing_work_entries
-                if not (p.name == "logs" and p.is_dir() and not any(p.iterdir()))
-            ]
+            # Only real pipeline progress counts as "taken". Bootstrap's own leftovers (logs/, bootstrap.log,
+            # manifests, dispatch/, lockfile, timings) are NOT conflicts: they come from this very run or from
+            # an aborted bootstrap that never produced any course content.
+            progress_markers = (
+                "cta.json", "cta.md", "cta_data.py", "cta.cert.json", "cta_parts",
+                "shards", "templates", "verification",
+                "course.json", "course_verified.json", "judge_report.json",
+            )
+            non_empty_work = []
+            if self.work_dir.is_dir():
+                for marker in progress_markers:
+                    mp = self.work_dir / marker
+                    if mp.is_file() and mp.stat().st_size > 0:
+                        non_empty_work.append(mp)
+                    elif mp.is_dir() and any(mp.iterdir()):
+                        non_empty_work.append(mp)
             conflicts: List[str] = []
             if published_json.is_file():
                 conflicts.append(published_json.as_posix())

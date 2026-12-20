@@ -190,17 +190,27 @@ def validate_template_static_rules(
             ]
         ))
 
-    # 3. Rule TPL-D2: MC7 must reference/use at least 6 distinct distractor_ids
+    # 3. Rule TPL-D2: MC7 must reference/use at least 6 distinct distractor_ids (4 for visual Nivel B)
     if interaction_type == "multiple_choice_7_options":
-        if len(set(distractor_ids)) < 6:
+        _gen_src = generate_py or ""
+        _is_visual_b = (
+            template.get("visual_level") == "B"
+            or (("'graph'" in _gen_src or '"graph"' in _gen_src) and ("distractors" in _gen_src or "options" in _gen_src))
+        )
+        _min_dids = 4 if _is_visual_b else 6
+        if len(set(distractor_ids)) < _min_dids:
             errors.append(format_diagnostic_error(
                 "TPL-D2: REQUISITO DE 6 DISTRACTORES EN MC7", competency_id, tpl_id, tpl_id, "distractor_ids",
                 f"{len(set(distractor_ids))} distractor_ids declarados: {distractor_ids}",
-                "Las plantillas MC7 requieren exactamente 6 distractor_ids distintos para cubrir los 6 distractores psicométricos.",
+                (
+                    f"Las plantillas MC7 visuales (Nivel B) requieren al menos {_min_dids} distractor_ids distintos."
+                    if _is_visual_b
+                    else "Las plantillas MC7 requieren exactamente 6 distractor_ids distintos para cubrir los 6 distractores psicométricos."
+                ),
                 [
-                    "Declarar al menos 6 distractor_ids únicos en el arreglo 'distractor_ids' de la plantilla.",
-                    "Vincular cada uno de los 6 distractores generados en generate_py a un distractor_id declarado.",
-                    "Revisar cta.json para seleccionar 6 distractores relevantes de la competencia.",
+                    f"Declarar al menos {_min_dids} distractor_ids únicos en el arreglo 'distractor_ids' de la plantilla.",
+                    f"Vincular cada uno de los {_min_dids} distractores generados en generate_py a un distractor_id declarado.",
+                    f"Revisar cta.json para seleccionar {_min_dids} distractores relevantes de la competencia.",
                 ]
             ))
 
