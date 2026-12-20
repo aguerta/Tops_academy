@@ -314,8 +314,10 @@ Estos payloads sirven como contrato directo para ingeniería frontend y plantill
   - **Nivel A:** máximo 1 plantilla con `graph` por competencia; al menos 1 parámetro clave debe vivir exclusivamente en la gráfica (anti-decorativo).
   - **Nivel B:** **5–6 opciones** visuales distintas (prohibido 7), etiquetas `value` breves y neutras (`<= 72c`), activado **solo por criterio semántico** (sin cuota automática en `MS`).
 - **Plataforma (`7c800e8`):** `CoordinatePlane.tsx` y `types.ts` extendidos con `x_min`/`x_max` y estilo `'dotted'`.
-- **Cursos en plataforma tras purga:** `bcrp_dg_cap02_datos` (768), `solow_v17_m20` (570) y `atlas_graficos_curado` (11, en revisión). Se eliminaron `estadistica_3_facts_concepts`, `gavilano_cournot_sweezy_pilot_4` y `mateco_k3_todo_o_nada`.
-- **Acciones de optimización detectadas al auditar `atlas_graficos_curado.json`:**
-  - `0` errores en `graph_checks.py`, pero `Q-C05-179` presenta delimitadores/variables LaTeX perdidas (`=0.35$, =0.65$ y capital total $`), `Q-ATL-RAMSEY` y `Q-ATL-SLUTSKY` declaran `multiple_choice_7_options` con 6 opciones, y los 11 ítems carecen de `explanation`/`solution`.
+- **Cursos en plataforma tras purga:** únicamente `bcrp_dg_cap02_datos` (768) y `solow_v17_m20` (570). Se eliminaron `estadistica_3_facts_concepts`, `gavilano_cournot_sweezy_pilot_4` y `mateco_k3_todo_o_nada` (vía `delete_course.py`), y se retiró `atlas_graficos_curado.json` (vía `git rm`) tras corregirlo y commitearlo en `15dbde0`.
+- **Corrección registrada en `atlas_graficos_curado.json` (`15dbde0`):**
+  - `0` errores en `graph_checks.py`, todos los ítems incluyen `detailed_solution` y `hints` (3).
+  - Reparado LaTeX truncado en `Q-C05-179` (`stem`, `opt_a`, `opt_d`: `$p=0.35$`, `$q=0.65$`, `$N=3$`, `$0$`, `$3$`).
+  - Añadida 7.ª opción con `error_rationale` a `Q-ATL-RAMSEY` y `Q-ATL-SLUTSKY` para cumplir `multiple_choice_7_options` (`7/7`).
   - Pendiente: endurecer detección de LaTeX truncado y consistencia `interaction_type` vs. `len(options)` en los validadores deterministas.
   - Ver handoff completo para Trello (*Lo avanzado*) en [`HANDOFF_VISUAL_ATLAS_V2.md`](file:///d:/Augusto/personal_portfolio/Tops_academy/docs/future_milestones/HANDOFF_VISUAL_ATLAS_V2.md).

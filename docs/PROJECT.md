@@ -20,7 +20,7 @@ The system delivers a complete, local, self-contained educational ecosystem comp
      - "Ready to practice?" launcher modal with question count and estimated time.
      - Practice session runner with real-time progress indicator, randomized question presentation, and independent option shuffling.
      - KaTeX LaTeX typesetting with inline ($...$) and display ($$...$$) math.
-     - Native SVG `<CoordinatePlane />` vector graphing component rendering axes, grids, curves, and open/closed points.
+     - Native SVG `<CoordinatePlane />` vector graphing component rendering axes, grids, curves (`domain`/`x_min`/`x_max`, `solid`/`dashed`/`dotted`), `state_graph` transitions, multi-panel diagrams, and open/closed points, gated in C2C by `engine/graph_checks.py` (Level A exclusive visual data, max 1 graph/competency; Level B semantic 5–6 distinct visual options with neutral labels).
      - Client-side Math Equivalence Engine (`mathjs` AST normalizer + Monte Carlo sampler) supporting Spanish decimal comma (`0,8333` $\equiv$ `0.8333`), fraction/decimal equivalence (`5/6` $\equiv$ `0,8333`), algebraic expansion/factoring, negative powers, Greek letters, and tolerance bounds (81 verified adversarial cases).
      - Progressive hint reveal (3 to 5 hints), instant feedback toast with downward speech bubble pointer, and step-by-step solution expansion.
      - **3-Strikes Solution Reveal Safeguard**: Tracks consecutive incorrect attempts per item; on the 3rd failed attempt, locks inputs ("Maximum attempts reached 3/3"), auto-expands the step-by-step solution and misconception warning, awards 0 credit, and enables advancing.

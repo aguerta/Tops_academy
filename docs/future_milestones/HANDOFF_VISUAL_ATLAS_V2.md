@@ -24,23 +24,21 @@
   - `estadistica_3_facts_concepts`
   - `gavilano_cournot_sweezy_pilot_4`
   - `mateco_k3_todo_o_nada`
-- Cursos vigentes en plataforma: **`bcrp_dg_cap02_datos`** (768 preg.), **`solow_v17_m20`** (570 preg.), y **`atlas_graficos_curado`** (11 preg., en revisión como muestrario visual).
+- Cursos vigentes en plataforma tras retirar también `atlas_graficos_curado` (corregido en commit `15dbde0` y luego removido con `git rm` para preservarlo en historial): **`bcrp_dg_cap02_datos`** (768 preg.) y **`solow_v17_m20`** (570 preg.).
 
 ---
 
-## 2. Evaluación de `atlas_graficos_curado.json` (11 reactivos)
+## 2. Evaluación, Corrección y Retiro de `atlas_graficos_curado.json` (11 reactivos)
 
-- **Fortalezas:** 0 errores bajo `validate_question_graphs(..., strict=True)`. Cubre 4 dominios (Gavilano, Solow, Rincón, Atlas), Nivel A (cartesiano y `adversarial_break`), Nivel B (`multiple_select` de 5–6 gráficos y `state_graph`), doble panel Ramsey y descomposición de Slutsky. Todos tienen 3 pistas.
-- **Defectos a corregir antes de usarlo para estudio autónomo:**
-  1. `Q-C05-179` (`U3-RIN`): LaTeX corrupto en el `stem` (`"con =0.35$, =0.65$ y capital total $."` — faltan `$p`, `$q`, `$N`).
-  2. `Q-ATL-RAMSEY` y `Q-ATL-SLUTSKY` (`U4-ATL`): `interaction_type: "multiple_choice_7_options"` pero solo tienen **6 opciones** (`opts=6`).
-  3. Los 11 reactivos tienen `explanation`/`solution` vacío (`len=0`).
-  4. En los `multiple_select` visuales, `opt["value"]` es `None` (dependen de `content`/`graph`).
+- **Fortalezas:** 0 errores bajo `validate_question_graphs(..., strict=True)`. Cubre 4 dominios (Gavilano, Solow, Rincón, Atlas), Nivel A (cartesiano y `adversarial_break`), Nivel B (`multiple_select` de 5–6 gráficos y `state_graph`), doble panel Ramsey y descomposición de Slutsky. Todos cuentan con 3 pistas y `detailed_solution` (corregimos la nota previa: el campo real del esquema es `detailed_solution` y `content`, no `explanation`/`value`).
+- **Correcciones aplicadas en commit `15dbde0` antes de retirarlo de `courses/`:**
+  1. `Q-C05-179` (`U3-RIN`): reparado LaTeX truncado en `stem` (`$p=0.35$, $q=0.65$, $N=3$`), `opt_a` (`$0$ y $3$`) y `opt_d` (`$N=3$`).
+  2. `Q-ATL-RAMSEY` y `Q-ATL-SLUTSKY` (`U4-ATL`): añadido distractor `opt_g` (`option_id: "G"`) con `error_rationale` para cumplir estrictamente `multiple_choice_7_options` (`7/7` opciones).
+- **Retiro:** eliminado del árbol activo de `courses/` mediante `git rm` para dejar en plataforma únicamente **De Gregorio (`bcrp_dg_cap02_datos`)** y **Solow (`solow_v17_m20`)**. El JSON corregido permanece recuperable desde el commit `15dbde0`.
 
 ---
 
 ## 3. Pendientes / Próximas Optimizaciones
-1. Corregir `Q-C05-179` y alinear `Q-ATL-RAMSEY` / `Q-ATL-SLUTSKY` (o retirar `atlas_graficos_curado` si ya solo se requiere para QA visual).
-2. Validar `atlas_graficos_curado` (y futuros pilotos visuales) visualmente en el navegador con `CoordinatePlane.tsx`.
-3. Añadir chequeo estricto de LaTeX truncado (ej. `=0.35$` sin variable izquierda) y consistencia `interaction_type` vs `len(options)` en `graph_checks.py` / `check_templates.py`.
-4. Subir esta tarjeta al tablero real de **Trello → Lo avanzado** una vez conectado el plugin oficial de Trello.
+1. Añadir chequeo estricto de LaTeX truncado (ej. `=0.35$` sin variable izquierda) y consistencia `interaction_type` vs. `len(options)` en `graph_checks.py` / `check_templates.py`.
+2. Validar futuros pilotos visuales directamente en el navegador con `CoordinatePlane.tsx` (`domain`/`x_min`/`x_max`/`dotted`).
+3. Subir esta tarjeta al tablero real de **Trello → Lo avanzado** una vez conectado el plugin oficial de Trello.
