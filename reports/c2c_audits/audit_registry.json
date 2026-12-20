@@ -7038,5 +7038,175 @@
       "usd_per_page": 0.18
     },
     "bottlenecks_count": 0
+  },
+  {
+    "run_id": "20261220_024156_rincon_atlas_pilot_4cce01c5",
+    "timestamp": "2026-12-20T07:41:56.356244+00:00",
+    "course_id": "rincon_atlas_pilot",
+    "course_title": "Rincon Atlas Pilot",
+    "conversation_id": "4cce01c5-4cf4-4b9f-8a90-80a15080d723",
+    "workload": {
+      "source_files_count": 1,
+      "pages_or_slides": 22,
+      "input_mb": 0.66,
+      "competencies": 11,
+      "questions": 0,
+      "handouts": 0
+    },
+    "metrics": {
+      "wall_clock_seconds": 393.0,
+      "agent_compute_seconds": 1552.0,
+      "speedup": 3.95,
+      "total_tokens": 2845206,
+      "total_active_tokens": 1123153,
+      "input_tokens": 796238,
+      "output_tokens": 252522,
+      "total_input_tokens": 869322,
+      "total_output_tokens": 253831,
+      "cache_read_tokens": 1722053,
+      "pricing_model": "gemini-4-helium",
+      "total_cost_usd": 3.34,
+      "cost_breakdown_usd": {
+        "input_usd": 1.3,
+        "output_usd": 1.9,
+        "cache_read_usd": 0.13,
+        "total_usd": 3.34
+      },
+      "stage_costs_usd": {
+        "stage_1a_vision": 0.0,
+        "stage_1b_cta": 0.2,
+        "stage_3_authors": 1.93,
+        "stage_3b_repairs": 0.1,
+        "stage_5_judges": 0.98,
+        "orchestrator": 0.13,
+        "other_subagents": 0.0,
+        "total_usd": 3.34
+      },
+      "total_turns": 76,
+      "subagents_count": 18,
+      "tool_errors": 2,
+      "stage_1a_max_wall": 0.0,
+      "stage_1b_total_wall": 82.0,
+      "stage_3_max_wall": 120.0,
+      "orchestrator_interventions": 0,
+      "blind_judges": {
+        "passed_first_attempt": false,
+        "badge": "⚠️ NO PASÓ AL PRIMER INTENTO — APROBADO POST-REJUDGE (114/114 REACTIVOS)",
+        "batch_items_count": 114,
+        "initial_errors_count": 0,
+        "repair_iterations": 0,
+        "supervisor_interventions_count": 0,
+        "summary_desc": "La Ronda 1 de Blind Judges registró 1 discrepancia(s), por lo que no hubo acuerdo limpio al primer intento. Tras correcciones y Rejudge, el resultado final alcanzó 100.0% de acuerdo (0 discrepancias).",
+        "actions_taken": [
+          "1. **Ronda 1 (`judge_report_round_1.json` / `rounds_history`)**: 1 discrepancia(s) detectada(s).",
+          "2. **Bucle de Auto-Reparación / Rejudge**: 2 ola(s) de jueces ejecutada(s) (0 intervenciones de supervisor).",
+          "3. **Resultado Final Post-Rejudge (`judge_report.json`)**: ✅ Aprobado (`100.0% agreement rate`, `0 discrepancias` sobre 114 reactivos)."
+        ]
+      }
+    },
+    "unit_economics": {
+      "tokens_per_page": 129327.5,
+      "active_tokens_per_page": 51052.4,
+      "tokens_per_input_kb": 4222.0,
+      "tokens_per_competency": 258655.1,
+      "active_tokens_per_competency": 102104.8,
+      "author_tokens_per_competency": 53988.4,
+      "tokens_per_question": 0.0,
+      "active_tokens_per_question": 0.0,
+      "seconds_per_page": 17.86,
+      "seconds_per_question": 0.0,
+      "questions_per_minute": 0.0,
+      "agent_seconds_per_question": 0.0,
+      "output_tokens_per_question": 0.0,
+      "usd_per_question": 0.0,
+      "usd_per_competency": 0.3,
+      "usd_per_page": 0.15
+    },
+    "bottlenecks_count": 0
+  },
+  {
+    "run_id": "20261220_031245_rincon_atlas_pilot_710adc54",
+    "timestamp": "2026-12-20T08:12:45.194188+00:00",
+    "course_id": "rincon_atlas_pilot",
+    "course_title": "Rincon Atlas Pilot",
+    "conversation_id": "710adc54-47fa-4736-be53-d6f4375246fb",
+    "workload": {
+      "source_files_count": 1,
+      "pages_or_slides": 22,
+      "input_mb": 0.66,
+      "competencies": 11,
+      "questions": 0,
+      "handouts": 0
+    },
+    "metrics": {
+      "wall_clock_seconds": 657.0,
+      "agent_compute_seconds": 2243.0,
+      "speedup": 3.41,
+      "total_tokens": 5190738,
+      "total_active_tokens": 1609449,
+      "input_tokens": 1163180,
+      "output_tokens": 319933,
+      "total_input_tokens": 1285700,
+      "total_output_tokens": 323749,
+      "cache_read_tokens": 3581289,
+      "pricing_model": "gemini-4-helium",
+      "total_cost_usd": 4.63,
+      "cost_breakdown_usd": {
+        "input_usd": 1.93,
+        "output_usd": 2.43,
+        "cache_read_usd": 0.27,
+        "total_usd": 4.63
+      },
+      "stage_costs_usd": {
+        "stage_1a_vision": 0.0,
+        "stage_1b_cta": 0.25,
+        "stage_3_authors": 2.38,
+        "stage_3b_repairs": 0.42,
+        "stage_5_judges": 1.34,
+        "orchestrator": 0.24,
+        "other_subagents": 0.0,
+        "total_usd": 4.63
+      },
+      "total_turns": 116,
+      "subagents_count": 20,
+      "tool_errors": 9,
+      "stage_1a_max_wall": 0.0,
+      "stage_1b_total_wall": 99.0,
+      "stage_3_max_wall": 234.0,
+      "orchestrator_interventions": 0,
+      "blind_judges": {
+        "passed_first_attempt": false,
+        "badge": "⚠️ NO PASÓ AL PRIMER INTENTO — APROBADO POST-REJUDGE (112/112 REACTIVOS)",
+        "batch_items_count": 112,
+        "initial_errors_count": 0,
+        "repair_iterations": 0,
+        "supervisor_interventions_count": 0,
+        "summary_desc": "La Ronda 1 de Blind Judges registró 5 discrepancia(s), por lo que no hubo acuerdo limpio al primer intento. Tras correcciones y Rejudge, el resultado final alcanzó 100.0% de acuerdo (0 discrepancias).",
+        "actions_taken": [
+          "1. **Ronda 1 (`judge_report_round_1.json` / `rounds_history`)**: 5 discrepancia(s) detectada(s).",
+          "2. **Bucle de Auto-Reparación / Rejudge**: 2 ola(s) de jueces ejecutada(s) (0 intervenciones de supervisor).",
+          "3. **Resultado Final Post-Rejudge (`judge_report.json`)**: ✅ Aprobado (`100.0% agreement rate`, `0 discrepancias` sobre 112 reactivos)."
+        ]
+      }
+    },
+    "unit_economics": {
+      "tokens_per_page": 235942.6,
+      "active_tokens_per_page": 73156.8,
+      "tokens_per_input_kb": 7702.5,
+      "tokens_per_competency": 471885.3,
+      "active_tokens_per_competency": 146313.5,
+      "author_tokens_per_competency": 64458.3,
+      "tokens_per_question": 0.0,
+      "active_tokens_per_question": 0.0,
+      "seconds_per_page": 29.86,
+      "seconds_per_question": 0.0,
+      "questions_per_minute": 0.0,
+      "agent_seconds_per_question": 0.0,
+      "output_tokens_per_question": 0.0,
+      "usd_per_question": 0.0,
+      "usd_per_competency": 0.42,
+      "usd_per_page": 0.21
+    },
+    "bottlenecks_count": 2
   }
 ]

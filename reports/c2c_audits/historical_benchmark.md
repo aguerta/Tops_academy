@@ -1,12 +1,14 @@
 # Content-to-Course: Registro Histórico y Evolución de Rendimiento
 
 > [!NOTE]
-> Este documento se actualiza automáticamente con cada auditoría ejecutada. Última actualización: `2026-12-19 20:00:07`. Total de ejecuciones auditadas: **99**.
+> Este documento se actualiza automáticamente con cada auditoría ejecutada. Última actualización: `2026-12-20 03:12:45`. Total de ejecuciones auditadas: **101**.
 
 ## 1. Matriz de Evolución Temporal (Normalizada por Carga de Contenido)
 
 | Fecha | Run / Curso | Input (Pág / MB) | Output (Comp / Preg) | Tiempo de Pared | Speedup | Tokens Totales | Costo (USD) | Tok / Preg | Seg / Preg | Blind Judges (1st) | Intervenciones | Bottlenecks |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-20 08:12` | **rincon_atlas_pilot** (`710adc54`) | 22 pág (0.66 MB) | 11 comp / 0 preg | 10.9 min (657.0s) | **3.41x** | 5,190,738 | **`$4.63`** | **0.0** | **0.0s** | ❌ Falló | 🛠️ 0 | ⚠️ 2 |
+| `2026-12-20 07:41` | **rincon_atlas_pilot** (`4cce01c5`) | 22 pág (0.66 MB) | 11 comp / 0 preg | 6.5 min (393.0s) | **3.95x** | 2,845,206 | **`$3.34`** | **0.0** | **0.0s** | ❌ Falló | 🛠️ 0 | ✅ 0 |
 | `2026-12-20 01:00` | **bcrp_dg_cap02_datos** (`684a0225`) | 47 pág (1.34 MB) | 24 comp / 0 preg | 10.0 min (600.0s) | **5.6x** | 7,441,641 | **`$8.33`** | **0.0** | **0.0s** | ❌ Falló | 🛠️ 0 | ✅ 0 |
 | `2026-12-09 20:30` | **mateco_k3_todo_o_nada** (`d03c3f76`) | 90 pág (5.37 MB) | 32 comp / 0 preg | 14.9 min (892.0s) | **6.09x** | 12,098,027 | **`$13.15`** | **0.0** | **0.0s** | ❌ Falló | 🛠️ 0 | ✅ 0 |
 | `2026-12-03 16:58` | **estadistica_3_final_k3_f_c** (`9162a0e8`) | 43 pág (0.38 MB) | 24 comp / 0 preg | 14.0 min (842.0s) | **5.35x** | 7,714,599 | **`$8.56`** | **0.0** | **0.0s** | ❌ Falló | 🛠️ 0 | ✅ 0 |
@@ -111,8 +113,8 @@
 
 ## 2. Métricas Promedio del Sistema (Baselines Globales)
 
-- **Factor de Aceleración Paralela Promedio**: `4.89x`
-- **Costo Estimado Promedio (Gemini 4 Helium)**: `$14.98 USD`
+- **Factor de Aceleración Paralela Promedio**: `4.87x`
+- **Costo Estimado Promedio (Gemini 4 Helium)**: `$14.76 USD`
 - **Densidad de Tokens Promedio por Pregunta**: `42,196.6 tokens/pregunta`
 - **Latencia Promedio por Pregunta Validada**: `4.87 s/pregunta`
 - **Rendimiento Promedio de Generación**: `27.08 preguntas/minuto`
