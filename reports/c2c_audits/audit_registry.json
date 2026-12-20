@@ -7374,5 +7374,258 @@
       "usd_per_page": 0.38
     },
     "bottlenecks_count": 0
+  },
+  {
+    "run_id": "20261220_041613_solow_atlas_pilot_3_b38d42be",
+    "timestamp": "2026-12-20T09:16:13.024546+00:00",
+    "course_id": "solow_atlas_pilot_3",
+    "course_title": "Solow Atlas Pilot 3",
+    "conversation_id": "b38d42be-594a-4483-bba0-d0d3c1c26cd4",
+    "workload": {
+      "source_files_count": 1,
+      "pages_or_slides": 5,
+      "input_mb": 0.94,
+      "competencies": 5,
+      "questions": 0,
+      "handouts": 0
+    },
+    "metrics": {
+      "wall_clock_seconds": 466.0,
+      "agent_compute_seconds": 1244.0,
+      "speedup": 2.67,
+      "total_tokens": 1926843,
+      "total_active_tokens": 716384,
+      "input_tokens": 485605,
+      "output_tokens": 156157,
+      "total_input_tokens": 558872,
+      "total_output_tokens": 157512,
+      "cache_read_tokens": 1210459,
+      "pricing_model": "gemini-4-helium",
+      "total_cost_usd": 2.11,
+      "cost_breakdown_usd": {
+        "input_usd": 0.84,
+        "output_usd": 1.18,
+        "cache_read_usd": 0.09,
+        "total_usd": 2.11
+      },
+      "stage_costs_usd": {
+        "stage_1a_vision": 0.0,
+        "stage_1b_cta": 0.17,
+        "stage_3_authors": 1.22,
+        "stage_3b_repairs": 0.1,
+        "stage_5_judges": 0.49,
+        "orchestrator": 0.13,
+        "other_subagents": 0.0,
+        "total_usd": 2.11
+      },
+      "total_turns": 53,
+      "subagents_count": 11,
+      "tool_errors": 3,
+      "stage_1a_max_wall": 0.0,
+      "stage_1b_total_wall": 87.0,
+      "stage_3_max_wall": 186.0,
+      "orchestrator_interventions": 0,
+      "blind_judges": {
+        "passed_first_attempt": false,
+        "badge": "⚠️ NO PASÓ AL PRIMER INTENTO — APROBADO POST-REJUDGE (52/52 REACTIVOS)",
+        "batch_items_count": 52,
+        "initial_errors_count": 0,
+        "repair_iterations": 0,
+        "supervisor_interventions_count": 0,
+        "summary_desc": "La Ronda 1 de Blind Judges registró 1 discrepancia(s), por lo que no hubo acuerdo limpio al primer intento. Tras correcciones y Rejudge, el resultado final alcanzó 100.0% de acuerdo (0 discrepancias).",
+        "actions_taken": [
+          "1. **Ronda 1 (`judge_report_round_1.json` / `rounds_history`)**: 1 discrepancia(s) detectada(s).",
+          "2. **Bucle de Auto-Reparación / Rejudge**: 2 ola(s) de jueces ejecutada(s) (0 intervenciones de supervisor).",
+          "3. **Resultado Final Post-Rejudge (`judge_report.json`)**: ✅ Aprobado (`100.0% agreement rate`, `0 discrepancias` sobre 52 reactivos)."
+        ]
+      }
+    },
+    "unit_economics": {
+      "tokens_per_page": 385368.6,
+      "active_tokens_per_page": 143276.8,
+      "tokens_per_input_kb": 2009.3,
+      "tokens_per_competency": 385368.6,
+      "active_tokens_per_competency": 143276.8,
+      "author_tokens_per_competency": 72274.0,
+      "tokens_per_question": 0.0,
+      "active_tokens_per_question": 0.0,
+      "seconds_per_page": 93.2,
+      "seconds_per_question": 0.0,
+      "questions_per_minute": 0.0,
+      "agent_seconds_per_question": 0.0,
+      "output_tokens_per_question": 0.0,
+      "usd_per_question": 0.0,
+      "usd_per_competency": 0.42,
+      "usd_per_page": 0.42
+    },
+    "bottlenecks_count": 0
+  },
+  {
+    "run_id": "20261220_074627_gavilano_cournot_sweezy_pilot_3_1aa90834",
+    "timestamp": "2026-12-20T12:46:27.165584+00:00",
+    "course_id": "gavilano_cournot_sweezy_pilot_3",
+    "course_title": "Gavilano Cournot Sweezy Pilot 3",
+    "conversation_id": "1aa90834-1aea-4394-894a-e1072987eb51",
+    "workload": {
+      "source_files_count": 2,
+      "pages_or_slides": 42,
+      "input_mb": 0.94,
+      "competencies": 21,
+      "questions": 0,
+      "handouts": 0
+    },
+    "metrics": {
+      "wall_clock_seconds": 586.0,
+      "agent_compute_seconds": 3109.0,
+      "speedup": 5.31,
+      "total_tokens": 6742114,
+      "total_active_tokens": 2305781,
+      "input_tokens": 1705267,
+      "output_tokens": 521564,
+      "total_input_tokens": 1782456,
+      "total_output_tokens": 523325,
+      "cache_read_tokens": 4436333,
+      "pricing_model": "gemini-4-helium",
+      "total_cost_usd": 6.93,
+      "cost_breakdown_usd": {
+        "input_usd": 2.67,
+        "output_usd": 3.92,
+        "cache_read_usd": 0.33,
+        "total_usd": 6.93
+      },
+      "stage_costs_usd": {
+        "stage_1a_vision": 0.0,
+        "stage_1b_cta": 0.49,
+        "stage_3_authors": 4.88,
+        "stage_3b_repairs": 0.0,
+        "stage_5_judges": 1.42,
+        "orchestrator": 0.14,
+        "other_subagents": 0.0,
+        "total_usd": 6.93
+      },
+      "total_turns": 161,
+      "subagents_count": 33,
+      "tool_errors": 10,
+      "stage_1a_max_wall": 0.0,
+      "stage_1b_total_wall": 133.0,
+      "stage_3_max_wall": 137.0,
+      "orchestrator_interventions": 0,
+      "blind_judges": {
+        "passed_first_attempt": true,
+        "badge": "✅ 100% ACUERDO AL PRIMER INTENTO (143/143 REACTIVOS)",
+        "batch_items_count": 143,
+        "initial_errors_count": 0,
+        "repair_iterations": 0,
+        "supervisor_interventions_count": 0,
+        "summary_desc": "Los 9 Blind Judges evaluaron el lote estratificado de 143 reactivos en 1 turno de razonamiento puro cada uno (0 búsquedas web, 100% aislamiento epistémico), logrando un acuerdo psicométrico del 100.0% (143/143) con 0 discrepancias frente al ground truth.",
+        "actions_taken": [
+          "1. **Arbitraje Ciego (`05b_judge_compare.json`)**: 143/143 acuerdos (`100.0% agreement rate`, `0 discrepancias`)."
+        ]
+      }
+    },
+    "unit_economics": {
+      "tokens_per_page": 160526.5,
+      "active_tokens_per_page": 54899.5,
+      "tokens_per_input_kb": 7040.0,
+      "tokens_per_competency": 321053.0,
+      "active_tokens_per_competency": 109799.1,
+      "author_tokens_per_competency": 74827.6,
+      "tokens_per_question": 0.0,
+      "active_tokens_per_question": 0.0,
+      "seconds_per_page": 13.95,
+      "seconds_per_question": 0.0,
+      "questions_per_minute": 0.0,
+      "agent_seconds_per_question": 0.0,
+      "output_tokens_per_question": 0.0,
+      "usd_per_question": 0.0,
+      "usd_per_competency": 0.33,
+      "usd_per_page": 0.16
+    },
+    "bottlenecks_count": 0
+  },
+  {
+    "run_id": "20261220_140343_gavilano_cournot_sweezy_pilot_4_2eb88aed",
+    "timestamp": "2026-12-20T19:03:43.965474+00:00",
+    "course_id": "gavilano_cournot_sweezy_pilot_4",
+    "course_title": "Gavilano Cournot Sweezy Pilot 4",
+    "conversation_id": "2eb88aed-068e-4f51-aa2c-8bce97d98cd3",
+    "workload": {
+      "source_files_count": 2,
+      "pages_or_slides": 42,
+      "input_mb": 0.94,
+      "competencies": 21,
+      "questions": 0,
+      "handouts": 0
+    },
+    "metrics": {
+      "wall_clock_seconds": 642.0,
+      "agent_compute_seconds": 3348.0,
+      "speedup": 5.21,
+      "total_tokens": 7131161,
+      "total_active_tokens": 2469334,
+      "input_tokens": 1828496,
+      "output_tokens": 561428,
+      "total_input_tokens": 1905983,
+      "total_output_tokens": 563351,
+      "cache_read_tokens": 4661827,
+      "pricing_model": "gemini-4-helium",
+      "total_cost_usd": 7.43,
+      "cost_breakdown_usd": {
+        "input_usd": 2.86,
+        "output_usd": 4.23,
+        "cache_read_usd": 0.35,
+        "total_usd": 7.43
+      },
+      "stage_costs_usd": {
+        "stage_1a_vision": 0.0,
+        "stage_1b_cta": 0.48,
+        "stage_3_authors": 5.14,
+        "stage_3b_repairs": 0.3,
+        "stage_5_judges": 1.37,
+        "orchestrator": 0.14,
+        "other_subagents": 0.0,
+        "total_usd": 7.43
+      },
+      "total_turns": 175,
+      "subagents_count": 37,
+      "tool_errors": 11,
+      "stage_1a_max_wall": 0.0,
+      "stage_1b_total_wall": 131.0,
+      "stage_3_max_wall": 169.0,
+      "orchestrator_interventions": 0,
+      "blind_judges": {
+        "passed_first_attempt": false,
+        "badge": "⚠️ NO PASÓ AL PRIMER INTENTO — APROBADO POST-REJUDGE (143/143 REACTIVOS)",
+        "batch_items_count": 143,
+        "initial_errors_count": 0,
+        "repair_iterations": 0,
+        "supervisor_interventions_count": 0,
+        "summary_desc": "La Ronda 1 de Blind Judges registró 3 discrepancia(s), por lo que no hubo acuerdo limpio al primer intento. Tras correcciones y Rejudge, el resultado final alcanzó 100.0% de acuerdo (0 discrepancias).",
+        "actions_taken": [
+          "1. **Ronda 1 (`judge_report_round_1.json` / `rounds_history`)**: 3 discrepancia(s) detectada(s).",
+          "2. **Bucle de Auto-Reparación / Rejudge**: 2 ola(s) de jueces ejecutada(s) (0 intervenciones de supervisor).",
+          "3. **Resultado Final Post-Rejudge (`judge_report.json`)**: ✅ Aprobado (`100.0% agreement rate`, `0 discrepancias` sobre 143 reactivos)."
+        ]
+      }
+    },
+    "unit_economics": {
+      "tokens_per_page": 169789.5,
+      "active_tokens_per_page": 58793.7,
+      "tokens_per_input_kb": 7446.3,
+      "tokens_per_competency": 339579.1,
+      "active_tokens_per_competency": 117587.3,
+      "author_tokens_per_competency": 77904.7,
+      "tokens_per_question": 0.0,
+      "active_tokens_per_question": 0.0,
+      "seconds_per_page": 15.29,
+      "seconds_per_question": 0.0,
+      "questions_per_minute": 0.0,
+      "agent_seconds_per_question": 0.0,
+      "output_tokens_per_question": 0.0,
+      "usd_per_question": 0.0,
+      "usd_per_competency": 0.35,
+      "usd_per_page": 0.18
+    },
+    "bottlenecks_count": 0
   }
 ]

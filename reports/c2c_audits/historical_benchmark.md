@@ -1,12 +1,15 @@
 # Content-to-Course: Registro Histórico y Evolución de Rendimiento
 
 > [!NOTE]
-> Este documento se actualiza automáticamente con cada auditoría ejecutada. Última actualización: `2026-12-20 03:51:24`. Total de ejecuciones auditadas: **103**.
+> Este documento se actualiza automáticamente con cada auditoría ejecutada. Última actualización: `2026-12-20 14:03:43`. Total de ejecuciones auditadas: **106**.
 
 ## 1. Matriz de Evolución Temporal (Normalizada por Carga de Contenido)
 
 | Fecha | Run / Curso | Input (Pág / MB) | Output (Comp / Preg) | Tiempo de Pared | Speedup | Tokens Totales | Costo (USD) | Tok / Preg | Seg / Preg | Blind Judges (1st) | Intervenciones | Bottlenecks |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `2026-12-20 19:03` | **gavilano_cournot_sweezy_pilot_4** (`2eb88aed`) | 42 pág (0.94 MB) | 21 comp / 0 preg | 10.7 min (642.0s) | **5.21x** | 7,131,161 | **`$7.43`** | **0.0** | **0.0s** | ❌ Falló | 🛠️ 0 | ✅ 0 |
+| `2026-12-20 12:46` | **gavilano_cournot_sweezy_pilot_3** (`1aa90834`) | 42 pág (0.94 MB) | 21 comp / 0 preg | 9.8 min (586.0s) | **5.31x** | 6,742,114 | **`$6.93`** | **0.0** | **0.0s** | ✅ Limpio | 🛠️ 0 | ✅ 0 |
+| `2026-12-20 09:16` | **solow_atlas_pilot_3** (`b38d42be`) | 5 pág (0.94 MB) | 5 comp / 0 preg | 7.8 min (466.0s) | **2.67x** | 1,926,843 | **`$2.11`** | **0.0** | **0.0s** | ❌ Falló | 🛠️ 0 | ✅ 0 |
 | `2026-12-20 08:51` | **solow_atlas_pilot_2** (`ba6a0381`) | 5 pág (0.94 MB) | 5 comp / 120 preg | 7.6 min (456.0s) | **2.37x** | 1,815,877 | **`$1.89`** | **15,132.3** | **3.8s** | ✅ Limpio | 🛠️ 0 | ✅ 0 |
 | `2026-12-20 08:51` | **gavilano_cournot_sweezy_pilot_2** (`66f70f98`) | 42 pág (0.94 MB) | 20 comp / 480 preg | 10.6 min (638.0s) | **4.48x** | 6,032,704 | **`$6.50`** | **12,568.1** | **1.33s** | ✅ Limpio | 🛠️ 0 | ✅ 0 |
 | `2026-12-20 08:16` | **rincon_atlas_pilot** (`710adc54`) | 22 pág (0.66 MB) | 11 comp / 264 preg | 14.1 min (845.0s) | **2.88x** | 6,068,099 | **`$4.85`** | **22,985.2** | **3.2s** | ❌ Falló | 🛠️ 0 | ⚠️ 2 |
@@ -115,8 +118,8 @@
 
 ## 2. Métricas Promedio del Sistema (Baselines Globales)
 
-- **Factor de Aceleración Paralela Promedio**: `4.83x`
-- **Costo Estimado Promedio (Gemini 4 Helium)**: `$14.56 USD`
+- **Factor de Aceleración Paralela Promedio**: `4.82x`
+- **Costo Estimado Promedio (Gemini 4 Helium)**: `$14.30 USD`
 - **Densidad de Tokens Promedio por Pregunta**: `41,259.5 tokens/pregunta`
 - **Latencia Promedio por Pregunta Validada**: `4.79 s/pregunta`
 - **Rendimiento Promedio de Generación**: `27.06 preguntas/minuto`
