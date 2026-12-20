@@ -444,9 +444,9 @@ def test_stage_costs_sum_equals_total_cost_and_renders_in_reports(tmp_path: Path
 
     runner = c2c_run.PipelineRunner(course_id="test_cost_course", work_dir=tmp_path / "work")
     pub_summary = runner._format_run_audit_summary({"mode": "full_audit_engine", "telemetry": audit_res})
-    assert "Costo Estimado (Hydrogen):" in pub_summary
+    assert "Costo Estimado (Helium):" in pub_summary
     assert "$2.25 USD" in pub_summary
-    assert "TOTAL CORRIDA (Hydrogen):  $2.25 USD" in pub_summary
+    assert "TOTAL CORRIDA (Helium):    $2.25 USD" in pub_summary
 
     fb_summary = runner._format_run_audit_summary({
         "mode": "work_dir_fallback",
@@ -458,7 +458,7 @@ def test_stage_costs_sum_equals_total_cost_and_renders_in_reports(tmp_path: Path
         },
     })
     assert "$0.24 USD" in fb_summary
-    assert "TOTAL CORRIDA (Hydrogen):  $0.24 USD" in fb_summary
+    assert "TOTAL CORRIDA (Helium):    $0.24 USD" in fb_summary
 
 
 def test_audit_engine_r1_flaw_fallback_ignores_prompt_and_handles_null_content(tmp_path: Path) -> None:

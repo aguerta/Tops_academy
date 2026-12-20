@@ -2045,7 +2045,7 @@ class PipelineRunner:
             tool_calls = summary.get("tool_calls_total", 0)
             tool_errs = summary.get("tool_errors_total", 0)
 
-            # Resolve Gemini 4 Hydrogen USD costs (prefer precomputed summary from audit_engine.py)
+            # Resolve Gemini 4 Helium USD costs (prefer precomputed summary from audit_engine.py)
             total_cost_usd = summary.get("total_cost_usd")
             cb = summary.get("cost_breakdown_usd")
             stage_costs = summary.get("stage_costs_usd")
@@ -2083,7 +2083,7 @@ class PipelineRunner:
                 f"  Tiempo Total de Pared:        {wall_min:.2f} min ({wall_sec:.0f}s) | Cómputo: {comp_min:.2f} min | Speedup: {speedup:.2f}x",
                 f"  Subagentes Desplegados:       {sub_total} | Intervenciones Manuales: {interventions}",
                 f"  Consumo Total de Tokens:      {tot_tok:,} ({act_tok:,} activos: In={in_tok:,}, Out={out_tok:,}, Think={think_tok:,} | Cache={cache_tok:,})",
-                f"  Costo Estimado (Hydrogen):    ${float(total_cost_usd):.2f} USD (In=${cb.get('input_usd', 0.0):.2f} @ $1.50/1M | Out+Think=${cb.get('output_usd', 0.0):.2f} @ $7.50/1M | Cache=${cb.get('cache_read_usd', 0.0):.2f} @ $0.08/1M)",
+                f"  Costo Estimado (Helium):      ${float(total_cost_usd):.2f} USD (In=${cb.get('input_usd', 0.0):.2f} @ $1.50/1M | Out+Think=${cb.get('output_usd', 0.0):.2f} @ $7.50/1M | Cache=${cb.get('cache_read_usd', 0.0):.2f} @ $0.075/1M)",
                 f"  Llamadas a Herramientas:      {tool_calls:,} llamadas ({tool_errs} errores)",
                 "",
                 "  📈 Unit Economics Normalizados:",
@@ -2123,7 +2123,7 @@ class PipelineRunner:
 
             lines.extend([
                 "",
-                "  ⏱️  Desglose por Etapas / Secciones (con Costos Gemini 4 Hydrogen):",
+                "  ⏱️  Desglose por Etapas / Secciones (con Costos Gemini 4 Helium):",
                 f"    • Stage 0  (Bootstrap/Prep): {prep_dur:.2f}s CLI | $0.00 USD",
                 f"    • Stage 1A (Visión):         {s1a.get('agents_count', 0)} agentes | {s1a.get('max_wall_time_seconds', 0.0):.1f}s pared | {s1a.get('total_active_tokens', 0):,} tok activos | ${s1a_usd:.2f} USD",
                 f"    • Stage 1B (CTA):            {cta_agents} agentes | {cta_wall:.1f}s pared | {cta_tok:,} tok activos | {workload.get('competencies_count', 0)} comps | ${s1b_usd:.2f} USD",
@@ -2139,7 +2139,7 @@ class PipelineRunner:
             if oth_usd > 0:
                 lines.append(f"    • Otros Subagentes:          ${oth_usd:.2f} USD")
             lines.extend([
-                f"    • TOTAL CORRIDA (Hydrogen):  ${float(total_cost_usd):.2f} USD",
+                f"    • TOTAL CORRIDA (Helium):    ${float(total_cost_usd):.2f} USD",
                 "",
                 "  📁 Reportes del Pipeline Auditor Guardados:",
                 f"    • Informe Auditor (MD):      {audit_info.get('report_md', '')}",
@@ -2155,9 +2155,9 @@ class PipelineRunner:
                 _run_aud_dir = repo_root / ".agents" / "skills" / "c2c-run-auditor" / "scripts"
                 if str(_run_aud_dir) not in sys.path:
                     sys.path.insert(0, str(_run_aud_dir))
-                from audit_engine import compute_hydrogen_cost_usd as _h2_cost  # type: ignore
+                from audit_engine import compute_helium_cost_usd as _he_cost  # type: ignore
             except Exception:
-                def _h2_cost(input_tokens: int = 0, output_tokens: int = 0, cache_read_tokens: int = 0) -> Dict[str, float]:
+                def _he_cost(input_tokens: int = 0, output_tokens: int = 0, cache_read_tokens: int = 0) -> Dict[str, float]:
                     _raw_i = (max(0, int(input_tokens or 0)) / 1_000_000.0) * 1.50
                     _raw_o = (max(0, int(output_tokens or 0)) / 1_000_000.0) * 7.50
                     _raw_c = (max(0, int(cache_read_tokens or 0)) / 1_000_000.0) * 0.075
@@ -2179,7 +2179,7 @@ class PipelineRunner:
                         fb_tot_in += st_in
                         fb_tot_out += st_out
                         fb_tot_cache += st_cch
-                        st_usd = _h2_cost(st_in, st_out, st_cch)["total_usd"]
+                        st_usd = _he_cost(st_in, st_out, st_cch)["total_usd"]
                         lines.append(
                             f"    • {st_key:<20}: {st_val.get('duration_seconds', 0.0):.2f}s "
                             f"({st_val.get('status', 'unknown')}) | ${st_usd:.2f} USD"
@@ -2188,8 +2188,8 @@ class PipelineRunner:
                 t_in = int(tot_st_tok.get("input", fb_tot_in) or fb_tot_in)
                 t_out = int(tot_st_tok.get("output", fb_tot_out) or fb_tot_out)
                 t_cch = int(tot_st_tok.get("cached", fb_tot_cache) or fb_tot_cache)
-                tot_fb_usd = _h2_cost(t_in, t_out, t_cch)["total_usd"]
-                lines.append(f"    • TOTAL CORRIDA (Hydrogen):  ${tot_fb_usd:.2f} USD")
+                tot_fb_usd = _he_cost(t_in, t_out, t_cch)["total_usd"]
+                lines.append(f"    • TOTAL CORRIDA (Helium):    ${tot_fb_usd:.2f} USD")
             elif timings:
                 for t_key, t_val in timings.items():
                     if isinstance(t_val, (int, float)):
