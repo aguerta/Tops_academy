@@ -134,13 +134,21 @@ MC7_STEM_SOLUBILITY_INSTRUCTIONS = (
     "you MUST set 'flaw_detected': true and explain the omission in 'flaw_description'."
 )
 
+MC7_GRAPH_SOLUBILITY_INSTRUCTIONS = (
+    "CRITICAL SOLUBILITY PROTOCOL (MC7 + GRAPH): Before comparing against options A..F, you MUST: "
+    "(1) write 'symbolic_formula' derived strictly from the stem and its attached graph, and "
+    "(2) compute 'derived_value_from_stem_only' exclusively from the stem and its attached graph WITHOUT inspecting or reverse-engineering from options A..F. "
+    "If both stem and graph omit a required definition/parameter, "
+    "you MUST set 'flaw_detected': true and explain the omission in 'flaw_description'."
+)
 
-def _build_mc7_judge_contract(has_numeric_options: bool = False) -> Dict[str, Any]:
+
+def _build_mc7_judge_contract(has_numeric_options: bool = False, has_graph: bool = False) -> Dict[str, Any]:
     """Builds the blind judge solubility contract and response schema for MC7 items."""
     return {
         "requires_stem_only_derivation": True,
         "has_numeric_options": bool(has_numeric_options),
-        "judge_instructions": MC7_STEM_SOLUBILITY_INSTRUCTIONS,
+        "judge_instructions": MC7_GRAPH_SOLUBILITY_INSTRUCTIONS if has_graph else MC7_STEM_SOLUBILITY_INSTRUCTIONS,
         "response_schema": {
             "item_id": "string",
             "symbolic_formula": "string (required: symbolic formula derived strictly from stem before inspecting options A..G)",
@@ -890,7 +898,10 @@ def generate_judge_batch(
             has_numeric_opts = bool(options_blind) and all(
                 _parse_float(opt.get("content")) is not None for opt in options_blind
             )
-            mc7_contract = _build_mc7_judge_contract(has_numeric_options=has_numeric_opts)
+            mc7_contract = _build_mc7_judge_contract(
+                has_numeric_options=has_numeric_opts,
+                has_graph=isinstance(item.get("graph"), dict),
+            )
 
             judge_item["options"] = options_blind
             judge_item["judge_instructions"] = mc7_contract["judge_instructions"]

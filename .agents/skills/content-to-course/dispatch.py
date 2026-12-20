@@ -2099,9 +2099,9 @@ def dispatch_authors(
             if visual_tier == "strong":
                 visual_signal_line = (
                     "- **Contenido Visual Detectado en Fuente (Nivel A / Nivel B):** Las páginas fuente contienen figuras/diagramas. "
-                    "Incluye **1 plantilla** (máximo 2) con `'graph'` **solo cuando la gráfica aporte información diagnóstica no redundante con el texto** "
-                    "(prohibido dibujar rectas/puntos decorativos si el enunciado ya da todos los datos): **Nivel A** (cartesiano 2D o `state_graph`) "
-                    "y/o **Nivel B** (5–6 opciones visuales con `'graph'` y `value` neutro sin revelar el fallo).\n"
+                    "Incluye **máximo 1 plantilla** con `'graph'` en esta competencia (**0** si es puramente algebraica o si repetiría el mismo diagrama que otra competencia del curso), "
+                    "y **solo cuando un dato clave viva exclusivamente en el gráfico**: **Nivel A** (cartesiano 2D o `state_graph`) "
+                    "o **Nivel B** (5–6 opciones visuales distintas con `'graph'` y `value` neutro sin revelar el fallo).\n"
                 )
             elif visual_tier == "soft":
                 visual_signal_line = (
@@ -2290,7 +2290,7 @@ def dispatch_authors(
         shard_has_visual = any(str(e.get("visual_tier") or "") in ("strong", "soft") for e in skeleton_entries)
         if shard_visual_strong:
             visual_prompt_note = [
-                "6. **Gráficos Nativos Atlas v2 (Criterio diagnóstico — evidencia visual en fuente):** Incluye 1–2 plantillas con `'graph'` solo donde la lectura visual sea indispensable (cero gráficos decorativos y cero spoilers en `value`; ver Sección 4 de `author_XX_data.md`)."
+                "6. **Gráficos Nativos Atlas v2 (Criterio diagnóstico — máx. 1 por competencia):** Incluye máximo 1 plantilla con `'graph'` solo donde un dato clave viva exclusivamente en la gráfica (cero repetición de diagramas entre competencias, cero gráficos decorativos y cero spoilers en `value`; ver Sección 4 de `author_XX_data.md`)."
             ]
         elif shard_has_visual:
             visual_prompt_note = [

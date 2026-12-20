@@ -334,7 +334,7 @@ def _ver_m20_guard(
         if not isinstance(opts, list):
             return False
         has_visual = any(isinstance(o, dict) and isinstance(o.get("graph"), dict) for o in opts)
-        valid_len = (5 <= len(opts) <= 7) if has_visual else (len(opts) == 7)
+        valid_len = (5 <= len(opts) <= 6) if has_visual else (len(opts) == 7)
         if not valid_len:
             return False
         true_opts = []
@@ -365,7 +365,7 @@ def _ver_m20_guard(
         if not isinstance(opts, list):
             return False
         has_visual = any(isinstance(o, dict) and isinstance(o.get("graph"), dict) for o in opts)
-        if (not (5 <= len(opts) <= 7)) if has_visual else (len(opts) != 7):
+        if (not (5 <= len(opts) <= 6)) if has_visual else (len(opts) != 7):
             return False
         true_opts = []
         false_opts = []

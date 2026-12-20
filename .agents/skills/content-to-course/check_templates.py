@@ -306,7 +306,7 @@ def _check_m20_rigor_for_instance(
         has_visual_opts = isinstance(opts, list) and any(
             isinstance(o, dict) and isinstance(o.get("graph"), dict) for o in opts
         )
-        valid_ms_count = (5 <= len(opts) <= 7) if has_visual_opts else (len(opts) == 7)
+        valid_ms_count = (5 <= len(opts) <= 6) if has_visual_opts else (len(opts) == 7)
         if strict and isinstance(opts, list) and not valid_ms_count:
             errors.append(format_diagnostic_error(
                 "MS-MIN-OPTIONS: OPCIONES INSUFICIENTES EN MULTIPLE_SELECT",
@@ -316,7 +316,7 @@ def _check_m20_rigor_for_instance(
                 "options",
                 f"len(options)={len(opts)}",
                 (
-                    f"[-] [MS-MIN-OPTIONS] En '{tpl_id}': multiple_select visual exige entre 5 y 7 opciones (encontradas {len(opts)})."
+                    f"[-] [MS-MIN-OPTIONS] En '{tpl_id}': multiple_select visual exige entre 5 y 6 opciones (encontradas {len(opts)})."
                     if has_visual_opts
                     else f"[-] [MS-MIN-OPTIONS] En '{tpl_id}': multiple_select en modo estricto exige exactamente 7 opciones (encontradas {len(opts)})."
                 ),
@@ -325,6 +325,14 @@ def _check_m20_rigor_for_instance(
                     "Añadir los distractores faltantes con 'distractor_id' y 'error_rationale' dinámico.",
                 ],
             ))
+    if isinstance(assembled_q.get("graph"), dict) or (
+        isinstance(assembled_q.get("options"), list)
+        and any(isinstance(o, dict) and isinstance(o.get("graph"), dict) for o in (assembled_q.get("options") or []))
+    ):
+        from engine.graph_checks import validate_question_graphs
+        errors.extend(validate_question_graphs(assembled_q, interaction_type, competency_id, tpl_id, strict=strict))
+    if interaction_type == "multiple_select":
+        opts = assembled_q.get("options") or []
         if strict and isinstance(opts, list) and opts:
             k_corr = sum(1 for o in opts if isinstance(o, dict) and o.get("is_correct") is True)
             if not (2 <= k_corr <= 5):
