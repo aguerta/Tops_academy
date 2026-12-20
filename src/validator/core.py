@@ -60,7 +60,7 @@ def validate_course_content(
     schema_errors = validate_schema(parsed_data)
     semantic_errors = check_semantic_rules(parsed_data, strict=strict)
     psychometric_errors = check_psychometrics(parsed_data)
-    quality_errors = check_extended_quality_rules(parsed_data)
+    quality_errors = check_extended_quality_rules(parsed_data, strict=strict)
 
     all_errors = schema_errors + semantic_errors + psychometric_errors + quality_errors
 

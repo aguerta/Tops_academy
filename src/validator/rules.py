@@ -23,6 +23,7 @@ Extended Quality Rules:
 - R-25: Socratic Hint Answer Leak in Hints 1-2 (ERR_HINT_ANSWER_LEAK_S12)
 - R-26: Option Parenthetical Design Telltales (ERR_OPTION_PARENTHETICAL_TELLTALE)
 - R-27: Newton Differential Dot over Numeric Literals (ERR_NUMERIC_NEWTON_DOT)
+- R-28: Atlas v2 Graph QA Rules (ERR_GRAPH_SCHEMA, ERR_GRAPH_OPT_COUNT, ERR_GRAPH_DUP_OPT, ERR_GRAPH_OOB, ERR_GRAPH_SPOILER, ERR_GRAPH_TRIVIAL, ERR_GRAPH_REDUNDANT_EQ)
 Strict Mode Rules:
 - S-01: Step-by-step solution required (ERR_STRICT_MISSING_SOLUTION)
 - S-02: Misconception warning required (ERR_STRICT_MISSING_MISCONCEPTION)
@@ -34,6 +35,7 @@ import re
 from collections import Counter
 from typing import Any
 from .models import ValidationError
+from .graph_rules import collect_graph_issues, has_visual_options
 
 
 
@@ -153,15 +155,18 @@ def check_semantic_rules(data: dict[str, Any], strict: bool = False) -> list[Val
                     item_id=q_id
                 ))
 
-        # R-10 & R-11: Multiple Choice (exactly 7 options, exactly 1 correct)
+        # R-10 & R-11: Multiple Choice (textual: exactly 7 options; Nivel B visual: 5..6 options; 1 correct)
         if itype == "multiple_choice_7_options":
             if isinstance(options, list):
                 n_opts = len(options)
-                if n_opts != 7:
+                is_visual_mc = has_visual_options(q)
+                valid_mc_count = (5 <= n_opts <= 6) if is_visual_mc else (n_opts == 7)
+                if not valid_mc_count:
+                    expected_desc = "between 5 and 6 options (Nivel B visual)" if is_visual_mc else "exactly 7 options"
                     errors.append(ValidationError(
                         rule_id="R-10",
                         code="ERR_MC_COUNT",
-                        message=f"Question '{q_id}' has {n_opts} options; multiple-choice items must have exactly 7 options",
+                        message=f"Question '{q_id}' has {n_opts} options; multiple-choice items must have {expected_desc}",
                         item_id=q_id
                     ))
                 k_correct = sum(1 for opt in options if isinstance(opt, dict) and opt.get("is_correct") is True)
@@ -181,17 +186,20 @@ def check_semantic_rules(data: dict[str, Any], strict: bool = False) -> list[Val
                 ))
 
         # R-12 & R-13: Multiple Select
-        # strict=True: exactly 7 options, 2 to 5 correct
+        # strict=True: textual == 7 options (2..5 correct); Nivel B visual == 5..6 options (2..min(5, n-1) correct)
         # strict=False: legacy compatibility (4 to 7 options, 1 to n-1 correct)
         elif itype == "multiple_select":
             if isinstance(options, list):
                 n_opts = len(options)
+                is_visual_ms = has_visual_options(q)
                 if strict:
-                    if n_opts != 7:
+                    valid_ms_count = (5 <= n_opts <= 6) if is_visual_ms else (n_opts == 7)
+                    if not valid_ms_count:
+                        expected_desc = "between 5 and 6 options (Nivel B visual)" if is_visual_ms else "exactly 7 options"
                         errors.append(ValidationError(
                             rule_id="R-12",
                             code="ERR_MS_COUNT",
-                            message=f"Question '{q_id}' has {n_opts} options; multiple-select items must have exactly 7 options",
+                            message=f"Question '{q_id}' has {n_opts} options; multiple-select items must have {expected_desc}",
                             item_id=q_id
                         ))
                 elif n_opts < 4 or n_opts > 7:
@@ -204,11 +212,12 @@ def check_semantic_rules(data: dict[str, Any], strict: bool = False) -> list[Val
                 if n_opts > 0:
                     k_correct = sum(1 for opt in options if isinstance(opt, dict) and opt.get("is_correct") is True)
                     if strict:
-                        if k_correct < 2 or k_correct > 5:
+                        max_k = min(5, n_opts - 1) if is_visual_ms else 5
+                        if k_correct < 2 or k_correct > max_k:
                             errors.append(ValidationError(
                                 rule_id="R-13",
                                 code="ERR_MS_CORRECT",
-                                message=f"Question '{q_id}' has {k_correct} correct options out of {n_opts}; multiple-select items must have between 2 and 5 correct options",
+                                message=f"Question '{q_id}' has {k_correct} correct options out of {n_opts}; multiple-select items must have between 2 and {max_k} correct options",
                                 item_id=q_id
                             ))
                     elif k_correct < 1 or k_correct >= n_opts:
@@ -447,7 +456,7 @@ def check_numeric_newton_dot(text: str) -> list[str]:
     return [m.group(0) for m in pattern.finditer(text)]
 
 
-def check_extended_quality_rules(data: dict[str, Any]) -> list[ValidationError]:
+def check_extended_quality_rules(data: dict[str, Any], strict: bool = True) -> list[ValidationError]:
     """Validates extended pedagogical and structural quality rules:
     - R-17: Placeholder/Generic Error Rationale (ERR_PLACEHOLDER_RATIONALE)
     - R-18: Meta-information / Psychometric Giveaway in option content (ERR_META_GIVEAWAY)
@@ -459,6 +468,8 @@ def check_extended_quality_rules(data: dict[str, Any]) -> list[ValidationError]:
     - R-25: Socratic Hint Answer Leak in Hints 1-2 (ERR_HINT_ANSWER_LEAK_S12)
     - R-26: Option Parenthetical Design Telltales (ERR_OPTION_PARENTHETICAL_TELLTALE)
     - R-27: Newton Differential Dot over Numeric Literals (ERR_NUMERIC_NEWTON_DOT)
+    - R-28: Atlas v2 Graph QA Rules (ERR_GRAPH_*)
+- R-28: Atlas v2 Graph QA Rules (ERR_GRAPH_SCHEMA, ERR_GRAPH_OPT_COUNT, ERR_GRAPH_DUP_OPT, ERR_GRAPH_OOB, ERR_GRAPH_SPOILER, ERR_GRAPH_TRIVIAL, ERR_GRAPH_REDUNDANT_EQ)
     """
     errors: list[ValidationError] = []
 
@@ -665,6 +676,24 @@ def check_extended_quality_rules(data: dict[str, Any]) -> list[ValidationError]:
                 message=f"Question '{q_id}' in {field_desc}: Unbalanced inline math delimiters '$'",
                 item_id=q_id
             ))
+        else:
+            # 2b. Bloques inline '$' vacíos o con solo conectores en prosa (ej. 'fronteras $ y $.' con '$' par)
+            # Evita falsos positivos con variables válidas de 1 letra como '$Y$', '$y$', '$A$', '$e$'.
+            masked_display = re.sub(r"\$\$[\s\S]*?\$\$", "", clean_text)
+            for m_empty in re.finditer(r"\$([^$]*)\$", masked_display):
+                inner_math = m_empty.group(1)
+                if (
+                    not inner_math.strip()
+                    or re.fullmatch(r"\s+(?:y|o|e|a)\s+", inner_math, re.IGNORECASE)
+                    or re.fullmatch(r"\s*(?:de|del|en|con|al|el|la|los|las|para|por)\s*", inner_math, re.IGNORECASE)
+                ):
+                    text_errors.append(ValidationError(
+                        rule_id="R-20",
+                        code="ERR_LATEX_SYNTAX",
+                        message=f"Question '{q_id}' in {field_desc}: Empty or truncated inline math block '${inner_math}$' detected",
+                        item_id=q_id
+                    ))
+                    break
 
         # 3. Prohibición de llaves dobles residuales '{{' o '}}' dentro de expresiones matemáticas
         math_matches = re.findall(r"\$\$(.*?)\$\$|\$(.*?)\$", text, flags=re.DOTALL)
@@ -1627,5 +1656,15 @@ def check_extended_quality_rules(data: dict[str, Any]) -> list[ValidationError]:
                             item_id=q_id
                         ))
                         break
+
+        # R-28: Atlas v2 Graph QA Rules (shared with C2C Stage 3 via src.validator.graph_rules)
+        if strict and (isinstance(q.get("graph"), dict) or has_visual_options(q)):
+            for g_code, g_msg, _g_hint in collect_graph_issues(q, str(itype or ""), strict=True):
+                errors.append(ValidationError(
+                    rule_id="R-28",
+                    code=f"ERR_{g_code.replace('-', '_')}",
+                    message=f"Question '{q_id}': [{g_code}] {g_msg}",
+                    item_id=q_id
+                ))
 
     return errors
